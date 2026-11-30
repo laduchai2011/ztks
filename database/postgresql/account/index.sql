@@ -23,6 +23,34 @@ CREATE TABLE account_information (
 );
 CREATE INDEX idx_account_information_added_by_id ON account_information(added_by_id);
 
+
+CREATE TABLE my_admin (
+	id UUID PRIMARY KEY DEFAULT uuidv7(),
+	title VARCHAR(255) NOT NULL,
+    content TEXT NOT NULL,
+	is_lock BOOLEAN NOT NULL DEFAULT FALSE,
+	is_delete BOOLEAN NOT NULL DEFAULT FALSE,
+	office VARCHAR(255) NOT NULL,
+	status VARCHAR(255) NOT NULL,
+	admin_account_id UUID NOT NULL,
+	account_id UUID NOT NULL,
+	update_time TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    create_time TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	
+	CONSTRAINT FK_my_admin_admin_account_id FOREIGN KEY (admin_account_id) REFERENCES account(id),
+	CONSTRAINT FK_my_admin_account_id FOREIGN KEY (account_id) REFERENCES account(id),
+	CONSTRAINT my_admin_status CHECK (status IN (
+			'invitation',
+			'joined',
+			'require_leave',
+			'leaved'
+		)
+	),
+	CONSTRAINT uq_my_admin_account_admin_account_id UNIQUE (account_id, admin_account_id, status)
+);
+CREATE INDEX idx_my_admin_account_id ON my_admin(account_id);
+
+
 CREATE TABLE account_receive_message (
     account_id_receive_message UUID,
 	zalo_oa_id UUID NOT NULL,,

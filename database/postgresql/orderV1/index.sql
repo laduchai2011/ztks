@@ -2,8 +2,8 @@ CREATE TABLE order_v1 (
     id UUID PRIMARY KEY DEFAULT uuidv7(),
     title VARCHAR(255) NOT NULL,
     content TEXT NOT NULL,
-	images TEXT[] DEFAULT '{}',
-	videos TEXT[] DEFAULT '{}',
+	images JSONB NOT NULL DEFAULT '[]'::JSONB,
+    videos JSONB NOT NULL DEFAULT '[]'::JSONB,
     money DECIMAL(20,2) NOT NULL DEFAULT 0.00,
 	idempotency_key VARCHAR(255) NOT NULL UNIQUE,
 

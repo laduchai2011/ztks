@@ -1,3 +1,6 @@
+import { Image_Field } from '../image';
+import { Video_Field } from '../video';
+
 export enum Order_V1_Type_Enum {
     PRODUCT = 'product',
     SERVICE = 'service',
@@ -32,8 +35,8 @@ export interface Order_V1_Field {
     id: string;
     title: string;
     content: string;
-    images: string[];
-    videos: string[];
+    images: Image_Field[];
+    videos: Video_Field[];
     money: number;
     idempotency_key: string;
     type: Order_V1_Type_Type;

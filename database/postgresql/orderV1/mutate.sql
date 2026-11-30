@@ -1,4 +1,4 @@
--- DROP FUNCTION create_order_v1(VARCHAR,TEXT,DECIMAL,VARCHAR,JSONB,UUID)
+﻿-- DROP FUNCTION create_order_v1(VARCHAR,TEXT,DECIMAL,VARCHAR,JSONB,UUID)
 -- CREATE OR REPLACE FUNCTION create_order_v1 (
 --     p_title VARCHAR(255),
 --     p_content TEXT,
@@ -211,8 +211,8 @@ CREATE OR REPLACE FUNCTION create_order_v1 (
     p_admin_account_id UUID,
 	p_is_pay BOOLEAN DEFAULT FALSE,
     p_money DECIMAL(20,2) DEFAULT 0.00,
-    p_images TEXT[] DEFAULT '{}',
-    p_videos TEXT[] DEFAULT '{}',
+    p_images JSONB DEFAULT '[]'::JSONB,
+    p_videos JSONB DEFAULT '[]'::JSONB,
     p_customer_v1_id UUID DEFAULT NULL,
     p_received_account_id UUID DEFAULT NULL
 )
@@ -648,7 +648,7 @@ BEGIN
     -- 10. Tính tồn kho khả dụng
     v_available_quantity :=
         v_product.quantity_in
-        - v_product.quantity_out;
+        - v_product.quantity_out
         -- - v_reserved_quantity;
 
     IF v_available_quantity < p_quantity THEN
