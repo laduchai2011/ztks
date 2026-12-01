@@ -1,7 +1,6 @@
 package org.kafka_tks_erp.services.shop;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-//import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import org.kafka_tks_erp.config.EnvironmentConfig;
 import org.kafka_tks_erp.config.KafkaConsumerConfig;
@@ -23,7 +22,7 @@ public class ShopConsumer implements Runnable {
 
     private static final String TOPIC = "shop_events" + prefix;
 
-    private static final String GROUP_ID = "ztks-shop" + prefix;
+    private static final String GROUP_ID = "shop-elastic" + prefix;
 
     private final ProcessedKafkaEventService processedEventService =
             new ProcessedKafkaEventService();

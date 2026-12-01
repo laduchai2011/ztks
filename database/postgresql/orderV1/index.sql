@@ -56,6 +56,96 @@ CREATE TABLE order_v1 (
 CREATE INDEX idx_order_v1_admin_type_status_created ON order_v1(admin_account_id, type, status, created_account_id);
 CREATE INDEX idx_order_v1_admin_custome_v1_created ON order_v1(admin_account_id, customer_v1_id, created_account_id);
 
+CREATE TABLE order_v1_statistics_admin (
+    id UUID PRIMARY KEY DEFAULT uuidv7(),
+	all_quantity INTEGER NOT NULL DEFAULT 0,
+	all_quantity_this_week INTEGER NOT NULL DEFAULT 0,
+	all_quantity_this_month INTEGER NOT NULL DEFAULT 0,
+	all_quantity_last_week INTEGER NOT NULL DEFAULT 0,
+	all_quantity_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	finished_quantity INTEGER NOT NULL DEFAULT 0,
+	finished_quantity_this_week INTEGER NOT NULL DEFAULT 0,
+	finished_quantity_this_month INTEGER NOT NULL DEFAULT 0,
+	finished_quantity_last_week INTEGER NOT NULL DEFAULT 0,
+	finished_quantity_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	processing_quantity INTEGER NOT NULL DEFAULT 0,
+	processing_quantity_this_week INTEGER NOT NULL DEFAULT 0,
+	processing_quantity_this_month INTEGER NOT NULL DEFAULT 0,
+	processing_quantity_last_week INTEGER NOT NULL DEFAULT 0,
+	processing_quantity_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	failure_quantity INTEGER NOT NULL DEFAULT 0,
+	failure_quantity_this_week INTEGER NOT NULL DEFAULT 0,
+	failure_quantity_this_month INTEGER NOT NULL DEFAULT 0,
+	failure_quantity_last_week INTEGER NOT NULL DEFAULT 0,
+	failure_quantity_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	deleted_quantity INTEGER NOT NULL DEFAULT 0,
+	deleted_quantity_this_week INTEGER NOT NULL DEFAULT 0,
+	deleted_quantity_this_month INTEGER NOT NULL DEFAULT 0,
+	deleted_quantity_last_week INTEGER NOT NULL DEFAULT 0,
+	deleted_quantity_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	all_money INTEGER NOT NULL DEFAULT 0,
+	all_money_this_week INTEGER NOT NULL DEFAULT 0,
+	all_money_this_month INTEGER NOT NULL DEFAULT 0,
+	all_money_last_week INTEGER NOT NULL DEFAULT 0,
+	all_money_last_month INTEGER NOT NULL DEFAULT 0,
+
+	admin_account_id UUID NOT NULL UNIQUE,
+	update_time TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    create_time TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+	CONSTRAINT FK_order_v1_statistics_admin_admin_account FOREIGN KEY (admin_account_id) REFERENCES account(id)
+);
+
+CREATE TABLE order_v1_statistics_account (
+    id UUID PRIMARY KEY DEFAULT uuidv7(),
+	all_quantity INTEGER NOT NULL DEFAULT 0,
+	all_quantity_this_week INTEGER NOT NULL DEFAULT 0,
+	all_quantity_this_month INTEGER NOT NULL DEFAULT 0,
+	all_quantity_last_week INTEGER NOT NULL DEFAULT 0,
+	all_quantity_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	finished_quantity INTEGER NOT NULL DEFAULT 0,
+	finished_quantity_this_week INTEGER NOT NULL DEFAULT 0,
+	finished_quantity_this_month INTEGER NOT NULL DEFAULT 0,
+	finished_quantity_last_week INTEGER NOT NULL DEFAULT 0,
+	finished_quantity_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	processing_quantity INTEGER NOT NULL DEFAULT 0,
+	processing_quantity_this_week INTEGER NOT NULL DEFAULT 0,
+	processing_quantity_this_month INTEGER NOT NULL DEFAULT 0,
+	processing_quantity_last_week INTEGER NOT NULL DEFAULT 0,
+	processing_quantity_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	failure_quantity INTEGER NOT NULL DEFAULT 0,
+	failure_quantity_this_week INTEGER NOT NULL DEFAULT 0,
+	failure_quantity_this_month INTEGER NOT NULL DEFAULT 0,
+	failure_quantity_last_week INTEGER NOT NULL DEFAULT 0,
+	failure_quantity_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	deleted_quantity INTEGER NOT NULL DEFAULT 0,
+	deleted_quantity_this_week INTEGER NOT NULL DEFAULT 0,
+	deleted_quantity_this_month INTEGER NOT NULL DEFAULT 0,
+	deleted_quantity_last_week INTEGER NOT NULL DEFAULT 0,
+	deleted_quantity_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	all_money INTEGER NOT NULL DEFAULT 0,
+	all_money_this_week INTEGER NOT NULL DEFAULT 0,
+	all_money_this_month INTEGER NOT NULL DEFAULT 0,
+	all_money_last_week INTEGER NOT NULL DEFAULT 0,
+	all_money_last_month INTEGER NOT NULL DEFAULT 0,
+
+	account_id UUID NOT NULL UNIQUE,
+	update_time TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    create_time TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+	CONSTRAINT FK_order_v1_statistics_account_account FOREIGN KEY (account_id) REFERENCES account(id)
+);
+
 CREATE TABLE order_v1_inventory_reservation (
     id UUID PRIMARY KEY DEFAULT uuidv7(),
     order_v1_id UUID NOT NULL REFERENCES order_v1(id),

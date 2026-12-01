@@ -1,4 +1,4 @@
-package org.kafka_tks_erp.services.inventory;
+package org.kafka_tks_erp.services.orderV1.inventory;
 
 import org.kafka_tks_erp.config.PostgresqlConfig;
 import org.kafka_tks_erp.dto.orderV1.CreateOrderV1InventoryReservationDTO;

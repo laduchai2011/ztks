@@ -21,7 +21,7 @@ public class ProductConsumer implements Runnable {
 
     private static final String TOPIC = "product_events" + prefix;
 
-    private static final String GROUP_ID = "ztks-product" + prefix;
+    private static final String GROUP_ID = "product-elastic" + prefix;
 
     private final ProcessedKafkaEventService processedEventService =
             new ProcessedKafkaEventService();

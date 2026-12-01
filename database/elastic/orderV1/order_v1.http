@@ -1,0 +1,216 @@
+
+### 1. XÓA INDEX
+DELETE /order_v1
+
+
+### 2. TẠO INDEX
+PUT /order_v1
+{
+  "mappings": {
+    "properties": {
+      "admin_account_id": {
+        "type": "keyword"
+      },
+      "search_content": {
+        "type": "text"
+      },
+      "type": {
+        "type": "keyword"
+      },
+      "status": {
+        "type": "keyword"
+      },
+      "is_delete": {
+        "type": "boolean"
+      }
+    }
+  }
+}
+
+
+### 3. KIỂM TRA INDEX
+GET /_cat/indices/order_v1?v
+
+
+### 4. XÓA TOÀN BỘ DOCUMENT
+POST /order_v1/_delete_by_query
+{
+  "query": {
+    "match_all": {}
+  }
+}
+
+
+### 5. TÌM KIẾM ORDER
+POST /order_v1/_search
+{
+  "from": 0,
+  "size": 20,
+  "track_total_hits": true,
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "admin_account_id": "{{admin_account_id}}"
+          }
+        }
+        ,
+        {
+          "term": {
+            "is_delete": false
+          }
+        }
+      ],
+      "should": [
+        {
+          "term": {
+            "_id": {
+              "value": "{{search_content}}",
+              "boost": 100
+            }
+          }
+        },
+        {
+          "match": {
+            "search_content": {
+              "query": "{{search_content}}",
+              "operator": "and"
+            }
+          }
+        }
+      ],
+      "minimum_should_match": 1
+    }
+  },
+  "sort": [
+    {
+      "_score": {
+        "order": "desc"
+      }
+    }
+  ]
+}
+
+
+### 6. TẠO SEARCH TEMPLATE
+PUT /_scripts/order_v1_search
+{
+  "script": {
+    "lang": "mustache",
+    "source": """
+{
+  "from": {{from}},
+  "size": {{size}},
+  "track_total_hits": true,
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "admin_account_id": "{{admin_account_id}}"
+          }
+        },
+        {
+          "term": {
+            "is_delete": {{#toJson}}is_delete{{/toJson}}
+          }
+        }
+        {{#type}},
+        {
+          "term": {
+            "type": "{{type}}"
+          }
+        }
+        {{/type}}
+        {{#status}},
+        {
+          "term": {
+            "status": "{{status}}"
+          }
+        }
+        {{/status}}
+      ],
+      "should": [
+        {
+          "term": {
+            "_id": {
+              "value": "{{search_content}}",
+              "boost": 100
+            }
+          }
+        },
+        {
+          "match": {
+            "search_content": {
+              "query": "{{search_content}}",
+              "operator": "and"
+            }
+          }
+        }
+      ],
+      "minimum_should_match": 1
+    }
+  },
+  "sort": [
+    {
+      "_score": {
+        "order": "desc"
+      }
+    }
+  ]
+}
+"""
+  }
+}
+
+
+### 7. GỌI SEARCH TEMPLATE
+POST /order_v1/_search/template
+{
+  "id": "order_v1_dev_search",
+  "params": {
+    "admin_account_id": "YOUR_ADMIN_ID",
+    "search_content": "cá cảnh",
+    "type": "product",
+    "status": "created",
+    "is_delete": false,
+    "from": 0,
+    "size": 20
+  }
+}
+
+
+### 8. LẤY TOÀN BỘ DOCUMENT
+GET /order_v1/_search
+{
+  "size": 100,
+  "query": {
+    "match_all": {}
+  }
+}
+
+
+### 9. CẬP NHẬT DOCUMENT CŨ THIẾU is_delete
+POST /order_v1/_update_by_query
+{
+  "query": {
+    "bool": {
+      "must_not": [
+        {
+          "exists": {
+            "field": "is_delete"
+          }
+        }
+      ]
+    }
+  },
+  "script": {
+    "lang": "painless",
+    "source": "ctx._source.is_delete = false"
+  }
+}
+
+
+### 10. KIỂM TRA SEARCH TEMPLATE
+GET /_scripts/order_v1_search

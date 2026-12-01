@@ -19,9 +19,9 @@ public class ProcessedKafkaEventService {
     """;
 
     public boolean register(
-            String consumerName,
-            String eventId,
-            String eventType,
+            String consumer_name,
+            String event_id,
+            String event_type,
             String topic
     ) throws Exception {
 
@@ -33,9 +33,9 @@ public class ProcessedKafkaEventService {
                         connection.prepareStatement(SQL)
         ) {
 
-            statement.setString(1, consumerName);
-            statement.setString(2, eventId);
-            statement.setString(3, eventType);
+            statement.setString(1, consumer_name);
+            statement.setString(2, event_id);
+            statement.setString(3, event_type);
             statement.setString(4, topic);
 
             try (ResultSet result = statement.executeQuery()) {
@@ -47,7 +47,7 @@ public class ProcessedKafkaEventService {
         }
 
         throw new RuntimeException(
-                "Cannot register processed Kafka event: " + eventId
+                "Cannot register processed Kafka event: " + event_id
         );
     }
 }
