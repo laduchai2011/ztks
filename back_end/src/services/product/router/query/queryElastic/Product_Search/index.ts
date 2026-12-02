@@ -12,6 +12,7 @@ export async function QueryElastic_Product_Search(product_search_body: Product_S
         params: {
             account_id: product_search_body.account_id,
             search_content: product_search_body.search_content,
+            is_delete: product_search_body.is_delete,
             from: product_search_body.from,
             size: product_search_body.size,
         },

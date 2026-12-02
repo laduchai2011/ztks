@@ -10,7 +10,6 @@ export interface Create_Order_V1_Body_Field {
     sales_team_id: string;
     created_account_id: string;
     admin_account_id: string;
-    is_pay: boolean;
     money: number;
     images: Image_Field[];
     videos: Video_Field[];

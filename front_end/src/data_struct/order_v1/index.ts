@@ -1,3 +1,6 @@
+import { Image_Field } from '../image';
+import { Video_Field } from '../video';
+
 export enum Order_V1_Type_Enum {
     PRODUCT = 'product',
     SERVICE = 'service',
@@ -9,6 +12,7 @@ export enum Order_V1_Status_Enum {
     CREATING = 'creating',
     CREATED = 'created',
     CREATE_FAILURE = 'create_failure',
+    PAYING = 'paying',
     PAID = 'paid',
     STORE_RECEIVE = 'store_receive',
     WAITING_SHIPPING = 'waiting_shipping',
@@ -21,6 +25,7 @@ export type Order_V1_Status_Type =
     | Order_V1_Status_Enum.CREATING
     | Order_V1_Status_Enum.CREATED
     | Order_V1_Status_Enum.CREATE_FAILURE
+    | Order_V1_Status_Enum.PAYING
     | Order_V1_Status_Enum.PAID
     | Order_V1_Status_Enum.STORE_RECEIVE
     | Order_V1_Status_Enum.WAITING_SHIPPING
@@ -32,9 +37,10 @@ export interface Order_V1_Field {
     id: string;
     title: string;
     content: string;
-    images: string[];
-    videos: string[];
+    images: Image_Field[];
+    videos: Video_Field[];
     money: number;
+    paid_money: number;
     idempotency_key: string;
     type: Order_V1_Type_Type;
     status: Order_V1_Status_Type;

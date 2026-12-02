@@ -19,6 +19,7 @@ public record OrderV1DTO(
         JsonNode videos,
 
         BigDecimal money,
+        BigDecimal paid_money,
 
         String idempotency_key,
 

@@ -1,9 +1,7 @@
-
 package org.kafka_tks_erp.services.orderV1.inventory;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-//import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
@@ -28,7 +26,7 @@ public class InventoryReservationConsumer implements Runnable {
             "order_events" + PREFIX;
 
     private static final String GROUP_ID =
-            "ztks-order-v1-inventory-reservation" + PREFIX;
+            "order-v1-inventory-reservation" + PREFIX;
 
     private static final String EVENT_TYPE =
             "order_v1_created";

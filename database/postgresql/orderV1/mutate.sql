@@ -209,7 +209,6 @@ CREATE OR REPLACE FUNCTION create_order_v1 (
     p_sales_team_id UUID,
     p_created_account_id UUID,
     p_admin_account_id UUID,
-	p_is_pay BOOLEAN DEFAULT FALSE,
     p_money DECIMAL(20,2) DEFAULT 0.00,
     p_images JSONB DEFAULT '[]'::JSONB,
     p_videos JSONB DEFAULT '[]'::JSONB,
@@ -249,8 +248,7 @@ BEGIN
         customer_v1_id,
         created_account_id,
         received_account_id,
-        admin_account_id,
-        is_pay
+        admin_account_id
     )
     VALUES (
         p_title,
@@ -264,8 +262,7 @@ BEGIN
         p_customer_v1_id,
         p_created_account_id,
         p_received_account_id,
-        p_admin_account_id,
-        p_is_pay
+        p_admin_account_id
     )
     RETURNING *;
 END;

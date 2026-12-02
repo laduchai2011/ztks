@@ -45,7 +45,7 @@ class MutateDB_Create_Order_V1 {
                 await client.query('BEGIN');
 
                 const result_order_v1 = await client.query<Order_V1_Field>(
-                    'SELECT * FROM create_order_v1($1::VARCHAR(255), $2::TEXT, $3::VARCHAR(255), $4::VARCHAR(255), $5::UUID, $6::UUID, $7::UUID, $8::BOOLEAN, $9::DECIMAL(20,2), $10::JSONB, $11::JSONB, $12::UUID, $13::UUID)',
+                    'SELECT * FROM create_order_v1($1::VARCHAR(255), $2::TEXT, $3::VARCHAR(255), $4::VARCHAR(255), $5::UUID, $6::UUID, $7::UUID, $8::DECIMAL(20,2), $9::JSONB, $10::JSONB, $11::UUID, $12::UUID)',
                     [
                         this._create_order_v1_body.title,
                         this._create_order_v1_body.content,
@@ -54,7 +54,6 @@ class MutateDB_Create_Order_V1 {
                         this._create_order_v1_body.sales_team_id,
                         this._create_order_v1_body.created_account_id,
                         this._create_order_v1_body.admin_account_id,
-                        this._create_order_v1_body.is_pay ?? false,
                         this._create_order_v1_body.money ?? 0,
                         JSON.stringify(this._create_order_v1_body.images),
                         JSON.stringify(this._create_order_v1_body.videos),

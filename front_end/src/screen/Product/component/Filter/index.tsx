@@ -40,6 +40,7 @@ const Filter = () => {
             product_Search({
                 from: 0,
                 size: 20,
+                is_delete: is_delete,
                 search_content: search_text_product,
                 account_id: account_information.added_by_id || '', // Replace with actual account ID
             })
@@ -60,7 +61,7 @@ const Filter = () => {
                     console.error(err);
                 });
         }, 1000);
-    }, [dispatch, search_text_product, account_information, product_Search]);
+    }, [dispatch, search_text_product, account_information, product_Search, is_delete]);
 
     const handle_Go_To_Create_Product = () => {
         navigate(route_enum.CREATE_PRODUCT);

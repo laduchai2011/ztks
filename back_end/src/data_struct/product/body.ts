@@ -72,6 +72,7 @@ export interface Fluctuation_For_Create_Product_Body_Field {
 export interface Product_Code_Search_Body_Field {
     from: number;
     size: number;
+    is_delete: boolean;
     search_content: string;
     account_id: string;
 }
@@ -79,6 +80,7 @@ export interface Product_Code_Search_Body_Field {
 export interface Product_Search_Body_Field {
     from: number;
     size: number;
+    is_delete: boolean;
     search_content: string;
     account_id: string;
 }

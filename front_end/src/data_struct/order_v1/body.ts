@@ -1,4 +1,6 @@
 import { Order_V1_Type_Type } from '.';
+import { Image_Field } from '../image';
+import { Video_Field } from '../video';
 
 export interface Create_Order_V1_Body_Field {
     title: string;
@@ -8,10 +10,9 @@ export interface Create_Order_V1_Body_Field {
     sales_team_id: string;
     created_account_id: string;
     admin_account_id: string;
-    is_pay: boolean;
     money: number;
-    images: string[];
-    videos: string[];
+    images: Image_Field[];
+    videos: Video_Field[];
     customer_v1_id: string;
     received_account_id: string;
 }

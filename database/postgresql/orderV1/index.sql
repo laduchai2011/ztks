@@ -5,6 +5,7 @@ CREATE TABLE order_v1 (
 	images JSONB NOT NULL DEFAULT '[]'::JSONB,
     videos JSONB NOT NULL DEFAULT '[]'::JSONB,
     money DECIMAL(20,2) NOT NULL DEFAULT 0.00,
+	paid_money DECIMAL(20,2) NOT NULL DEFAULT 0.00,
 	idempotency_key VARCHAR(255) NOT NULL UNIQUE,
 
 	-- Loại đơn
@@ -43,6 +44,7 @@ CREATE TABLE order_v1 (
 			'creating',
 			'created',
 			'create_failure',
+			'paying',
 			'paid',
 			'store_receive',
 			'waiting_shipping',
@@ -55,6 +57,7 @@ CREATE TABLE order_v1 (
 );
 CREATE INDEX idx_order_v1_admin_type_status_created ON order_v1(admin_account_id, type, status, created_account_id);
 CREATE INDEX idx_order_v1_admin_custome_v1_created ON order_v1(admin_account_id, customer_v1_id, created_account_id);
+
 
 CREATE TABLE order_v1_statistics_admin (
     id UUID PRIMARY KEY DEFAULT uuidv7(),
@@ -93,6 +96,12 @@ CREATE TABLE order_v1_statistics_admin (
 	all_money_this_month INTEGER NOT NULL DEFAULT 0,
 	all_money_last_week INTEGER NOT NULL DEFAULT 0,
 	all_money_last_month INTEGER NOT NULL DEFAULT 0,
+
+	all_money_not_pay INTEGER NOT NULL DEFAULT 0,
+	all_money_not_pay_this_week INTEGER NOT NULL DEFAULT 0,
+	all_money_not_pay_this_month INTEGER NOT NULL DEFAULT 0,
+	all_money_not_pay_last_week INTEGER NOT NULL DEFAULT 0,
+	all_money_not_pay_last_month INTEGER NOT NULL DEFAULT 0,
 
 	admin_account_id UUID NOT NULL UNIQUE,
 	update_time TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -138,6 +147,12 @@ CREATE TABLE order_v1_statistics_account (
 	all_money_this_month INTEGER NOT NULL DEFAULT 0,
 	all_money_last_week INTEGER NOT NULL DEFAULT 0,
 	all_money_last_month INTEGER NOT NULL DEFAULT 0,
+
+	all_money_not_pay INTEGER NOT NULL DEFAULT 0,
+	all_money_not_pay_this_week INTEGER NOT NULL DEFAULT 0,
+	all_money_not_pay_this_month INTEGER NOT NULL DEFAULT 0,
+	all_money_not_pay_last_week INTEGER NOT NULL DEFAULT 0,
+	all_money_not_pay_last_month INTEGER NOT NULL DEFAULT 0,
 
 	account_id UUID NOT NULL UNIQUE,
 	update_time TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
