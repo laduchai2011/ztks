@@ -1,14 +1,67 @@
-import { memo, useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import style from './style.module.scss';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@src/redux';
 import { FaCreditCard } from 'react-icons/fa6';
+import { global_set__data__toast_message } from '@src/redux/slice/Global';
+import { messageType_enum } from '@src/component/ToastMessage/type';
 import TextEditor from '@src/component/TextEditor';
+import { Order_V1_Type_Enum, Order_V1_Type_Type } from '@src/data_struct/order_v1';
+import { isPositiveInteger } from '@src/utility/string';
+import { set__basic_infor, set__is_basic_infor } from '@src/redux/slice/Order_V1';
 
 const Infor1 = () => {
     const dispatch = useDispatch<AppDispatch>();
 
-    const handle_Selected_Order_Type = () => {};
+    const create_status: 'begin' | 'end' = useSelector((state: RootState) => state.Order_V1_Slice.create_status);
+
+    const [title, set__title] = useState<string>('');
+    const [content, set__content] = useState<string>('');
+    const [type, set__type] = useState<Order_V1_Type_Type>(Order_V1_Type_Enum.PRODUCT);
+    const [money, set__money] = useState<string>('');
+
+    useEffect(() => {
+        if (create_status === 'begin') {
+            if (title.trim().length === 0) {
+                dispatch(
+                    global_set__data__toast_message({
+                        message: 'Tiêu đề không được để trống !',
+                        type: messageType_enum.WARN,
+                    })
+                );
+                return;
+            }
+            dispatch(set__basic_infor({ title: title, content: content, type: type, money: Number(money) }));
+            dispatch(set__is_basic_infor(true));
+        }
+    }, [create_status, dispatch, title, content, type, money]);
+
+    const handle_Title = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const value = e.target.value;
+        set__title(value);
+    };
+
+    const handle_Content = (value: string) => {
+        set__content(value);
+    };
+
+    const handle_Selected_Order_Type = (event: React.ChangeEvent<HTMLSelectElement>) => {
+        set__type(event.target.value as Order_V1_Type_Type);
+    };
+
+    const handle_Money = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const value = e.target.value;
+        if (!isPositiveInteger(value)) {
+            dispatch(
+                global_set__data__toast_message({
+                    message: 'Tiền phải là số nguyên dương !',
+                    type: messageType_enum.WARN,
+                })
+            );
+            return;
+        }
+        set__money(value);
+    };
 
     return (
         <div className={style.parent}>
@@ -31,7 +84,12 @@ const Infor1 = () => {
                 </div>
                 <div>
                     <div>
-                        <input placeholder="Nhập tiêu đề" maxLength={255} />
+                        <input
+                            value={title}
+                            onChange={(e) => handle_Title(e)}
+                            placeholder="Nhập tiêu đề"
+                            maxLength={255}
+                        />
                         <div>0/255</div>
                     </div>
                 </div>
@@ -42,7 +100,7 @@ const Infor1 = () => {
                 </div>
                 <div>
                     <div>
-                        <TextEditor />
+                        <TextEditor onChange={(value) => handle_Content(value)} />
                     </div>
                 </div>
             </div>
@@ -53,9 +111,9 @@ const Infor1 = () => {
                             Loại đơn <span>*</span>
                         </div>
                         <div>
-                            <select value={'Sản phẩm'} id="order_type" onChange={handle_Selected_Order_Type}>
-                                <option>Sản phẩm</option>
-                                <option>Dịch vụ</option>
+                            <select value={type} id="order_type" onChange={handle_Selected_Order_Type}>
+                                <option value={Order_V1_Type_Enum.PRODUCT}>{Order_V1_Type_Enum.PRODUCT}</option>
+                                <option value={Order_V1_Type_Enum.SERVICE}>{Order_V1_Type_Enum.SERVICE}</option>
                             </select>
                         </div>
                     </div>
@@ -65,7 +123,7 @@ const Infor1 = () => {
                         </div>
                         <div>
                             <div>
-                                <input placeholder="Tổng số tiền" />
+                                <input value={money} onChange={(e) => handle_Money(e)} placeholder="Tổng số tiền" />
                             </div>
                             <div>VND</div>
                         </div>

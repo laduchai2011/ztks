@@ -1,0 +1,43 @@
+@use 'src/utility/style/mixin.scss' as *;
+
+.parent {
+    box-sizing: border-box;
+    padding: 10px;
+    @include responsive(sm) {
+        padding: 5px;
+    }
+
+    > div:nth-child(1) {
+        box-sizing: border-box;
+        padding: 5px 0;
+    }
+
+    > div:nth-child(2) {
+        > div {
+            margin: 5px 0;
+
+            > div:nth-child(1) {
+                color: gray;
+                font-size: 0.8rem;
+                margin: 3px 0;
+                @include responsive(sm) {
+                    font-size: 0.7rem;
+                }
+            }
+
+            > div:nth-child(2) {
+                box-sizing: border-box;
+                border: 1px solid rgb(231, 231, 231);
+                border-radius: 8px;
+                padding: 8px;
+                max-width: 300px;
+
+                > input {
+                    border: none;
+                    outline: none;
+                    width: 100%;
+                }
+            }
+        }
+    }
+}

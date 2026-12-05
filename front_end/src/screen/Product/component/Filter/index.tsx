@@ -41,6 +41,7 @@ const Filter = () => {
                 from: 0,
                 size: 20,
                 is_delete: is_delete,
+                store_ids: [],
                 search_content: search_text_product,
                 account_id: account_information.added_by_id || '', // Replace with actual account ID
             })

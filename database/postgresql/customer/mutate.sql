@@ -51,3 +51,52 @@ BEGIN
     WHERE phone = p_phone;
 END;
 $$;
+
+
+CREATE OR REPLACE FUNCTION upsert_customer_v1 (
+    p_name VARCHAR(255),
+    p_phone VARCHAR(255),
+    p_address VARCHAR(255)
+)
+RETURNS SETOF customer_v1
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_customer customer_v1%ROWTYPE;
+BEGIN
+    INSERT INTO customer_v1 AS c (
+        name,
+        phone,
+        address
+    )
+    VALUES (
+        p_name,
+        p_phone,
+        p_address
+    )
+    ON CONFLICT (phone)
+    DO UPDATE SET
+        name = EXCLUDED.name,
+        address = EXCLUDED.address,
+        update_time = CURRENT_TIMESTAMP
+    RETURNING c.*
+    INTO v_customer;
+
+    -- Nếu khách hàng đã tồn tại thì lưu thông tin cũ.
+    IF v_customer.create_time < v_customer.update_time THEN
+        INSERT INTO customer_v1_change (
+            name,
+            address,
+            customer_v1_id
+        )
+        VALUES (
+            -- Cần lấy dữ liệu cũ trước khi UPDATE.
+            p_name,
+            p_address,
+            v_customer.id
+        );
+    END IF;
+
+    RETURN NEXT v_customer;
+END;
+$$;

@@ -1,9 +1,13 @@
 DELETE /product_dev
+
 PUT /product_dev
 {
   "mappings": {
     "properties": {
       "account_id": {
+        "type": "keyword"
+      },
+      "store_id": {
         "type": "keyword"
       },
       "search_content": {
@@ -18,7 +22,11 @@ PUT /product_dev
 
 GET /_cat/indices/product_dev?v
 
-DELETE /product_dev/_search
+
+// ========================================
+// SEARCH PRODUCT
+// ========================================
+
 POST /product_dev/_search
 {
   "from": 0,
@@ -35,6 +43,14 @@ POST /product_dev/_search
         {
           "term": {
             "is_delete": false
+          }
+        },
+        {
+          "terms": {
+            "store_id": [
+              "{{store_id_1}}",
+              "{{store_id_2}}"
+            ]
           }
         }
       ],
@@ -68,13 +84,19 @@ POST /product_dev/_search
   ]
 }
 
-PUT _scripts/product_dev_search
+
+// ========================================
+// SEARCH TEMPLATE
+// ========================================
+
+PUT /_scripts/product_dev_search
 {
   "script": {
     "lang": "mustache",
-    "source": {
-      "from": 0,
-      "size": 20,
+    "source": """
+    {
+      "from": {{#toJson}}from{{/toJson}},
+      "size": {{#toJson}}size{{/toJson}},
       "track_total_hits": true,
       "query": {
         "bool": {
@@ -86,9 +108,16 @@ PUT _scripts/product_dev_search
             },
             {
               "term": {
-                "is_delete": false
+                "is_delete": {{#toJson}}is_delete{{/toJson}}
               }
             }
+            {{#store_ids}},
+            {
+              "terms": {
+                "store_id": {{#toJson}}store_ids{{/toJson}}
+              }
+            }
+            {{/store_ids}}
           ],
           "should": [
             {
@@ -119,16 +148,65 @@ PUT _scripts/product_dev_search
         }
       ]
     }
+    """
   }
 }
 
+
+// ========================================
+// SEARCH TEMPLATE - WITH STORE IDS
+// ========================================
+
+GET /product_dev/_search/template
+{
+  "id": "product_search",
+  "params": {
+    "account_id": "account-uuid",
+    "store_ids": [
+      "store-uuid-1",
+      "store-uuid-2"
+    ],
+    "is_delete": false,
+    "search_content": "iphone",
+    "from": 0,
+    "size": 20
+  }
+}
+
+
+// ========================================
+// SEARCH TEMPLATE - WITHOUT STORE IDS
+// ========================================
+
+GET /product_dev/_search/template
+{
+  "id": "product_search",
+  "params": {
+    "account_id": "account-uuid",
+    "is_delete": false,
+    "search_content": "iphone",
+    "from": 0,
+    "size": 20
+  }
+}
+
+
+// ========================================
+// GET ALL PRODUCTS
+// ========================================
+
 GET /product_dev/_search
 {
-  "size": "100",
+  "size": 100,
   "query": {
     "match_all": {}
   }
 }
+
+
+// ========================================
+// UPDATE MISSING IS_DELETE
+// ========================================
 
 POST /product_dev/_update_by_query
 {

@@ -42,6 +42,7 @@ import { zalo_RTK } from './query/zalo_RTK';
 import { chat_session_RTK } from './query/chat_session_RTK';
 import { chat_room_RTK } from './query/chat_room_RTK';
 import { order_RTK } from './query/order_RTK';
+import { order_v1_RTK } from './query/order_v1_RTK';
 import { agent_RTK } from './query/agent_RTK';
 import { note_RTK } from './query/note_RTK';
 import { wallet_RTK } from './query/wallet_RTK';
@@ -100,6 +101,7 @@ export const store = configureStore({
         [chat_session_RTK.reducerPath]: chat_session_RTK.reducer,
         [chat_room_RTK.reducerPath]: chat_room_RTK.reducer,
         [order_RTK.reducerPath]: order_RTK.reducer,
+        [order_v1_RTK.reducerPath]: order_v1_RTK.reducer,
         [agent_RTK.reducerPath]: agent_RTK.reducer,
         [note_RTK.reducerPath]: note_RTK.reducer,
         [wallet_RTK.reducerPath]: wallet_RTK.reducer,
@@ -122,6 +124,7 @@ export const store = configureStore({
             chat_session_RTK.middleware,
             chat_room_RTK.middleware,
             order_RTK.middleware,
+            order_v1_RTK.middleware,
             agent_RTK.middleware,
             note_RTK.middleware,
             wallet_RTK.middleware,

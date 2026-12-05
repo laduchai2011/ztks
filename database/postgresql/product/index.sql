@@ -49,6 +49,7 @@ CREATE TABLE product (
 	CONSTRAINT FK_product_account_id FOREIGN KEY (account_id) REFERENCES account(id)
 );
 CREATE INDEX idx_product_account_id_product_code_id ON product(account_id, product_code_id);
+CREATE INDEX idx_product_account_id_store_id ON product(account_id, store_id);
 
 CREATE TABLE product_total (
 	active_total INTEGER NOT NULL DEFAULT 0,

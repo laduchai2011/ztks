@@ -37,17 +37,20 @@ public class ElasticProductService {
         public String id;
         public String account_id;
         public String search_content;
+        public String store_id;
         public Boolean is_delete;
 
         public ProductDocument(
                 String id,
                 String account_id,
                 String search_content,
+                String store_id,
                 Boolean is_delete
         ) {
             this.id = id;
             this.account_id = account_id;
             this.search_content = search_content;
+            this.store_id = store_id;
             this.is_delete = is_delete;
         }
     }
@@ -58,6 +61,7 @@ public class ElasticProductService {
 
         document.put("account_id", product.account_id);
         document.put("search_content", product.search_content);
+        document.put("store_id", product.store_id);
         document.put(
                 "is_delete",
                 product.is_delete != null ? product.is_delete : false
@@ -74,11 +78,12 @@ public class ElasticProductService {
             String id,
             String account_id,
             String search_content,
+            String store_id,
             Boolean is_delete
     ) throws Exception {
 
         ProductDocument product = new ProductDocument(
-                id, account_id, search_content, is_delete
+                id, account_id, search_content, store_id, is_delete
         );
 
         return client.index(i -> i
@@ -134,6 +139,7 @@ public class ElasticProductService {
             String id,
             String account_id,
             String search_content,
+            String store_id,
             Boolean is_delete
     ) throws Exception {
 
@@ -145,6 +151,10 @@ public class ElasticProductService {
 
         if (search_content != null) {
             document.put("search_content", search_content);
+        }
+
+        if (search_content != null) {
+            document.put("store_id", store_id);
         }
 
         if (is_delete != null) {

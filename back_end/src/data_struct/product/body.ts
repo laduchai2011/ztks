@@ -81,6 +81,7 @@ export interface Product_Search_Body_Field {
     from: number;
     size: number;
     is_delete: boolean;
+    store_ids: string[];
     search_content: string;
     account_id: string;
 }
@@ -105,6 +106,7 @@ export interface Get_Random_Products_Body_Field {
     account_id: string;
     seed: string;
     is_delete: boolean;
+    store_ids: string[];
     limit: number;
     cursor: string | null;
 }

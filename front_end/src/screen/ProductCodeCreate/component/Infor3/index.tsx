@@ -23,7 +23,7 @@ const Infor3 = () => {
     const dispatch = useDispatch<AppDispatch>();
 
     const account: Account_Field | undefined = useSelector((state: RootState) => state.App_Slice.account);
-    const create_status: 'begin' | 'doing' | 'end' = useSelector(
+    const create_status: 'begin' | 'end' = useSelector(
         (state: RootState) => state.Product_Code_Create_Slice.create_status
     );
 

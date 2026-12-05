@@ -40,6 +40,7 @@ public class ProductElasticRepository {
                             product.id().toString(),
                             product.account_id().toString(),
                             product.name() + " " + product.description(),
+                            product.store_id().toString(),
                             product.is_delete()
                     )
             );

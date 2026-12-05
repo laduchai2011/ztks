@@ -40,6 +40,7 @@ const List = () => {
                 account_id,
                 seed: seed_ref.current,
                 is_delete: is_delete,
+                store_ids: [],
                 limit: 20,
                 cursor,
             });

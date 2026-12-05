@@ -11,5 +11,5 @@ function verifySignature(rawBody: string, signature: string, secret: string) {
 
 const signature = signHmac("hello ztks", "zTksProd") as string;
 
-console.log(111111, signature);
-console.log(222222, verifySignature("hello ztks", signature, "ztks_taokosao"));
+// console.log(111111, signature);
+// console.log(222222, verifySignature("hello ztks", signature, "ztks_taokosao"));

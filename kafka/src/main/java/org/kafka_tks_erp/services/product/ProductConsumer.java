@@ -124,7 +124,13 @@ public class ProductConsumer implements Runnable {
                                     ProductDTO.class
                             );
 
-                            elasticProductService.create(product.id().toString(), product.account_id().toString(), product.name() + " " + product.description(), product.is_delete());
+                            elasticProductService.create(
+                                    product.id().toString(),
+                                    product.account_id().toString(),
+                                    product.name() + " " + product.description(),
+                                    product.store_id().toString(),
+                                    product.is_delete()
+                            );
 
                             boolean registered = processedEventService.register(
                                     GROUP_ID,

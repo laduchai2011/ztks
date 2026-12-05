@@ -1,10 +1,44 @@
-import { Order_V1_Field } from '@src/data_struct/order_v1';
+import { Order_V1_Field, Order_V1_Type_Type } from '@src/data_struct/order_v1';
+import { Image_Field } from '@src/data_struct/image';
+import { Video_Field } from '@src/data_struct/video';
+import { Team_Field } from '@src/data_struct/team';
+import { Customer_V1_Field } from '@src/data_struct/customer';
+import { Product_Field } from '@src/data_struct/product';
 
 export interface state_props {
-    // order_V1_detail
     is_show_order_v1_detail: boolean;
     order_v1_detail?: Order_V1_Field;
 
-    // create_order_v1
     is_show_create_order_v1: boolean;
+
+    create_status: 'begin' | 'end';
+
+    is_basic_infor: boolean;
+    is_upload_images: boolean;
+    is_upload_videos: boolean;
+    is_team_infor: boolean;
+    is_customer_infor: boolean;
+    is_product_infor: boolean;
+
+    basic_infor: {
+        title: string;
+        content: string;
+        type: Order_V1_Type_Type;
+        money: number;
+    };
+    upload_images: {
+        urls: Image_Field[];
+    };
+    upload_videos: {
+        urls: Video_Field[];
+    };
+    customer_infor: {
+        customer?: Customer_V1_Field;
+    };
+    team_infor: {
+        team?: Team_Field;
+    };
+    product_infor: {
+        products: Product_Field[];
+    };
 }
