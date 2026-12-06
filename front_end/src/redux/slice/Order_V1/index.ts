@@ -43,6 +43,9 @@ const initialState: state_props = {
     product_infor: {
         products: [],
     },
+
+    searched_product_ids: [],
+    store_ids: [],
 };
 
 const Order_V1_Slice = createSlice({
@@ -112,6 +115,14 @@ const Order_V1_Slice = createSlice({
         set__product_infor: (state, action: PayloadAction<{ products: Product_Field[] }>) => {
             state.product_infor = action.payload;
         },
+
+        // filter
+        set__searched_product_ids: (state, action: PayloadAction<string[]>) => {
+            state.searched_product_ids = action.payload;
+        },
+        set__store_ids: (state, action: PayloadAction<string[]>) => {
+            state.store_ids = action.payload;
+        },
     },
 });
 
@@ -146,6 +157,10 @@ export const {
     // product_info
     set__is_product_infor,
     set__product_infor,
+
+    // filter
+    set__searched_product_ids,
+    set__store_ids,
 } = Order_V1_Slice.actions;
 
 export default Order_V1_Slice.reducer;

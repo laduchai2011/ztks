@@ -3,6 +3,7 @@ import { Team_Field, Cursor_Team_Field, Team_Member_Field, Cursor_Team_Member_Fi
 import {
     Get_Teams_Body_Field,
     Get_Team_Members_Body_Field,
+    Get_My_Team_Members_Body_Field,
     Get_Team_By_Id_Body_Field,
     Get_Team_Leader_Body_Field,
     Create_Team_Body_Field,
@@ -47,6 +48,24 @@ export const team_RTK = createApi({
         _get_Team_Members_: builder.query<My_Response_Field<Cursor_Team_Member_Field>, Get_Team_Members_Body_Field>({
             query: (body) => ({
                 url: TEAM_API.GET_TEAM_MEMBERS,
+                method: 'POST',
+                body,
+            }),
+            providesTags: (result) => [
+                { type: 'Team_Member', id: 'LIST' },
+
+                ...(result?.data?.items ?? []).map((teamMember) => ({
+                    type: 'Team_Member' as const,
+                    id: teamMember.id,
+                })),
+            ],
+        }),
+        _get_My_Team_Members_: builder.query<
+            My_Response_Field<Cursor_Team_Member_Field>,
+            Get_My_Team_Members_Body_Field
+        >({
+            query: (body) => ({
+                url: TEAM_API.GET_MY_TEAM_MEMBERS,
                 method: 'POST',
                 body,
             }),
@@ -143,6 +162,7 @@ export const team_RTK = createApi({
 export const {
     useLazy_get_Teams_Query,
     useLazy_get_Team_Members_Query,
+    useLazy_get_My_Team_Members_Query,
     useLazy_get_Team_By_Id_Query,
     useLazy_get_Team_Leader_Query,
     use_create_Team_Mutation,

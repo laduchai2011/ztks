@@ -197,7 +197,7 @@ CREATE OR REPLACE FUNCTION get_random_products (
     p_account_id UUID,
     p_seed UUID,
     p_is_delete BOOLEAN,
-    p_store_ids UUID[] DEFAULT NULL,
+    p_store_ids UUID[],
     p_limit INTEGER DEFAULT 20,
     p_cursor TEXT DEFAULT NULL
 )

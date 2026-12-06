@@ -558,3 +558,63 @@ BEGIN
     RETURN v_team;
 END;
 $$;
+
+CREATE OR REPLACE FUNCTION get_my_team_members (
+    p_account_id UUID,
+    p_limit INTEGER DEFAULT 20,
+    p_cursor UUID DEFAULT NULL
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_items JSONB;
+    v_next_cursor UUID;
+    v_has_more BOOLEAN;
+BEGIN
+    p_limit := LEAST(GREATEST(p_limit, 1), 100);
+
+    WITH filtered AS (
+        SELECT tm.*
+        FROM team_member tm
+        WHERE tm.account_id = p_account_id
+          AND tm.is_delete = FALSE
+          AND (p_cursor IS NULL OR tm.id < p_cursor)
+        ORDER BY tm.id DESC
+        LIMIT p_limit + 1
+    ),
+    numbered AS (
+        SELECT
+            *,
+            ROW_NUMBER() OVER (ORDER BY id DESC) AS rn
+        FROM filtered
+    )
+    SELECT
+        COALESCE(
+            JSONB_AGG(
+                TO_JSONB(n) - 'rn'
+                ORDER BY n.id DESC
+            ) FILTER (WHERE n.rn <= p_limit),
+            '[]'::JSONB
+        ),
+        BOOL_OR(n.rn > p_limit),
+        (
+            ARRAY_AGG(n.id ORDER BY n.id ASC)
+            FILTER (WHERE n.rn <= p_limit)
+        )[1]
+    INTO
+        v_items,
+        v_has_more,
+        v_next_cursor
+    FROM numbered n;
+
+    RETURN JSONB_BUILD_OBJECT(
+        'items', v_items,
+        'next_cursor',
+            CASE
+                WHEN v_has_more THEN v_next_cursor
+                ELSE NULL
+            END
+    );
+END;
+$$;

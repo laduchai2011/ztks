@@ -41,4 +41,7 @@ export interface state_props {
     product_infor: {
         products: Product_Field[];
     };
+
+    searched_product_ids: string[];
+    store_ids: string[];
 }

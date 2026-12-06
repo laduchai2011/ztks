@@ -200,135 +200,137 @@
                 border: 1px solid rgb(226, 226, 226);
                 border-radius: 8px;
                 width: 100%;
-                overflow-x: auto;
+                max-height: 800px;
+                overflow: auto;
                 @include small-scroll-xx(3px);
+                @include small-scroll-yy(3px);
 
-                > div {
-                    @include center-of-row;
-                    box-sizing: border-box;
-                    padding: 5px;
-                    width: max-content;
-                    position: relative;
+                // > div {
+                //     @include center-of-row;
+                //     box-sizing: border-box;
+                //     padding: 5px;
+                //     width: max-content;
+                //     position: relative;
 
-                    > div {
-                        box-sizing: border-box;
-                        padding: 5px;
+                //     > div {
+                //         box-sizing: border-box;
+                //         padding: 5px;
 
-                        > span {
-                            font-size: 0.6rem;
-                            color: gray;
-                        }
-                    }
+                //         > span {
+                //             font-size: 0.6rem;
+                //             color: gray;
+                //         }
+                //     }
 
-                    > div:nth-child(1) {
-                        position: absolute;
-                        top: -5px;
-                        left: -5px;
-                        @include center-of-row;
+                //     > div:nth-child(1) {
+                //         position: absolute;
+                //         top: -5px;
+                //         left: -5px;
+                //         @include center-of-row;
 
-                        > div {
-                            color: gray;
-                            font-size: 0.8rem;
-                            margin: 0 3px;
-                        }
-                    }
+                //         > div {
+                //             color: gray;
+                //             font-size: 0.8rem;
+                //             margin: 0 3px;
+                //         }
+                //     }
 
-                    > div:nth-child(2) {
-                        width: 50px;
-                        @include center-of-rectangle;
-                    }
+                //     > div:nth-child(2) {
+                //         width: 50px;
+                //         @include center-of-rectangle;
+                //     }
 
-                    > div:nth-child(3) {
-                        width: 200px;
-                    }
+                //     > div:nth-child(3) {
+                //         width: 200px;
+                //     }
 
-                    > div:nth-child(4) {
-                        width: 150px;
-                        color: rgb(255, 115, 0);
-                    }
+                //     > div:nth-child(4) {
+                //         width: 150px;
+                //         color: rgb(255, 115, 0);
+                //     }
 
-                    > div:nth-child(5) {
-                        width: 200px;
-                        color: rgb(34, 204, 0);
-                    }
+                //     > div:nth-child(5) {
+                //         width: 200px;
+                //         color: rgb(34, 204, 0);
+                //     }
 
-                    > div:nth-child(6) {
-                        width: 200px;
-                    }
+                //     > div:nth-child(6) {
+                //         width: 200px;
+                //     }
 
-                    > div:nth-child(7) {
-                        width: 200px;
-                    }
+                //     > div:nth-child(7) {
+                //         width: 200px;
+                //     }
 
-                    > div:nth-child(8) {
-                        width: 200px;
-                    }
+                //     > div:nth-child(8) {
+                //         width: 200px;
+                //     }
 
-                    > div:nth-child(9) {
-                        @include center-of-row;
+                //     > div:nth-child(9) {
+                //         @include center-of-row;
 
-                        > input {
-                            border: none;
-                            outline: none;
-                            box-sizing: border-box;
-                            padding: 5px;
-                            border-radius: 5px;
-                            background-color: rgb(255, 249, 228);
-                            width: 50px;
-                            margin: 0 5px;
-                            text-align: center;
-                            color: rgb(255, 115, 0);
-                        }
+                //         > input {
+                //             border: none;
+                //             outline: none;
+                //             box-sizing: border-box;
+                //             padding: 5px;
+                //             border-radius: 5px;
+                //             background-color: rgb(255, 249, 228);
+                //             width: 50px;
+                //             margin: 0 5px;
+                //             text-align: center;
+                //             color: rgb(255, 115, 0);
+                //         }
 
-                        > svg {
-                            color: rgb(255, 115, 0);
+                //         > svg {
+                //             color: rgb(255, 115, 0);
 
-                            &:active {
-                                scale: 1.5;
-                            }
-                        }
-                    }
+                //             &:active {
+                //                 scale: 1.5;
+                //             }
+                //         }
+                //     }
 
-                    > div:nth-child(10) {
-                        width: 120px;
-                        @include center-of-rectangle;
-                    }
+                //     > div:nth-child(10) {
+                //         width: 120px;
+                //         @include center-of-rectangle;
+                //     }
 
-                    > div:nth-child(11) {
-                        width: 120px;
-                        @include center-of-rectangle;
+                //     > div:nth-child(11) {
+                //         width: 120px;
+                //         @include center-of-rectangle;
 
-                        > div {
-                            box-sizing: border-box;
-                            padding: 5px 10px;
-                            border-radius: 5px;
-                            background-color: rgb(198, 234, 255);
-                            color: rgb(0, 162, 255);
-                            user-select: none;
-                            cursor: pointer;
+                //         > div {
+                //             box-sizing: border-box;
+                //             padding: 5px 10px;
+                //             border-radius: 5px;
+                //             background-color: rgb(198, 234, 255);
+                //             color: rgb(0, 162, 255);
+                //             user-select: none;
+                //             cursor: pointer;
 
-                            &:hover {
-                                background-color: rgb(162, 221, 255);
-                            }
+                //             &:hover {
+                //                 background-color: rgb(162, 221, 255);
+                //             }
 
-                            &:active {
-                                background-color: rgb(198, 234, 255);
-                            }
-                        }
-                    }
+                //             &:active {
+                //                 background-color: rgb(198, 234, 255);
+                //             }
+                //         }
+                //     }
 
-                    > div:nth-child(12) {
-                        width: 120px;
-                        @include center-of-rectangle;
-                        color: blue;
-                        user-select: none;
-                        cursor: pointer;
+                //     > div:nth-child(12) {
+                //         width: 120px;
+                //         @include center-of-rectangle;
+                //         color: blue;
+                //         user-select: none;
+                //         cursor: pointer;
 
-                        &:hover {
-                            text-decoration: underline;
-                        }
-                    }
-                }
+                //         &:hover {
+                //             text-decoration: underline;
+                //         }
+                //     }
+                // }
             }
 
             > div:nth-child(3) {

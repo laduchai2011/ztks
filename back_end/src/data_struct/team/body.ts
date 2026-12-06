@@ -12,6 +12,12 @@ export interface Get_Team_Members_Body_Field {
     team_id: string;
 }
 
+export interface Get_My_Team_Members_Body_Field {
+    cursor?: string;
+    limit: number;
+    account_id: string;
+}
+
 export interface Get_Team_Leader_Body_Field {
     team_id: string;
 }

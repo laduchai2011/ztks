@@ -59,6 +59,7 @@ CREATE INDEX idx_order_v1_admin_type_status_created ON order_v1(admin_account_id
 CREATE INDEX idx_order_v1_admin_custome_v1_created ON order_v1(admin_account_id, customer_v1_id, created_account_id);
 
 
+
 CREATE TABLE order_v1_statistics_admin (
     id UUID PRIMARY KEY DEFAULT uuidv7(),
 	all_quantity INTEGER NOT NULL DEFAULT 0,
