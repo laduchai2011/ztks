@@ -17,7 +17,7 @@ const List = () => {
     const new_team: Team_Field | undefined = useSelector((state: RootState) => state.Team_Slice.new_team);
 
     const [team_list, set__team_list] = useState<Team_Field[]>([]);
-    const limit = 5;
+    const limit = 30;
     const [cursor, set__cursor] = useState<string | undefined>(undefined);
     const [next_cursor, set__next_cursor] = useState<string | undefined>(undefined);
     const [has_more, set__has_more] = useState<boolean>(false);

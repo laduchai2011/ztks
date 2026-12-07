@@ -315,71 +315,6 @@ BEGIN
 END;
 $$;
 
--- CREATE OR REPLACE FUNCTION get_shop_role (
---     p_type VARCHAR(50),
--- 	p_is_lock BOOLEAN,
---     p_is_delete BOOLEAN,
--- 	p_shop_id UUID, 
--- 	p_account_id UUID
--- )
--- RETURNS SETOF shop_role
--- LANGUAGE plpgsql
--- AS $$
--- BEGIN
---     RETURN QUERY
---     SELECT *
---     FROM shop_role
---     WHERE shop_id = p_shop_id 
--- 		AND account_id = p_account_id
--- 		AND type = p_type
--- 		AND is_lock = p_is_lock
--- 		AND is_delete = p_is_delete;
--- END;
--- $$;
-
--- CREATE OR REPLACE FUNCTION get_depot_role (
---     p_type VARCHAR(50),
--- 	p_is_lock BOOLEAN,
---     p_is_delete BOOLEAN,
--- 	p_depot_id UUID, 
--- 	p_account_id UUID
--- )
--- RETURNS SETOF depot_role
--- LANGUAGE plpgsql
--- AS $$
--- BEGIN
---     RETURN QUERY
---     SELECT *
---     FROM depot_role
---     WHERE depot_id = p_depot_id 
--- 		AND account_id = p_account_id
--- 		AND type = p_type
--- 		AND is_lock = p_is_lock
--- 		AND is_delete = p_is_delete;
--- END;
--- $$;
-
--- CREATE OR REPLACE FUNCTION get_store_role (
---     p_type VARCHAR(50),
--- 	p_is_lock BOOLEAN,
---     p_is_delete BOOLEAN,
--- 	p_store_id UUID, 
--- 	p_account_id UUID
--- )
--- RETURNS SETOF store_role
--- LANGUAGE plpgsql
--- AS $$
--- BEGIN
---     RETURN QUERY
---     SELECT *
---     FROM store_role
---     WHERE store_id = p_store_id 
--- 		AND account_id = p_account_id
--- 		AND type = p_type
--- 		AND is_lock = p_is_lock
--- 		AND is_delete = p_is_delete;
--- END;
--- $$;
 
 -- DROP FUNCTION get_latest_shop_pay_with_shop_id(uuid)
 CREATE OR REPLACE FUNCTION get_latest_shop_pay_with_shop_id (
@@ -399,132 +334,6 @@ BEGIN
 END;
 $$;
 
-
--- CREATE OR REPLACE FUNCTION get_shop_role_statistics_for_one_team (
---     p_team_id UUID,
---     p_shop_id UUID,
---     p_type VARCHAR(50)
--- )
--- RETURNS TABLE (
---     total_members BIGINT,
---     locked_members BIGINT
--- )
--- LANGUAGE plpgsql
--- AS $$
--- BEGIN
---     IF p_type NOT IN ('sales', 'store') OR p_type IS NULL THEN
---         RAISE EXCEPTION 'Invalid type: %. Allowed values: sales, store', p_type;
---     END IF;
-
---     RETURN QUERY
---     SELECT
---         COUNT(*) AS total_members,
---         COUNT(*) FILTER (
---             WHERE sr.id IS NULL
---                OR (
---                     sr.is_lock = TRUE
---                     AND sr.is_delete = FALSE
---                )
---         ) AS locked_members
---     FROM team_member tm
---     LEFT JOIN shop_role sr
---         ON sr.account_id = tm.account_id
---        AND sr.shop_id = p_shop_id
---        AND sr.type = p_type
---        AND sr.is_delete = FALSE
---     WHERE tm.team_id = p_team_id
---       AND tm.is_delete = FALSE;
--- END;
--- $$;
-
-
--- CREATE OR REPLACE FUNCTION get_shop_role_for_one_account (
---     p_account_id UUID,
---     p_shop_id UUID,
---     p_type VARCHAR(50)
--- )
--- RETURNS SETOF shop_role
--- LANGUAGE plpgsql
--- AS $$
--- BEGIN
---     IF p_type IS NULL OR p_type NOT IN ('sales', 'store') THEN
---         RAISE EXCEPTION
---             'Invalid type: %. Allowed values: sales, store',
---             p_type;
---     END IF;
-
---     RETURN QUERY
---     SELECT sr.*
---     FROM shop_role sr
---     WHERE sr.account_id = p_account_id
---       AND sr.shop_id = p_shop_id
---       AND sr.type = p_type
---       AND sr.is_delete = FALSE;
--- END;
--- $$;
-
-
--- CREATE OR REPLACE FUNCTION get_depot_role_statistics_for_one_team (
---     p_team_id UUID,
---     p_depot_id UUID,
---     p_type VARCHAR(50)
--- )
--- RETURNS TABLE (
---     total_members BIGINT,
---     locked_members BIGINT
--- )
--- LANGUAGE plpgsql
--- AS $$
--- BEGIN
---     IF p_type NOT IN ('sales', 'store') OR p_type IS NULL THEN
---         RAISE EXCEPTION 'Invalid type: %. Allowed values: sales, store', p_type;
---     END IF;
-
---     RETURN QUERY
---     SELECT
---         COUNT(*) AS total_members,
---         COUNT(*) FILTER (
---             WHERE dr.id IS NULL
---                OR (
---                     dr.is_lock = TRUE
---                     AND dr.is_delete = FALSE
---                )
---         ) AS locked_members
---     FROM team_member tm
---     LEFT JOIN depot_role dr
---         ON dr.account_id = tm.account_id
---        AND dr.depot_id = p_depot_id
---        AND dr.type = p_type
---        AND dr.is_delete = FALSE
---     WHERE tm.team_id = p_team_id
---       AND tm.is_delete = FALSE;
--- END;
--- $$;
-
--- CREATE OR REPLACE FUNCTION get_depot_role_for_one_account (
---     p_account_id UUID,
---     p_depot_id UUID,
---     p_type VARCHAR(50)
--- )
--- RETURNS SETOF depot_role
--- LANGUAGE plpgsql
--- AS $$
--- BEGIN
---     IF p_type IS NULL OR p_type NOT IN ('sales', 'store') THEN
---         RAISE EXCEPTION
---             'Invalid type: %. Allowed values: sales, store',
---             p_type;
---     END IF;
-
---     RETURN QUERY
---     SELECT dr.*
---     FROM depot_role dr
---     WHERE dr.account_id = p_account_id
---       AND dr.shop_id = p_shop_id
---       AND dr.type = p_type
---       AND dr.is_delete = FALSE;
--- END;
--- $$;
 
 CREATE OR REPLACE FUNCTION get_team_shops (
     p_team_id UUID,
@@ -775,4 +584,34 @@ BEGIN
         'next_cursor', v_next_cursor
     );
 END;
+$$;
+
+
+CREATE OR REPLACE FUNCTION get_store_ids_by_team_id (
+    p_team_id UUID
+)
+RETURNS TEXT[]
+LANGUAGE sql
+STABLE
+AS $$
+    SELECT COALESCE(
+        ARRAY_AGG(DISTINCT tsds.store_id::TEXT),
+        ARRAY[]::TEXT[]
+    )
+    FROM team t
+    INNER JOIN team_shop ts
+        ON ts.team_id = t.id
+    INNER JOIN team_shop_depot tsd
+        ON tsd.team_shop_id = ts.id
+    INNER JOIN team_shop_depot_store tsds
+        ON tsds.team_shop_depot_id = tsd.id
+    WHERE t.id = p_team_id
+      AND t.is_lock = FALSE
+      AND t.is_delete = FALSE
+      AND ts.is_lock = FALSE
+      AND ts.is_delete = FALSE
+      AND tsd.is_lock = FALSE
+      AND tsd.is_delete = FALSE
+      AND tsds.is_lock = FALSE
+      AND tsds.is_delete = FALSE;
 $$;

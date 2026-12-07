@@ -16,7 +16,7 @@ class MutateDB_Create_Team {
             try {
                 await client.query('BEGIN');
 
-                const result = await pool.query<Team_Field>('SELECT * FROM create_team($1, $2, $3::UUID)', [
+                const result = await client.query<Team_Field>('SELECT * FROM create_team($1, $2, $3::UUID)', [
                     this._create_team_body.name,
                     this._create_team_body.type,
                     this._create_team_body.admin_account_id,
@@ -28,7 +28,13 @@ class MutateDB_Create_Team {
                     return result.rows[0];
                 }
             } catch (error) {
-                console.error('PostgreSQL error:', error);
+                try {
+                    await client.query('ROLLBACK');
+                } catch (rollbackError) {
+                    console.error('Rollback error:', rollbackError);
+                }
+
+                console.error('Create_Product error:', error);
                 throw error;
             } finally {
                 client.release();

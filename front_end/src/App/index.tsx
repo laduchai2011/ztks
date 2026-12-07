@@ -206,36 +206,36 @@ const App = () => {
     useEffect(() => {
         if (!account) return;
 
-        let sip: My_Sip | null = null;
-        let mounted = true;
+        // let sip: My_Sip | null = null;
+        // let mounted = true;
 
-        (async () => {
-            const res = await get_Call_Agent_With_Account_Id({ account_id: '' });
+        // (async () => {
+        //     const res = await get_Call_Agent_With_Account_Id({ account_id: '' });
 
-            if (!(res.data?.is_success && res.data.data)) {
-                console.error('Failed to get call agent');
-                return;
-            }
+        //     if (!(res.data?.is_success && res.data.data)) {
+        //         console.error('Failed to get call agent');
+        //         return;
+        //     }
 
-            if (!mounted) return;
+        //     if (!mounted) return;
 
-            sip = new My_Sip(res.data.data.agent_code, res.data.data.password);
+        //     sip = new My_Sip(res.data.data.agent_code, res.data.data.password);
 
-            sip.create_User_Agent();
-            sip.create_Registerer();
+        //     sip.create_User_Agent();
+        //     sip.create_Registerer();
 
-            await sip.connect_Sip();
+        //     await sip.connect_Sip();
 
-            set__my_sip(sip);
-        })();
+        //     set__my_sip(sip);
+        // })();
 
-        return () => {
-            mounted = false;
+        // return () => {
+        //     mounted = false;
 
-            if (sip) {
-                void sip.disconnect_Sip();
-            }
-        };
+        //     if (sip) {
+        //         void sip.disconnect_Sip();
+        //     }
+        // };
     }, [dispatch, get_Call_Agent_With_Account_Id, account]);
 
     useEffect(() => {

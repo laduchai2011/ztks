@@ -4,6 +4,7 @@ import { Video_Field } from '@src/data_struct/video';
 import { Team_Field } from '@src/data_struct/team';
 import { Customer_V1_Field } from '@src/data_struct/customer';
 import { Product_Field } from '@src/data_struct/product';
+import { Create_Order_V1_Inventory_Reservation_Body_Field } from '@src/data_struct/order_v1/body';
 
 export interface state_props {
     is_show_order_v1_detail: boolean;
@@ -42,6 +43,10 @@ export interface state_props {
         products: Product_Field[];
     };
 
-    searched_product_ids: string[];
+    selected_team?: Team_Field;
     store_ids: string[];
+
+    searched_product_ids: string[];
+
+    inventory_reservations: Create_Order_V1_Inventory_Reservation_Body_Field[];
 }

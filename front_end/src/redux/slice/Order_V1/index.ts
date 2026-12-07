@@ -6,6 +6,7 @@ import { Video_Field } from '@src/data_struct/video';
 import { Customer_V1_Field } from '@src/data_struct/customer';
 import { Team_Field } from '@src/data_struct/team';
 import { Product_Field } from '@src/data_struct/product';
+import { Create_Order_V1_Inventory_Reservation_Body_Field } from '@src/data_struct/order_v1/body';
 
 const initialState: state_props = {
     is_show_order_v1_detail: false,
@@ -44,8 +45,11 @@ const initialState: state_props = {
         products: [],
     },
 
-    searched_product_ids: [],
+    selected_team: undefined,
     store_ids: [],
+
+    searched_product_ids: [],
+    inventory_reservations: [],
 };
 
 const Order_V1_Slice = createSlice({
@@ -116,12 +120,24 @@ const Order_V1_Slice = createSlice({
             state.product_infor = action.payload;
         },
 
+        // selected_team
+        set__selected_team: (state, action: PayloadAction<Team_Field | undefined>) => {
+            state.selected_team = action.payload;
+        },
+        set__store_ids: (state, action: PayloadAction<string[]>) => {
+            state.store_ids = action.payload;
+        },
+
         // filter
         set__searched_product_ids: (state, action: PayloadAction<string[]>) => {
             state.searched_product_ids = action.payload;
         },
-        set__store_ids: (state, action: PayloadAction<string[]>) => {
-            state.store_ids = action.payload;
+
+        add__inventory_reservation: (
+            state,
+            action: PayloadAction<Create_Order_V1_Inventory_Reservation_Body_Field>
+        ) => {
+            state.inventory_reservations = [...state.inventory_reservations, action.payload];
         },
     },
 });
@@ -158,9 +174,14 @@ export const {
     set__is_product_infor,
     set__product_infor,
 
+    // selected_team
+    set__selected_team,
+    set__store_ids,
+
     // filter
     set__searched_product_ids,
-    set__store_ids,
+
+    add__inventory_reservation,
 } = Order_V1_Slice.actions;
 
 export default Order_V1_Slice.reducer;

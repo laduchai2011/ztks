@@ -33,8 +33,6 @@ export function useLoadMore<T>({ fetchData }: UseLoadMoreProps<T>) {
 
                 const response = await fetchData(cursor);
 
-                console.log(11111, response);
-
                 setItems((prev) => (reset ? response.items : [...prev, ...response.items]));
 
                 cursorRef.current = response.next_cursor;

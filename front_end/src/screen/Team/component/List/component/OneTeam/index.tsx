@@ -17,7 +17,7 @@ const OneTeam: FC<{ data: Team_Field }> = ({ data }) => {
     const [leader_account, set__leader_account] = useState<Account_Field | undefined>(undefined);
 
     const [get_Team_Leader] = useLazy_get_Team_Leader_Query();
-    const [get_Account] = useLazy_get_Account_With_Id_Query();
+    const [get_Account_With_Id] = useLazy_get_Account_With_Id_Query();
 
     useEffect(() => {
         async function get_Infor() {
@@ -25,7 +25,7 @@ const OneTeam: FC<{ data: Team_Field }> = ({ data }) => {
                 const res_team_leader = await get_Team_Leader({ team_id: data.id });
                 const res_data_team_leader = res_team_leader.data;
                 if (res_data_team_leader?.is_success && res_data_team_leader.data) {
-                    const res_account = await get_Account({ id: res_data_team_leader.data.account_id });
+                    const res_account = await get_Account_With_Id({ id: res_data_team_leader.data.account_id });
                     const res_data_account = res_account.data;
                     if (res_data_account?.is_success && res_data_account.data) {
                         set__leader_account(res_data_account.data);
@@ -37,7 +37,7 @@ const OneTeam: FC<{ data: Team_Field }> = ({ data }) => {
         }
 
         get_Infor();
-    }, [data, get_Team_Leader, get_Account]);
+    }, [data, get_Team_Leader, get_Account_With_Id]);
 
     const handle_Type_Class = () => {
         switch (data.type) {

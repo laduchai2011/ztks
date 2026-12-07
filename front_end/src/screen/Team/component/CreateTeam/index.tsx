@@ -25,7 +25,7 @@ const CreateTeam = () => {
 
     const [create_team_body, set__team_shop_body] = useState<Create_Team_Body_Field>({
         name: '',
-        type: Team_Type_Enum.SALE,
+        type: Team_Type_Enum.SALES,
         admin_account_id: '',
     });
 
@@ -63,7 +63,7 @@ const CreateTeam = () => {
 
     const handle_Type_Style = (type: Team_Type_Type) => {
         switch (create_team_body.type) {
-            case Team_Type_Enum.SALE: {
+            case Team_Type_Enum.SALES: {
                 if (type === create_team_body.type) {
                     return style.selected_sale;
                 }
@@ -165,8 +165,8 @@ const CreateTeam = () => {
                     <div className={style.type}>
                         <div>
                             <div
-                                className={handle_Type_Style(Team_Type_Enum.SALE)}
-                                onClick={() => handle_Type_Click(Team_Type_Enum.SALE)}
+                                className={handle_Type_Style(Team_Type_Enum.SALES)}
+                                onClick={() => handle_Type_Click(Team_Type_Enum.SALES)}
                             >
                                 Bán hàng
                             </div>

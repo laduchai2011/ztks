@@ -21,6 +21,7 @@ class QueryDB_Get_Team_Leader {
                 }
             } catch (error) {
                 console.error(error);
+                throw error;
             }
         }
     }

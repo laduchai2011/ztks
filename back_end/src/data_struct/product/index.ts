@@ -50,6 +50,8 @@ export interface Product_Hit_Field {
         _source: {
             account_id: string;
             search_content: string;
+            store_id: string;
+            is_delete: boolean;
         };
     }[];
 }
