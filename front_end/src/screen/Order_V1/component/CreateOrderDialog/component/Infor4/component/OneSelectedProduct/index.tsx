@@ -1,8 +1,8 @@
 import { FC, memo, useState, useEffect } from 'react';
 import style from './style.module.scss';
 import { useNavigate } from 'react-router-dom';
-import { useDispatch, useSelector } from 'react-redux';
-import { AppDispatch, RootState } from '@src/redux';
+import { useDispatch } from 'react-redux';
+import { AppDispatch } from '@src/redux';
 import { route_enum } from '@src/router/type';
 import { IoCloseOutline } from 'react-icons/io5';
 import { Product_Field } from '@src/data_struct/product';
@@ -14,6 +14,7 @@ import {
     useLazy_get_Depot_By_Id_Query,
     useLazy_get_Store_By_Id_Query,
 } from '@src/redux/query/shop_RTK';
+import { sub__inventory_reservation } from '@src/redux/slice/Order_V1';
 
 const OneSelectedProduct: FC<{
     inventory_reservation: Create_Order_V1_Inventory_Reservation_Body_Field;
@@ -87,6 +88,10 @@ const OneSelectedProduct: FC<{
             });
     }, [get_Shop_By_Id, depot]);
 
+    const handle_Delete_Inventory_Reservation = () => {
+        dispatch(sub__inventory_reservation({ index: index }));
+    };
+
     const handle_Go_To_Product_Detail = () => {
         navigate(route_enum.PRODUCT_DETAIL + '/' + `${inventory_reservation.product_id}`);
     };
@@ -95,7 +100,7 @@ const OneSelectedProduct: FC<{
         <div className={style.parent}>
             <div>
                 <div>{index}</div>
-                <IoCloseOutline size={20} />
+                <IoCloseOutline onClick={handle_Delete_Inventory_Reservation} size={20} />
             </div>
             <div>
                 <div>Tên</div>

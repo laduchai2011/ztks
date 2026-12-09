@@ -1,4 +1,4 @@
-import { FC, memo, useState, useEffect } from 'react';
+import { FC, memo, useState, useEffect, useRef } from 'react';
 import style from './style.module.scss';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
@@ -23,11 +23,15 @@ const OneProduct: FC<{ data: Product_Field; index: number }> = ({ data, index })
     const navigate = useNavigate();
     const dispatch = useDispatch<AppDispatch>();
 
+    const parent_element = useRef<HTMLDivElement | null>(null);
+
     const [store, set__store] = useState<Store_Field | null>(null);
     const [depot, set__depot] = useState<Depot_Field | null>(null);
     const [shop, set__shop] = useState<Shop_Field | null>(null);
 
     const [order_amount, set__order_amount] = useState<number>(1);
+    const [checked, set__checked] = useState<boolean>(false);
+    const [is_lock_total, set__is_lock_total] = useState<boolean>(false);
 
     const [get_Store_By_Id] = useLazy_get_Store_By_Id_Query();
     const [get_Depot_By_Id] = useLazy_get_Depot_By_Id_Query();
@@ -101,7 +105,9 @@ const OneProduct: FC<{ data: Product_Field; index: number }> = ({ data, index })
     };
 
     const handle_Increase_Order_Amount = () => {
-        set__order_amount(order_amount + 1);
+        if (order_amount < data.quantity_in - data.quantity_out) {
+            set__order_amount(order_amount + 1);
+        }
     };
 
     const handle_Add_Product_To_Selected = () => {
@@ -123,17 +129,36 @@ const OneProduct: FC<{ data: Product_Field; index: number }> = ({ data, index })
         dispatch(add__inventory_reservation(inventory_reservations));
     };
 
+    useEffect(() => {
+        if (!parent_element.current) return;
+        const parentElement = parent_element.current;
+        if (checked) {
+            parentElement.classList.add(style.checked);
+        } else {
+            parentElement.classList.remove(style.checked);
+        }
+    }, [checked]);
+
+    useEffect(() => {
+        if (!data || !shop || !depot || !store) return;
+        if (data.is_lock || shop.is_lock || depot.is_lock || store.is_lock) {
+            set__is_lock_total(true);
+        } else {
+            set__is_lock_total(false);
+        }
+    }, [data, shop, depot, store]);
+
     if (!data) return;
 
     return (
-        <div className={style.parent}>
+        <div className={style.parent} ref={parent_element}>
             <div>
                 <div>{index + 1}</div>
-                {data.is_lock && <FiLock color="red" size={12} />}
-                {!data.is_lock && <FiUnlock color="red" size={12} />}
+                {is_lock_total && <FiLock color="red" size={12} />}
+                {!is_lock_total && <FiUnlock color="red" size={12} />}
             </div>
             <div>
-                <input type="checkbox" />
+                <input checked={checked} onChange={(e) => set__checked(e.target.checked)} type="checkbox" />
             </div>
             <div>
                 {data.name} <span>(Tên)</span>
@@ -159,11 +184,8 @@ const OneProduct: FC<{ data: Product_Field; index: number }> = ({ data, index })
                 <CgMathPlus onClick={handle_Increase_Order_Amount} />
             </div>
             <div>
-                {store?.is_lock ? (
-                    <div style={{ color: 'red' }}>Đã khóa</div>
-                ) : (
-                    <div style={{ color: 'green' }}>Đang mở</div>
-                )}
+                {is_lock_total && <div style={{ color: 'red' }}>Đã khóa</div>}
+                {!is_lock_total && <div style={{ color: 'green' }}>Đang mở</div>}
                 <span>(Khóa)</span>
             </div>
             <div>

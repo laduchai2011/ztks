@@ -56,45 +56,71 @@ $$;
 CREATE OR REPLACE FUNCTION upsert_customer_v1 (
     p_name VARCHAR(255),
     p_phone VARCHAR(255),
-    p_address VARCHAR(255)
+    p_address VARCHAR(255),
+    p_member_account_id UUID,
+    p_admin_account_id UUID
 )
 RETURNS SETOF customer_v1
 LANGUAGE plpgsql
 AS $$
 DECLARE
     v_customer customer_v1%ROWTYPE;
+    v_old_customer customer_v1%ROWTYPE;
 BEGIN
-    INSERT INTO customer_v1 AS c (
-        name,
-        phone,
-        address
-    )
-    VALUES (
-        p_name,
-        p_phone,
-        p_address
-    )
-    ON CONFLICT (phone)
-    DO UPDATE SET
-        name = EXCLUDED.name,
-        address = EXCLUDED.address,
-        update_time = CURRENT_TIMESTAMP
-    RETURNING c.*
-    INTO v_customer;
+    -- Khóa theo số điện thoại để tránh concurrent upsert.
+    PERFORM pg_advisory_xact_lock(
+        hashtextextended(p_phone, 0)
+    );
 
-    -- Nếu khách hàng đã tồn tại thì lưu thông tin cũ.
-    IF v_customer.create_time < v_customer.update_time THEN
+    -- Tìm khách hàng hiện tại.
+    SELECT *
+    INTO v_old_customer
+    FROM customer_v1
+    WHERE phone = p_phone
+    FOR UPDATE;
+
+    IF FOUND THEN
+        -- Lưu thông tin cũ.
         INSERT INTO customer_v1_change (
             name,
             address,
             customer_v1_id
         )
         VALUES (
-            -- Cần lấy dữ liệu cũ trước khi UPDATE.
-            p_name,
-            p_address,
-            v_customer.id
+            v_old_customer.name,
+            v_old_customer.address,
+            v_old_customer.id
         );
+
+        -- Cập nhật khách hàng.
+        UPDATE customer_v1
+        SET
+            name = p_name,
+            address = p_address,
+            member_account_id = p_member_account_id,
+            admin_account_id = p_admin_account_id,
+            update_time = CURRENT_TIMESTAMP
+        WHERE id = v_old_customer.id
+        RETURNING *
+        INTO v_customer;
+    ELSE
+        -- Tạo khách hàng mới.
+        INSERT INTO customer_v1 (
+            name,
+            phone,
+            address,
+            member_account_id,
+            admin_account_id
+        )
+        VALUES (
+            p_name,
+            p_phone,
+            p_address,
+            p_member_account_id,
+            p_admin_account_id
+        )
+        RETURNING *
+        INTO v_customer;
     END IF;
 
     RETURN NEXT v_customer;

@@ -51,6 +51,7 @@ const _ORDER_V1 = ORDER_V1;
 const _ACCOUNT_RECEIVE_MESSAGE = ACCOUNT_RECEIVE_MESSAGE;
 const _MANAGE_AGENT = MANAGE_AGENT;
 const _MEMBER = MEMBER;
+const _MEMBER_V1 = MEMBER;
 const _WALLET = WALLET;
 const _BANK = BANK;
 const _POST = POST;
@@ -87,6 +88,7 @@ export enum select_enum {
     ACCOUNT_RECEIVE_MESSAGE = _ACCOUNT_RECEIVE_MESSAGE,
     MANAGE_AGENT = _MANAGE_AGENT,
     MEMBER = _MEMBER,
+    MEMBER_V1 = _MEMBER_V1,
     WALLET = _WALLET,
     ZNS = 'ZNS',
     ZNS_DETAIL = 'ZNS chi tiết',
@@ -125,6 +127,7 @@ export type selected_type =
     | select_enum.ACCOUNT_RECEIVE_MESSAGE
     | select_enum.MANAGE_AGENT
     | select_enum.MEMBER
+    | select_enum.MEMBER_V1
     | select_enum.WALLET
     | select_enum.ZNS
     | select_enum.ZNS_DETAIL
@@ -163,6 +166,7 @@ export enum route_enum {
     ACCOUNT_RECEIVE_MESSAGE = '/account_receive_message',
     MANAGE_AGENT = '/manage_agent',
     MEMBER = '/member',
+    MEMBER_V1 = '/member_v1',
     WALLET = '/wallet',
     ZNS = '/zns',
     ZNS_DETAIL = '/zns_detail',
@@ -201,6 +205,7 @@ export type routed_type =
     | route_enum.ACCOUNT_RECEIVE_MESSAGE
     | route_enum.MANAGE_AGENT
     | route_enum.MEMBER
+    | route_enum.MEMBER_V1
     | route_enum.WALLET
     | route_enum.ZNS
     | route_enum.ZNS_DETAIL

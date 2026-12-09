@@ -9,7 +9,7 @@ import { Product_Field } from '@src/data_struct/product';
 import { handleSrcImage } from '@src/utility/string';
 import { useLazy_get_Product_By_Id_Query } from '@src/redux/query/product_RTK';
 
-const OneProduct: FC<{ id: string }> = ({ id }) => {
+const OneProductWithSearch: FC<{ id: string }> = ({ id }) => {
     const navigate = useNavigate();
     // const dispatch = useDispatch<AppDispatch>();
 
@@ -53,4 +53,4 @@ const OneProduct: FC<{ id: string }> = ({ id }) => {
     );
 };
 
-export default memo(OneProduct);
+export default memo(OneProductWithSearch);

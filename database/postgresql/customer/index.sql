@@ -10,10 +10,12 @@ CREATE TABLE customer_v1 (
    	name VARCHAR(255) NOT NULL,
 	phone VARCHAR(255) NOT NULL UNIQUE,
 	address VARCHAR(255) NOT NULL,
-	admin_account_id UUID UNIQUE,
+	member_account_id UUID,
+	admin_account_id UUID NOT NULL,
 	update_time TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     create_time TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
+	CONSTRAINT FK_customer_v1_member FOREIGN KEY (member_account_id) REFERENCES account(id),
 	CONSTRAINT FK_customer_v1_admin FOREIGN KEY (admin_account_id) REFERENCES account(id)
 );
 

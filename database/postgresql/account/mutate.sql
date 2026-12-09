@@ -993,3 +993,121 @@ BEGIN
     RETURN v_team_member;
 END;
 $$;
+
+
+
+CREATE OR REPLACE FUNCTION upsert_my_admin(
+    p_title VARCHAR(255),
+    p_content TEXT,
+    p_is_lock BOOLEAN,
+    p_is_delete BOOLEAN,
+    p_office VARCHAR(255),
+    p_status VARCHAR(255),
+    p_admin_account_id UUID,
+    p_member_account_id UUID
+)
+RETURNS SETOF my_admin
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_my_admin my_admin%ROWTYPE;
+BEGIN
+	 -- Kiểm tra loại tài khoản admin
+    IF NOT EXISTS (
+        SELECT 1
+        FROM account_information
+        WHERE account_id = p_admin_account_id
+          AND account_type = 'admin'
+    ) THEN
+        RAISE EXCEPTION 'Invalid admin account';
+    END IF;
+
+    -- Kiểm tra loại tài khoản member
+    IF NOT EXISTS (
+        SELECT 1
+        FROM account_information
+        WHERE account_id = p_member_account_id
+          AND account_type = 'member'
+    ) THEN
+        RAISE EXCEPTION 'Invalid member account';
+    END IF;
+
+    -- Khóa bản ghi hiện tại nếu đã tồn tại
+    SELECT *
+    INTO v_my_admin
+    FROM my_admin
+    WHERE member_account_id = p_member_account_id
+      AND admin_account_id = p_admin_account_id
+    FOR UPDATE;
+
+    IF FOUND THEN
+
+        -- Lưu lịch sử dữ liệu cũ
+        INSERT INTO my_admin_change (
+            title,
+            content,
+            is_lock,
+            is_delete,
+            office,
+            status,
+            admin_account_id,
+            member_account_id,
+            my_admin_id
+        )
+        VALUES (
+            v_my_admin.title,
+            v_my_admin.content,
+            v_my_admin.is_lock,
+            v_my_admin.is_delete,
+            v_my_admin.office,
+            v_my_admin.status,
+            v_my_admin.admin_account_id,
+            v_my_admin.member_account_id,
+            v_my_admin.id
+        );
+
+        -- Cập nhật bản ghi
+        UPDATE my_admin
+        SET
+            title = p_title,
+            content = p_content,
+            is_lock = p_is_lock,
+            is_delete = p_is_delete,
+            office = p_office,
+            status = p_status,
+            update_time = CURRENT_TIMESTAMP
+        WHERE id = v_my_admin.id
+        RETURNING * INTO v_my_admin;
+
+    ELSE
+
+        -- Thêm mới
+        INSERT INTO my_admin (
+            title,
+            content,
+            is_lock,
+            is_delete,
+            office,
+            status,
+            admin_account_id,
+            member_account_id
+        )
+        VALUES (
+            p_title,
+            p_content,
+            p_is_lock,
+            p_is_delete,
+            p_office,
+            p_status,
+            p_admin_account_id,
+            p_member_account_id
+        )
+        RETURNING * INTO v_my_admin;
+
+    END IF;
+
+    RETURN NEXT v_my_admin;
+    RETURN;
+
+END;
+$$;

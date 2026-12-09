@@ -15,6 +15,7 @@ import Order from '@src/screen/Order';
 import AccountReceiveMessage from '@src/screen/AccountReceiveMessage';
 import ManageAgent from '@src/screen/ManageAgent';
 import Member from '@src/screen/Member';
+import Member_V1 from '@src/screen/Member_V1';
 import Wallet from '@src/screen/Wallet';
 import Zns from '@src/screen/Zns';
 import ZnsDetail from '@src/screen/ZnsDetail';
@@ -53,6 +54,7 @@ const router = createBrowserRouter(
         { path: route_enum.ACCOUNT_RECEIVE_MESSAGE, element: <AccountReceiveMessage /> },
         { path: route_enum.MANAGE_AGENT, element: <ManageAgent /> },
         { path: route_enum.MEMBER, element: <Member /> },
+        { path: route_enum.MEMBER_V1, element: <Member_V1 /> },
         { path: route_enum.WALLET, element: <Wallet /> },
         { path: route_enum.ZNS, element: <Zns /> },
         { path: route_enum.ZNS_DETAIL + '/:id', element: <ZnsDetail /> },

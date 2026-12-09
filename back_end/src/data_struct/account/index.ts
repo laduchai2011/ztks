@@ -53,3 +53,38 @@ export interface Recommend_Field {
     your_code: string | null;
     account_id: string;
 }
+
+export enum My_Admin_Type_Enum {
+    WORKER = 'worker',
+    FREELANCE = 'freelance',
+}
+
+export type My_Admin_Type_Type = My_Admin_Type_Enum.WORKER | My_Admin_Type_Enum.FREELANCE;
+
+export enum My_Admin_Status_Enum {
+    INVITATION = 'invitation',
+    JOINED = 'joined',
+    REQUIRE_LEAVE = 'require_leave',
+    LEAVED = 'leaved',
+}
+
+export type My_Admin_Status_Type =
+    | My_Admin_Status_Enum.INVITATION
+    | My_Admin_Status_Enum.JOINED
+    | My_Admin_Status_Enum.REQUIRE_LEAVE
+    | My_Admin_Status_Enum.LEAVED;
+
+export interface My_Admin_Field {
+    id: string;
+    title: string;
+    content: string;
+    is_lock: boolean;
+    is_delete: boolean;
+    office: string;
+    type: My_Admin_Type_Type;
+    status: My_Admin_Status_Type;
+    admin_account_id: string;
+    member_account_id: string;
+    update_time: string;
+    create_time: string;
+}

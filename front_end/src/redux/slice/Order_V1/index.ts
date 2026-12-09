@@ -139,6 +139,12 @@ const Order_V1_Slice = createSlice({
         ) => {
             state.inventory_reservations = [...state.inventory_reservations, action.payload];
         },
+
+        sub__inventory_reservation: (state, action: PayloadAction<{ index: number }>) => {
+            state.inventory_reservations = state.inventory_reservations.filter(
+                (item, index) => index !== action.payload.index
+            );
+        },
     },
 });
 
@@ -182,6 +188,7 @@ export const {
     set__searched_product_ids,
 
     add__inventory_reservation,
+    sub__inventory_reservation,
 } = Order_V1_Slice.actions;
 
 export default Order_V1_Slice.reducer;

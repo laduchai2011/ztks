@@ -31,24 +31,49 @@ CREATE TABLE my_admin (
 	is_lock BOOLEAN NOT NULL DEFAULT FALSE,
 	is_delete BOOLEAN NOT NULL DEFAULT FALSE,
 	office VARCHAR(255) NOT NULL,
+	type VARCHAR(255) NOT NULL,
 	status VARCHAR(255) NOT NULL,
 	admin_account_id UUID NOT NULL,
-	account_id UUID NOT NULL,
+	member_account_id UUID NOT NULL,
 	update_time TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     create_time TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	
-	CONSTRAINT FK_my_admin_admin_account_id FOREIGN KEY (admin_account_id) REFERENCES account(id),
-	CONSTRAINT FK_my_admin_account_id FOREIGN KEY (account_id) REFERENCES account(id),
+	CONSTRAINT FK_my_admin_admin FOREIGN KEY (admin_account_id) REFERENCES account(id),
+	CONSTRAINT FK_my_admin_member FOREIGN KEY (member_account_id) REFERENCES account(id),
+	CONSTRAINT my_admin_type CHECK (type IN (
+			'worker',
+			'freelance'
+		)
+	),
 	CONSTRAINT my_admin_status CHECK (status IN (
 			'invitation',
 			'joined',
+			'refuse',
 			'require_leave',
 			'leaved'
 		)
 	),
-	CONSTRAINT uq_my_admin_account_admin_account_id UNIQUE (account_id, admin_account_id, status)
+	CONSTRAINT uq_my_admin_account_admin_member UNIQUE (member_account_id, admin_account_id)
 );
-CREATE INDEX idx_my_admin_account_id ON my_admin(account_id);
+CREATE INDEX idx_my_admin_member ON my_admin(member_account_id);
+
+CREATE TABLE my_admin_change (
+	id UUID PRIMARY KEY DEFAULT uuidv7(),
+	title VARCHAR(255) NOT NULL,
+    content TEXT NOT NULL,
+	is_lock BOOLEAN NOT NULL,
+	is_delete BOOLEAN NOT NULL,
+	office VARCHAR(255) NOT NULL,
+	type VARCHAR(255) NOT NULL,
+	status VARCHAR(255) NOT NULL,
+	admin_account_id UUID NOT NULL,
+	member_account_id UUID NOT NULL,
+	my_admin_id UUID NOT NULL,
+    create_time TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	
+	CONSTRAINT FK_my_admin_change_my_admin FOREIGN KEY (my_admin_id) REFERENCES my_admin(id)
+);
+CREATE INDEX idx_my_admin_change_my_admin ON my_admin_change(my_admin_id);
 
 
 CREATE TABLE account_receive_message (
@@ -70,21 +95,6 @@ CREATE TABLE recommend (
 	CONSTRAINT FK_recommend_account FOREIGN KEY (account_id) REFERENCES account(id)
 );
 CREATE UNIQUE INDEX ux_recommend_your_code ON recommend(your_code) WHERE your_code IS NOT NULL;
-
--- CREATE TABLE my_admin (
--- 	name VARCHAR(255) NOT NULL,
--- 	is_active BOOLEAN NOT NULL DEFAULT FALSE,
--- 	type VARCHAR(50) NOT NULL,
--- 	is_delete BOOLEAN NOT NULL DEFAULT FALSE,
---     admin_account_id UUID NOT NULL,
--- 	account_id UUID NOT NULL,
-	
--- 	CONSTRAINT FK_account_information_added_by FOREIGN KEY (added_by_id) REFERENCES account(id),
--- 	CONSTRAINT FK_account_information_account FOREIGN KEY (account_id) REFERENCES account(id),
-
--- 	CONSTRAINT check_type_my_admin CHECK (account_type IN ('admin', 'member'))
--- );
--- CREATE INDEX idx_account_information_added_by_id ON account_information(added_by_id);
 
 CREATE TABLE team (
     id UUID PRIMARY KEY DEFAULT uuidv7(),

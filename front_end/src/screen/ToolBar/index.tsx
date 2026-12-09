@@ -8,14 +8,14 @@ import { avatarnull } from '@src/utility/string';
 import { handleSrcImage } from '@src/utility/string';
 import { Account_Field } from '@src/data_struct/account';
 import { route_enum, selected_type, select_enum } from '@src/router/type';
-import { CHECK_IN_OUT, SHOP, TEAM, ORDER, PRODUCT } from '@src/const/text';
+import { CHECK_IN_OUT, SHOP, TEAM, ORDER, PRODUCT, MEMBER } from '@src/const/text';
 import { MdDashboard } from 'react-icons/md';
 import { IoIosCheckmarkCircleOutline } from 'react-icons/io';
 import { MdGroups, MdMenu } from 'react-icons/md';
 import { FcShop } from 'react-icons/fc';
 import { TbArrowsMoveHorizontal } from 'react-icons/tb';
-import { FaShoppingCart } from 'react-icons/fa';
-import { FaProductHunt } from 'react-icons/fa';
+import { FaShoppingCart, FaProductHunt } from 'react-icons/fa';
+import { FaUsers } from 'react-icons/fa6';
 import { set__is_show, set__is_max_show } from '@src/redux/slice/Tool_Bar';
 
 const ToolBar: FC<{ selected: selected_type }> = ({ selected }) => {
@@ -96,6 +96,9 @@ const ToolBar: FC<{ selected: selected_type }> = ({ selected }) => {
             case select_enum.PRODUCT:
                 navigate(route_enum.PRODUCT);
                 break;
+            case select_enum.MEMBER_V1:
+                navigate(route_enum.MEMBER_V1);
+                break;
 
             default:
                 console.log('Không xác định');
@@ -155,6 +158,13 @@ const ToolBar: FC<{ selected: selected_type }> = ({ selected }) => {
                 >
                     {is_max_show && <div>{PRODUCT}</div>}
                     {!is_max_show && <FaProductHunt color="blue" />}
+                </div>
+                <div
+                    className={handle_Selected_Class(select_enum.MEMBER_V1)}
+                    onClick={() => handle_Go_To(select_enum.MEMBER_V1)}
+                >
+                    {is_max_show && <div>{MEMBER}</div>}
+                    {!is_max_show && <FaUsers color="gray" />}
                 </div>
             </div>
             <div className={style.avatar}>
