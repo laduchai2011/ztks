@@ -16,8 +16,10 @@ const List = () => {
         (state: RootState) => state.App_Slice.account_information
     );
 
-    const searched_product_ids: string[] = useSelector((state: RootState) => state.Product_Slice.searched_product_ids);
-    const { is_delete } = useSelector((state: RootState) => state.Product_Slice.filter);
+    const searched_member_v1_ids: string[] = useSelector(
+        (state: RootState) => state.Member_V1_Slice.searched_member_v1_ids
+    );
+    const { is_delete } = useSelector((state: RootState) => state.Member_V1_Slice.filter);
 
     // Giữ seed ổn định trong suốt vòng đời component
     const seed_ref = useRef<string>(uuidv7());
@@ -93,9 +95,9 @@ const List = () => {
     const list_member = items.map((item, index) => <OneMember key={item.id} />);
 
     // Danh sách sản phẩm tìm kiếm
-    const list_member_search = searched_product_ids.map((item) => <OneMemberWithSearch key={item} />);
+    const list_member_search = searched_member_v1_ids.map((item) => <OneMemberWithSearch key={item} />);
 
-    const list_final = searched_product_ids.length === 0 ? list_member : list_member_search;
+    const list_final = searched_member_v1_ids.length === 0 ? list_member : list_member_search;
 
     return (
         <div className={style.parent}>

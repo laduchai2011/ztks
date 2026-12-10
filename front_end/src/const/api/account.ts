@@ -24,4 +24,13 @@ export const ACCOUNT_API = {
     ADD_YOUR_RECOMMEND: `${BASE_URL}${apiString}/service__account/mutate/add_your_recommend`,
     LEAVE_ALL_ACCOUNT_RECEIVE_MESSAGE: `${BASE_URL}${apiString}/service__account/mutate/leave_all_account_receive_message`,
     LEAVE_ADMIN: `${BASE_URL}${apiString}/service__account/mutate/leave_admin`,
+
+    // my_admin
+    GET_MY_MEMBERS_V1: `${BASE_URL}${apiString}/service__account/query/get_my_members_v1`,
+    ADMIN_CREATE_INVITATION: `${BASE_URL}${apiString}/service__account/mutate/admin_create_invitation`,
+    ADMIN_CANCEL_INVITATION: `${BASE_URL}${apiString}/service__account/mutate/admin_cancel_invitation`,
+    MEMBER_JOIN: `${BASE_URL}${apiString}/service__account/mutate/member_join`,
+    MEMBER_REFUSE: `${BASE_URL}${apiString}/service__account/mutate/member_refuse`,
+    MEMBER_REQUIRE_LEAVE: `${BASE_URL}${apiString}/service__account/mutate/member_require_leave`,
+    ADMIN_AGREE_REQUIRE_LEAVE: `${BASE_URL}${apiString}/service__account/mutate/admin_agree_require_leave`,
 };

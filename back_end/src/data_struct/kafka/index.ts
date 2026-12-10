@@ -15,14 +15,12 @@ export enum Kafka_Event_Aggregate_Type_Enum {
     ORDER_V1 = 'order_v1',
     PRODUCT = 'product',
     SHOP = 'shop',
-    CUSTOMER_V1 = 'customer_v1',
 }
 
 export type Kafka_Event_Aggregate_Type_Type =
     | Kafka_Event_Aggregate_Type_Enum.ORDER_V1
     | Kafka_Event_Aggregate_Type_Enum.PRODUCT
-    | Kafka_Event_Aggregate_Type_Enum.SHOP
-    | Kafka_Event_Aggregate_Type_Enum.CUSTOMER_V1;
+    | Kafka_Event_Aggregate_Type_Enum.SHOP;
 
 export enum Kafka_Event_Event_Type_Enum {
     ORDER_V1_CREATED = 'order_v1_created',
@@ -40,7 +38,6 @@ export enum Kafka_Event_Event_Type_Enum {
     SHOP_DELETED = 'shop_deleted',
     DEPOT_DELETED = 'depot_deleted',
     STORE_DELETED = 'store_deleted',
-    CUSTOMER_V1_UPSERTED = 'customer_v1_upserted',
 }
 
 export type Kafka_Event_Event_Type_Type =
@@ -58,8 +55,7 @@ export type Kafka_Event_Event_Type_Type =
     | Kafka_Event_Event_Type_Enum.STORE_EDITED
     | Kafka_Event_Event_Type_Enum.SHOP_DELETED
     | Kafka_Event_Event_Type_Enum.DEPOT_DELETED
-    | Kafka_Event_Event_Type_Enum.STORE_DELETED
-    | Kafka_Event_Event_Type_Enum.CUSTOMER_V1_UPSERTED;
+    | Kafka_Event_Event_Type_Enum.STORE_DELETED;
 
 export enum Kafka_Event_Status_Enum {
     PENDING = 'pending',

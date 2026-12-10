@@ -1,4 +1,4 @@
-import { account_type_type } from '.';
+import { account_type_type, My_Admin_Status_Type, My_Admin_Type_Type } from '.';
 
 export interface Get_Reply_Account_Body_Field {
     page: number;
@@ -90,4 +90,47 @@ export interface Leave_All_Account_Receive_Message_Body_Field {
 
 export interface Leave_Admin_Body_Field {
     account_id: string;
+}
+
+export interface Admin_Create_Invitation_Body_Field {
+    title: string;
+    content: string;
+    office: string;
+    type: My_Admin_Type_Type;
+    admin_account_id: string;
+    member_account_id: string;
+}
+
+export interface Admin_Cancel_Invitation_Body_Field {
+    my_admin_id: string;
+    admin_account_id: string;
+}
+
+export interface Member_Join_Body_Field {
+    my_admin_id: string;
+    member_account_id: string;
+}
+
+export interface Member_Refuse_Body_Field {
+    my_admin_id: string;
+    member_account_id: string;
+}
+
+export interface Member_Require_Leave_Body_Field {
+    my_admin_id: string;
+    member_account_id: string;
+}
+
+export interface Admin_Agree_Require_Leave_Body_Field {
+    my_admin_id: string;
+    admin_account_id: string;
+}
+
+export interface Get_My_Members_V1_Body_Field {
+    admin_account_id: string;
+    is_lock: boolean | null;
+    type: My_Admin_Type_Type | null;
+    status: My_Admin_Status_Type | null;
+    limit: number;
+    cursor: string | null;
 }

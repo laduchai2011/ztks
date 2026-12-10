@@ -5,7 +5,7 @@ import { Get_Random_Products_Body_Field } from '@src/data_struct/product/body';
 class QueryDB_Get_Random_Products {
     private _get_random_products_body: Get_Random_Products_Body_Field | undefined;
 
-    set_Get_Random_Products_Body_Field(get_random_products_body: Get_Random_Products_Body_Field): void {
+    set_Get_Random_Products_Body(get_random_products_body: Get_Random_Products_Body_Field): void {
         this._get_random_products_body = get_random_products_body;
     }
 

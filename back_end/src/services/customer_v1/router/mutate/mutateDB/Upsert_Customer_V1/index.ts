@@ -1,17 +1,6 @@
 import { pool } from '@src/connect/postgresql';
 import { Upsert_Customer_V1_Body_Field } from '@src/data_struct/customer_v1/body';
 import { Customer_V1_Field } from '@src/data_struct/customer_v1';
-import {
-    Kafka_Event_Field,
-    Kafka_Event_Topic_Enum,
-    Kafka_Event_Event_Type_Enum,
-    Kafka_Event_Aggregate_Type_Enum,
-} from '@src/data_struct/kafka';
-import { Create_Kafka_Event_Body_Field } from '@src/data_struct/kafka/body';
-import { getEnv } from '@src/mode';
-import { myEnv } from '@src/mode/type';
-
-const prefix = getEnv() === myEnv.Dev ? '_dev' : '';
 
 class MutateDB_Upsert_Customer_V1 {
     private _create_customer_v1_body: Upsert_Customer_V1_Body_Field | undefined;
@@ -43,30 +32,6 @@ class MutateDB_Upsert_Customer_V1 {
                     throw new Error('CREATE_CUSTOMER_V1_FAILED');
                 } else {
                     const customer_v1 = result.rows[0];
-
-                    const create_kafka_event_body: Create_Kafka_Event_Body_Field<Customer_V1_Field> = {
-                        aggregate_id: customer_v1.id,
-                        aggregate_type: Kafka_Event_Aggregate_Type_Enum.CUSTOMER_V1,
-                        event_type: Kafka_Event_Event_Type_Enum.CUSTOMER_V1_UPSERTED,
-                        topic: Kafka_Event_Topic_Enum.SHOP_EVENTS,
-                        payload: customer_v1,
-                    };
-
-                    const result_kafka_event = await client.query<Kafka_Event_Field>(
-                        'SELECT * FROM create_kafka_event($1::UUID, $2, $3, $4, $5::JSONB)',
-                        [
-                            create_kafka_event_body.aggregate_id,
-                            create_kafka_event_body.aggregate_type,
-                            create_kafka_event_body.event_type,
-                            create_kafka_event_body.topic + prefix,
-                            create_kafka_event_body.payload,
-                        ]
-                    );
-
-                    if (result_kafka_event.rows.length === 0) {
-                        await client.query('ROLLBACK');
-                        throw new Error('CREATE_KAFKA_EVENT_FAILED');
-                    }
 
                     await client.query('COMMIT');
                     return customer_v1;

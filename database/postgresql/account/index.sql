@@ -47,15 +47,17 @@ CREATE TABLE my_admin (
 	),
 	CONSTRAINT my_admin_status CHECK (status IN (
 			'invitation',
+			'cancel_invitation',
 			'joined',
 			'refuse',
 			'require_leave',
 			'leaved'
 		)
 	),
-	CONSTRAINT uq_my_admin_account_admin_member UNIQUE (member_account_id, admin_account_id)
+	CONSTRAINT uq_my_admin_member_admin UNIQUE (member_account_id, admin_account_id)
 );
 CREATE INDEX idx_my_admin_member ON my_admin(member_account_id);
+CREATE INDEX idx_my_admin_admin ON my_admin(admin_account_id);
 
 CREATE TABLE my_admin_change (
 	id UUID PRIMARY KEY DEFAULT uuidv7(),

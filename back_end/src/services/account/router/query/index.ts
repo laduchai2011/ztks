@@ -13,6 +13,9 @@ import Handle_Get_Members from './handle/Get_Members';
 import Handle_Check_Forget_Password from './handle/Check_Forget_Password';
 import Handle_Get_My_Recommend from './handle/Get_My_Recommend';
 
+// my_admin
+import Handle_Get_My_Members_V1 from './handle/Get_My_Members_V1';
+
 dotenv.config();
 const router_query_account: Router = express.Router();
 
@@ -28,9 +31,17 @@ const handle_get_members = new Handle_Get_Members();
 const handle_check_forget_password = new Handle_Check_Forget_Password();
 const handle_get_my_recommend = new Handle_Get_My_Recommend();
 
+// my_admin
+const handle_get_my_members_v1 = new Handle_Get_My_Members_V1();
+
 router_query_account.get('/is_signin', authentication, handle_is_signin.main);
 
-router_query_account.post('/get_all_members', authentication, handle_get_all_members.setup, handle_get_all_members.main);
+router_query_account.post(
+    '/get_all_members',
+    authentication,
+    handle_get_all_members.setup,
+    handle_get_all_members.main
+);
 
 router_query_account.get(
     '/get_account_information',
@@ -53,6 +64,14 @@ router_query_account.post('/get_members', authentication, handle_get_members.mai
 
 router_query_account.post('/check_forget_password', handle_check_forget_password.main);
 
-router_query_account.post('/get_my_recommend', authentication, handle_get_my_recommend.setup, handle_get_my_recommend.main);
+router_query_account.post(
+    '/get_my_recommend',
+    authentication,
+    handle_get_my_recommend.setup,
+    handle_get_my_recommend.main
+);
+
+// my_admin
+router_query_account.post('/get_my_members_v1', authentication, handle_get_my_members_v1.main);
 
 export default router_query_account;

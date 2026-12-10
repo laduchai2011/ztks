@@ -7,6 +7,8 @@ import {
     Paged_Account_Field,
     Account_Receive_Message_Field,
     Recommend_Field,
+    My_Admin_Field,
+    Cursor_My_Admin_Field,
 } from '@src/data_struct/account';
 import {
     Get_Reply_Account_Body_Field,
@@ -23,6 +25,13 @@ import {
     Add_Your_Recommend_Body_Field,
     Leave_All_Account_Receive_Message_Body_Field,
     Leave_Admin_Body_Field,
+    Get_My_Members_V1_Body_Field,
+    Admin_Create_Invitation_Body_Field,
+    Admin_Cancel_Invitation_Body_Field,
+    Member_Join_Body_Field,
+    Member_Refuse_Body_Field,
+    Member_Require_Leave_Body_Field,
+    Admin_Agree_Require_Leave_Body_Field,
 } from '@src/data_struct/account/body';
 import { ACCOUNT_API } from '@src/const/api/account';
 import { router_res_type } from '@src/interface';
@@ -60,6 +69,21 @@ export const account_RTK = createApi({
                 body,
             }),
             providesTags: ['Member_List'],
+        }),
+        _get_My_Members_V1_: builder.query<My_Response_Field<Cursor_My_Admin_Field>, Get_My_Members_V1_Body_Field>({
+            query: (body) => ({
+                url: ACCOUNT_API.GET_MY_MEMBERS_V1,
+                method: 'POST',
+                body,
+            }),
+            providesTags: (result) => [
+                { type: 'Member_V1', id: 'LIST' },
+
+                ...(result?.data?.items ?? []).map((shop) => ({
+                    type: 'Member_V1' as const,
+                    id: shop.id,
+                })),
+            ],
         }),
         _get_Reply_Accounts_: builder.query<My_Response_Field<Paged_Account_Field>, Get_Reply_Account_Body_Field>({
             query: (body) => ({
@@ -229,6 +253,63 @@ export const account_RTK = createApi({
                 body,
             }),
         }),
+        _admin_Create_Invitaion_: builder.mutation<
+            My_Response_Field<My_Admin_Field>,
+            Admin_Create_Invitation_Body_Field
+        >({
+            query: (body) => ({
+                url: ACCOUNT_API.ADMIN_CREATE_INVITATION,
+                method: 'POST',
+                body,
+            }),
+            invalidatesTags: [{ type: 'Member_V1', id: 'LIST' }],
+        }),
+        _admin_Cancel_Invitaion_: builder.mutation<
+            My_Response_Field<My_Admin_Field>,
+            Admin_Cancel_Invitation_Body_Field
+        >({
+            query: (body) => ({
+                url: ACCOUNT_API.ADMIN_CREATE_INVITATION,
+                method: 'POST',
+                body,
+            }),
+            invalidatesTags: (_result, _error, body) => [{ type: 'Member_V1', id: body.my_admin_id }],
+        }),
+        _member_Join_: builder.mutation<My_Response_Field<My_Admin_Field>, Member_Join_Body_Field>({
+            query: (body) => ({
+                url: ACCOUNT_API.MEMBER_JOIN,
+                method: 'POST',
+                body,
+            }),
+            invalidatesTags: (_result, _error, body) => [{ type: 'Member_V1', id: body.my_admin_id }],
+        }),
+        _member_Refuse_: builder.mutation<My_Response_Field<My_Admin_Field>, Member_Refuse_Body_Field>({
+            query: (body) => ({
+                url: ACCOUNT_API.MEMBER_REFUSE,
+                method: 'POST',
+                body,
+            }),
+            invalidatesTags: (_result, _error, body) => [{ type: 'Member_V1', id: body.my_admin_id }],
+        }),
+        _member_Require_Leave_: builder.mutation<My_Response_Field<My_Admin_Field>, Member_Require_Leave_Body_Field>({
+            query: (body) => ({
+                url: ACCOUNT_API.MEMBER_REQUIRE_LEAVE,
+                method: 'POST',
+                body,
+            }),
+            invalidatesTags: (_result, _error, body) => [{ type: 'Member_V1', id: body.my_admin_id }],
+        }),
+        _admin_Agree_Require_Leave_: builder.mutation<
+            My_Response_Field<My_Admin_Field>,
+            Admin_Agree_Require_Leave_Body_Field
+        >({
+            query: (body) => ({
+                url: ACCOUNT_API.ADMIN_AGREE_REQUIRE_LEAVE,
+                method: 'POST',
+                body,
+            }),
+            invalidatesTags: (_result, _error, body) => [{ type: 'Member_V1', id: body.my_admin_id }],
+        }),
     }),
 });
 
@@ -239,6 +320,7 @@ export const {
     use_get_Reply_Accounts_Query,
     use_get_Not_Reply_Accounts_Query,
     useLazy_get_Members_Query,
+    useLazy_get_My_Members_V1_Query,
     useLazy_check_Forget_Password_Query,
     useLazy_get_My_Recommend_Query,
     use_signup_Mutation,
@@ -254,4 +336,10 @@ export const {
     use_add_Your_Recommend_Mutation,
     use_leave_All_Account_Receive_Message_Mutation,
     use_leave_Admin_Mutation,
+    use_admin_Create_Invitaion_Mutation,
+    use_admin_Cancel_Invitaion_Mutation,
+    use_member_Join_Mutation,
+    use_member_Refuse_Mutation,
+    use_member_Require_Leave_Mutation,
+    use_admin_Agree_Require_Leave_Mutation,
 } = account_RTK;

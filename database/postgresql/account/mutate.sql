@@ -996,13 +996,12 @@ $$;
 
 
 
-CREATE OR REPLACE FUNCTION upsert_my_admin(
+
+CREATE OR REPLACE FUNCTION admin_create_invitation (
     p_title VARCHAR(255),
     p_content TEXT,
-    p_is_lock BOOLEAN,
-    p_is_delete BOOLEAN,
     p_office VARCHAR(255),
-    p_status VARCHAR(255),
+    p_type VARCHAR(255),
     p_admin_account_id UUID,
     p_member_account_id UUID
 )
@@ -1012,7 +1011,8 @@ AS $$
 DECLARE
     v_my_admin my_admin%ROWTYPE;
 BEGIN
-	 -- Kiểm tra loại tài khoản admin
+
+    -- 1. Kiểm tra tài khoản admin
     IF NOT EXISTS (
         SELECT 1
         FROM account_information
@@ -1022,7 +1022,7 @@ BEGIN
         RAISE EXCEPTION 'Invalid admin account';
     END IF;
 
-    -- Kiểm tra loại tài khoản member
+    -- 2. Kiểm tra tài khoản member
     IF NOT EXISTS (
         SELECT 1
         FROM account_information
@@ -1032,23 +1032,40 @@ BEGIN
         RAISE EXCEPTION 'Invalid member account';
     END IF;
 
-    -- Khóa bản ghi hiện tại nếu đã tồn tại
+    -- 3. Kiểm tra type
+    IF p_type IS NULL OR p_type NOT IN ('worker', 'freelance') THEN
+        RAISE EXCEPTION 'Invalid my_admin type';
+    END IF;
+
+    -- 4. Tìm bản ghi hiện tại và khóa
     SELECT *
     INTO v_my_admin
     FROM my_admin
-    WHERE member_account_id = p_member_account_id
-      AND admin_account_id = p_admin_account_id
+    WHERE admin_account_id = p_admin_account_id
+      AND member_account_id = p_member_account_id
     FOR UPDATE;
 
     IF FOUND THEN
 
-        -- Lưu lịch sử dữ liệu cũ
+        -- 5. Kiểm tra trạng thái được phép mời lại
+        IF v_my_admin.status NOT IN (
+            'refuse',
+            'leaved',
+            'cancel_invitation'
+        ) THEN
+            RAISE EXCEPTION
+                'Cannot reinvite with current status: %',
+                v_my_admin.status;
+        END IF;
+
+        -- 6. Lưu lịch sử dữ liệu cũ
         INSERT INTO my_admin_change (
             title,
             content,
             is_lock,
             is_delete,
             office,
+            type,
             status,
             admin_account_id,
             member_account_id,
@@ -1060,34 +1077,37 @@ BEGIN
             v_my_admin.is_lock,
             v_my_admin.is_delete,
             v_my_admin.office,
+            v_my_admin.type,
             v_my_admin.status,
             v_my_admin.admin_account_id,
             v_my_admin.member_account_id,
             v_my_admin.id
         );
 
-        -- Cập nhật bản ghi
+        -- 7. Cập nhật thành lời mời mới
         UPDATE my_admin
         SET
             title = p_title,
             content = p_content,
-            is_lock = p_is_lock,
-            is_delete = p_is_delete,
+            is_lock = FALSE,
+            is_delete = FALSE,
             office = p_office,
-            status = p_status,
+            type = p_type,
+            status = 'invitation',
             update_time = CURRENT_TIMESTAMP
         WHERE id = v_my_admin.id
         RETURNING * INTO v_my_admin;
 
     ELSE
 
-        -- Thêm mới
+        -- 8. Tạo lời mời mới
         INSERT INTO my_admin (
             title,
             content,
             is_lock,
             is_delete,
             office,
+            type,
             status,
             admin_account_id,
             member_account_id
@@ -1095,10 +1115,11 @@ BEGIN
         VALUES (
             p_title,
             p_content,
-            p_is_lock,
-            p_is_delete,
+            FALSE,
+            FALSE,
             p_office,
-            p_status,
+            p_type,
+            'invitation',
             p_admin_account_id,
             p_member_account_id
         )
@@ -1110,4 +1131,194 @@ BEGIN
     RETURN;
 
 END;
+$$;
+
+
+CREATE OR REPLACE FUNCTION my_admin_transition (
+    p_my_admin_id UUID,
+    p_account_id UUID,
+    p_new_status VARCHAR
+)
+RETURNS my_admin
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_my_admin my_admin%ROWTYPE;
+BEGIN
+    -- Khóa bản ghi để tránh chuyển trạng thái đồng thời
+    SELECT *
+    INTO v_my_admin
+    FROM my_admin
+    WHERE id = p_my_admin_id
+    FOR UPDATE;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'my_admin_not_found';
+    END IF;
+
+    -- Kiểm tra khóa và xóa
+    IF v_my_admin.is_lock THEN
+        RAISE EXCEPTION 'my_admin_is_locked';
+    END IF;
+
+    IF v_my_admin.is_delete THEN
+        RAISE EXCEPTION 'my_admin_is_deleted';
+    END IF;
+
+    -- Kiểm tra trạng thái và quyền thực hiện
+    IF p_new_status IN ('joined', 'refuse') THEN
+
+        IF v_my_admin.status <> 'invitation' THEN
+            RAISE EXCEPTION 'invalid_current_status';
+        END IF;
+
+        IF p_account_id <> v_my_admin.member_account_id THEN
+            RAISE EXCEPTION 'permission_denied';
+        END IF;
+
+    ELSIF p_new_status = 'require_leave' THEN
+
+        IF v_my_admin.status <> 'joined' THEN
+            RAISE EXCEPTION 'invalid_current_status';
+        END IF;
+
+        IF p_account_id <> v_my_admin.member_account_id THEN
+            RAISE EXCEPTION 'permission_denied';
+        END IF;
+
+    ELSIF p_new_status = 'leaved' THEN
+
+        IF v_my_admin.status <> 'require_leave' THEN
+            RAISE EXCEPTION 'invalid_current_status';
+        END IF;
+
+        IF p_account_id <> v_my_admin.admin_account_id THEN
+            RAISE EXCEPTION 'permission_denied';
+        END IF;
+
+	ELSIF p_new_status = 'cancel_invitation' THEN
+	
+	    IF v_my_admin.status <> 'invitation' THEN
+	        RAISE EXCEPTION 'invalid_current_status';
+	    END IF;
+	
+	    IF p_account_id <> v_my_admin.admin_account_id THEN
+	        RAISE EXCEPTION 'permission_denied';
+	    END IF;
+
+    ELSE
+        RAISE EXCEPTION 'invalid_new_status';
+    END IF;
+
+    -- Cập nhật trạng thái
+    UPDATE my_admin
+    SET
+        status = p_new_status,
+        update_time = CURRENT_TIMESTAMP
+    WHERE id = p_my_admin_id
+    RETURNING * INTO v_my_admin;
+
+    -- Lưu lịch sử sau khi cập nhật
+    INSERT INTO my_admin_change (
+        title,
+        content,
+        is_lock,
+        is_delete,
+        office,
+        type,
+        status,
+        admin_account_id,
+        member_account_id,
+        my_admin_id,
+        changed_by_account_id
+    )
+    VALUES (
+        v_my_admin.title,
+        v_my_admin.content,
+        v_my_admin.is_lock,
+        v_my_admin.is_delete,
+        v_my_admin.office,
+        v_my_admin.type,
+        v_my_admin.status,
+        v_my_admin.admin_account_id,
+        v_my_admin.member_account_id,
+        v_my_admin.id,
+        p_account_id
+    );
+
+    RETURN v_my_admin;
+END;
+$$;
+
+
+CREATE OR REPLACE FUNCTION admin_cancel_invitation (
+    p_my_admin_id UUID,
+    p_admin_account_id UUID
+)
+RETURNS my_admin
+LANGUAGE sql
+AS $$
+    SELECT my_admin_transition (
+        p_my_admin_id,
+        p_admin_account_id,
+        'cancel_invitation'
+    );
+$$;
+
+
+CREATE OR REPLACE FUNCTION member_join (
+    p_my_admin_id UUID,
+    p_member_account_id UUID
+)
+RETURNS my_admin
+LANGUAGE sql
+AS $$
+    SELECT my_admin_transition (
+        p_my_admin_id,
+        p_member_account_id,
+        'joined'
+    );
+$$;
+
+
+CREATE OR REPLACE FUNCTION member_refuse (
+    p_my_admin_id UUID,
+    p_member_account_id UUID
+)
+RETURNS my_admin
+LANGUAGE sql
+AS $$
+    SELECT my_admin_transition (
+        p_my_admin_id,
+        p_member_account_id,
+        'refuse'
+    );
+$$;
+
+CREATE OR REPLACE FUNCTION member_require_leave (
+    p_my_admin_id UUID,
+    p_member_account_id UUID
+)
+RETURNS my_admin
+LANGUAGE sql
+AS $$
+    SELECT my_admin_transition (
+        p_my_admin_id,
+        p_member_account_id,
+        'require_leave'
+    );
+$$;
+
+CREATE OR REPLACE FUNCTION admin_agree_require_leave (
+    p_my_admin_id UUID,
+    p_admin_account_id UUID
+)
+RETURNS my_admin
+LANGUAGE sql
+AS $$
+    SELECT my_admin_transition (
+        p_my_admin_id,
+        p_admin_account_id,
+        'leaved'
+    );
 $$;

@@ -16,7 +16,7 @@ class MutateDB_Add_Member_V1 {
             try {
                 await client.query('BEGIN');
 
-                const result = await pool.query<Account_Information_Field>(
+                const result = await client.query<Account_Information_Field>(
                     'SELECT * FROM add_member_v1($1::UUID, $2::UUID)',
                     [this._add_member_v1_body.added_by_id, this._add_member_v1_body.account_id]
                 );

@@ -16,6 +16,14 @@ import Handle_Add_Your_Recommend from './handle/Add_Your_Recommend';
 import Handle_Leave_All_Account_Receive_Message from './handle/Leave_All_Account_Receive_Message';
 import Handle_Leave_Admin from './handle/Leave_Admin';
 
+// my_admin
+import Handle_Admin_Create_Invitation from './handle/Admin_Create_Invitation';
+import Handle_Admin_Cancel_Invitation from './handle/Admin_Cancel_Invitation';
+import Handle_Member_Join from './handle/Member_Join';
+import Handle_Member_Refuse from './handle/Member_Refuse';
+import Handle_Member_Require_Leave from './handle/Member_Require_Leave';
+import Handle_Admin_Agree_Require_Leave from './handle/Admin_Agree_Require_Leave';
+
 dotenv.config();
 
 const router_mutate_account: Router = express.Router();
@@ -32,6 +40,14 @@ const handle_forget_password = new Handle_Forget_Password();
 const handle_add_your_recommend = new Handle_Add_Your_Recommend();
 const handle_leave_all_account_receive_message = new Handle_Leave_All_Account_Receive_Message();
 const handle_leave_admin = new Handle_Leave_Admin();
+
+// my_admin
+const handle_admin_create_invitation = new Handle_Admin_Create_Invitation();
+const handle_admin_cancel_invitation = new Handle_Admin_Cancel_Invitation();
+const handle_member_join = new Handle_Member_Join();
+const handle_member_refuse = new Handle_Member_Refuse();
+const handle_member_require_leave = new Handle_Member_Require_Leave();
+const handle_admin_agree_require_leave = new Handle_Admin_Agree_Require_Leave();
 
 router_mutate_account.post('/', (_: Request, res: Response) => {
     res.send('(POST) Express + TypeScript Server: router_mutate_account');
@@ -99,5 +115,38 @@ router_mutate_account.patch(
 );
 
 router_mutate_account.patch('/leave_admin', authentication, handle_leave_admin.setup, handle_leave_admin.main);
+
+// my_admin
+router_mutate_account.patch(
+    '/admin_create_invitation',
+    authentication,
+    handle_admin_create_invitation.setup,
+    handle_admin_create_invitation.main
+);
+
+router_mutate_account.patch(
+    '/admin_cancel_invitation',
+    authentication,
+    handle_admin_cancel_invitation.setup,
+    handle_admin_cancel_invitation.main
+);
+
+router_mutate_account.patch('/member_join', authentication, handle_member_join.setup, handle_member_join.main);
+
+router_mutate_account.patch('/member_refuse', authentication, handle_member_refuse.setup, handle_member_refuse.main);
+
+router_mutate_account.patch(
+    '/member_require_leave',
+    authentication,
+    handle_member_require_leave.setup,
+    handle_member_require_leave.main
+);
+
+router_mutate_account.patch(
+    '/admin_agree_require_leave',
+    authentication,
+    handle_admin_agree_require_leave.setup,
+    handle_admin_agree_require_leave.main
+);
 
 export default router_mutate_account;

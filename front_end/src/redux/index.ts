@@ -11,6 +11,7 @@ import Order_V1_Reducer from '@src/redux/slice/Order_V1';
 import Account_Receive_Message_Reducer from '@src/redux/slice/Account_Receive_Message';
 import Manage_Agent_Reducer from '@src/redux/slice/Manage_Agent';
 import Member_Reducer from '@src/redux/slice/Member';
+import Member_V1_Reducer from '@src/redux/slice/Member_V1';
 import Note_Reducer from '@src/redux/slice/Note';
 import Signup_Reducer from '@src/redux/slice/Signup';
 import Profile_Reducer from '@src/redux/slice/Profile';
@@ -70,6 +71,7 @@ export const store = configureStore({
         Account_Receive_Message_Slice: Account_Receive_Message_Reducer,
         Manage_Agent_Slice: Manage_Agent_Reducer,
         Member_Slice: Member_Reducer,
+        Member_V1_Slice: Member_V1_Reducer,
         Note_Slice: Note_Reducer,
         Signup_Slice: Signup_Reducer,
         Profile_Slice: Profile_Reducer,

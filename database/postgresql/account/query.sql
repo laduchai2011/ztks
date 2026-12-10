@@ -618,3 +618,82 @@ BEGIN
     );
 END;
 $$;
+
+
+CREATE OR REPLACE FUNCTION get_my_members_v1 (
+    p_admin_account_id UUID,
+    p_is_lock BOOLEAN DEFAULT NULL,
+    p_type VARCHAR DEFAULT NULL,
+    p_status VARCHAR DEFAULT NULL,
+    p_limit INTEGER DEFAULT 20,
+    p_cursor UUID DEFAULT NULL
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_last_create_time TIMESTAMPTZ;
+    v_last_id UUID;
+
+    v_limit INTEGER;
+    v_items JSONB;
+    v_next_cursor TEXT;
+    v_has_more BOOLEAN;
+BEGIN
+    v_limit := LEAST(GREATEST(COALESCE(p_limit, 20), 1), 100);
+
+    IF p_cursor IS NOT NULL THEN
+        v_last_create_time :=
+            (p_cursor::JSONB ->> 'create_time')::TIMESTAMPTZ;
+
+        v_last_id :=
+            (p_cursor::JSONB ->> 'id')::UUID;
+    END IF;
+
+    WITH filtered AS (
+        SELECT
+            ma.*
+        FROM my_admin ma
+        WHERE ma.admin_account_id = p_admin_account_id
+            AND (p_is_lock IS NULL OR ma.is_lock = p_is_lock)
+            AND (p_type IS NULL OR ma.type = p_type)
+            AND (p_status IS NULL OR ma.status = p_status)
+            AND (
+                p_cursor IS NULL
+                OR (ma.create_time, ma.id) <
+                   (v_last_create_time, v_last_id)
+            )
+        ORDER BY ma.create_time DESC, ma.id DESC
+        LIMIT v_limit + 1
+    ),
+    limited AS (
+        SELECT *
+        FROM filtered
+        ORDER BY create_time DESC, id DESC
+        LIMIT v_limit
+    )
+    SELECT
+        COALESCE(
+            jsonb_agg(
+                to_jsonb(limited)
+                ORDER BY create_time DESC, id DESC
+            ),
+            '[]'::JSONB
+        ),
+        (SELECT COUNT(*) > v_limit FROM filtered)
+    INTO v_items, v_has_more
+    FROM limited;
+
+    IF v_has_more AND jsonb_array_length(v_items) > 0 THEN
+        v_next_cursor := jsonb_build_object(
+            'create_time', v_items -> -1 ->> 'create_time',
+            'id', v_items -> -1 ->> 'id'
+        )::TEXT;
+    END IF;
+
+    RETURN jsonb_build_object(
+        'items', v_items,
+        'next_cursor', v_next_cursor
+    );
+END;
+$$;

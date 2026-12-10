@@ -14,7 +14,7 @@ class Handle_Get_Random_Products {
         };
 
         const queryDB = new QueryDB_Get_Random_Products();
-        queryDB.set_Get_Random_Products_Body_Field(get_random_products_body);
+        queryDB.set_Get_Random_Products_Body(get_random_products_body);
 
         try {
             const result = await queryDB.run();

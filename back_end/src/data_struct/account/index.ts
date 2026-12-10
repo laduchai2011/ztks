@@ -63,14 +63,18 @@ export type My_Admin_Type_Type = My_Admin_Type_Enum.WORKER | My_Admin_Type_Enum.
 
 export enum My_Admin_Status_Enum {
     INVITATION = 'invitation',
+    CANCEL_INVITATION = 'cancel_invitation',
     JOINED = 'joined',
+    REFUSE = 'refuse',
     REQUIRE_LEAVE = 'require_leave',
     LEAVED = 'leaved',
 }
 
 export type My_Admin_Status_Type =
     | My_Admin_Status_Enum.INVITATION
+    | My_Admin_Status_Enum.CANCEL_INVITATION
     | My_Admin_Status_Enum.JOINED
+    | My_Admin_Status_Enum.REFUSE
     | My_Admin_Status_Enum.REQUIRE_LEAVE
     | My_Admin_Status_Enum.LEAVED;
 
@@ -87,4 +91,9 @@ export interface My_Admin_Field {
     member_account_id: string;
     update_time: string;
     create_time: string;
+}
+
+export interface Cursor_My_Admin_Field {
+    items: My_Admin_Field[];
+    next_cursor: string | null;
 }
