@@ -21,8 +21,12 @@ import Handle_Admin_Create_Invitation from './handle/Admin_Create_Invitation';
 import Handle_Admin_Cancel_Invitation from './handle/Admin_Cancel_Invitation';
 import Handle_Member_Join from './handle/Member_Join';
 import Handle_Member_Refuse from './handle/Member_Refuse';
-import Handle_Member_Require_Leave from './handle/Member_Require_Leave';
-import Handle_Admin_Agree_Require_Leave from './handle/Admin_Agree_Require_Leave';
+import Handle_Admin_Require_Leave from './handle/Admin_Require_Leave';
+import Handle_Admin_Cancel_Require_Leave from './handle/Admin_Cancel_Require_Leave';
+import Handle_Member_Require_Resignation from './handle/Member_Require_Resignation';
+import Handle_Member_Cancel_Require_Resignation from './handle/Member_Cancel_Require_Resignation';
+import Handle_Member_Agree_Require_Leave from './handle/Member_Agree_Require_Leave';
+import Handle_Admin_Agree_Require_Resignation from './handle/Admin_Agree_Require_Resignation';
 
 dotenv.config();
 
@@ -46,8 +50,12 @@ const handle_admin_create_invitation = new Handle_Admin_Create_Invitation();
 const handle_admin_cancel_invitation = new Handle_Admin_Cancel_Invitation();
 const handle_member_join = new Handle_Member_Join();
 const handle_member_refuse = new Handle_Member_Refuse();
-const handle_member_require_leave = new Handle_Member_Require_Leave();
-const handle_admin_agree_require_leave = new Handle_Admin_Agree_Require_Leave();
+const handle_admin_require_leave = new Handle_Admin_Require_Leave();
+const handle_admin_cancel_require_leave = new Handle_Admin_Cancel_Require_Leave();
+const handle_member_require_resignation = new Handle_Member_Require_Resignation();
+const handle_member_cancel_require_resignation = new Handle_Member_Cancel_Require_Resignation();
+const handle_member_agree_require_leave = new Handle_Member_Agree_Require_Leave();
+const handle_admin_agree_require_resignation = new Handle_Admin_Agree_Require_Resignation();
 
 router_mutate_account.post('/', (_: Request, res: Response) => {
     res.send('(POST) Express + TypeScript Server: router_mutate_account');
@@ -136,17 +144,45 @@ router_mutate_account.patch('/member_join', authentication, handle_member_join.s
 router_mutate_account.patch('/member_refuse', authentication, handle_member_refuse.setup, handle_member_refuse.main);
 
 router_mutate_account.patch(
-    '/member_require_leave',
+    '/admin_require_leave',
     authentication,
-    handle_member_require_leave.setup,
-    handle_member_require_leave.main
+    handle_admin_require_leave.setup,
+    handle_admin_require_leave.main
 );
 
 router_mutate_account.patch(
-    '/admin_agree_require_leave',
+    '/admin_cancel_require_leave',
     authentication,
-    handle_admin_agree_require_leave.setup,
-    handle_admin_agree_require_leave.main
+    handle_admin_cancel_require_leave.setup,
+    handle_admin_cancel_require_leave.main
+);
+
+router_mutate_account.patch(
+    '/member_require_resignation',
+    authentication,
+    handle_member_require_resignation.setup,
+    handle_member_require_resignation.main
+);
+
+router_mutate_account.patch(
+    '/member_cancel_require_resignation',
+    authentication,
+    handle_member_cancel_require_resignation.setup,
+    handle_member_cancel_require_resignation.main
+);
+
+router_mutate_account.patch(
+    '/member_agree_require_leave',
+    authentication,
+    handle_member_agree_require_leave.setup,
+    handle_member_agree_require_leave.main
+);
+
+router_mutate_account.patch(
+    '/admin_agree_require_resignation',
+    authentication,
+    handle_admin_agree_require_resignation.setup,
+    handle_admin_agree_require_resignation.main
 );
 
 export default router_mutate_account;

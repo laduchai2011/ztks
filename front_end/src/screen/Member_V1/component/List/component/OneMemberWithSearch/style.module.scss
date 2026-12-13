@@ -10,6 +10,14 @@
         scale: 1.05;
     }
 
+    > .empty_img {
+        width: 100%;
+        aspect-ratio: 3/2;
+        background-color: gray;
+        @include center-of-rectangle;
+        color: white;
+    }
+
     > img {
         width: 100%;
         aspect-ratio: 3/2;
@@ -37,6 +45,17 @@
 
         > span {
             font-size: 0.9rem;
+            margin: 0 5px;
+            color: gray;
+        }
+    }
+
+    > .time {
+        @include center-of-row;
+        justify-content: flex-end;
+
+        > span {
+            font-size: 0.8rem;
             margin: 0 5px;
             color: gray;
         }

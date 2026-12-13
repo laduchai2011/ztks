@@ -51,6 +51,9 @@ CREATE TABLE my_admin (
 			'joined',
 			'refuse',
 			'require_leave',
+			'cancel_require_leave',
+			'require_resignation',
+			'cancel_require_resignation',
 			'leaved'
 		)
 	),

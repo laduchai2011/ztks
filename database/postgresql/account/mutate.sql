@@ -1182,27 +1182,47 @@ BEGIN
             RAISE EXCEPTION 'invalid_current_status';
         END IF;
 
-        IF p_account_id <> v_my_admin.member_account_id THEN
+        IF p_account_id <> v_my_admin.admin_account_id THEN
             RAISE EXCEPTION 'permission_denied';
         END IF;
 
     ELSIF p_new_status = 'leaved' THEN
 
-        IF v_my_admin.status <> 'require_leave' THEN
-            RAISE EXCEPTION 'invalid_current_status';
-        END IF;
+        IF v_my_admin.status NOT IN ('require_leave', 'require_resignation') THEN
+		    RAISE EXCEPTION 'invalid_current_status';
+		END IF;
 
-        IF p_account_id <> v_my_admin.admin_account_id THEN
-            RAISE EXCEPTION 'permission_denied';
-        END IF;
+		IF p_account_id NOT IN (v_my_admin.member_account_id, v_my_admin.admin_account_id) THEN
+		     RAISE EXCEPTION 'permission_denied';
+		END IF;
 
-	ELSIF p_new_status = 'cancel_invitation' THEN
+	ELSIF p_new_status = 'cancel_require_leave' THEN
 	
-	    IF v_my_admin.status <> 'invitation' THEN
+	    IF v_my_admin.status <> 'require_leave' THEN
 	        RAISE EXCEPTION 'invalid_current_status';
 	    END IF;
 	
 	    IF p_account_id <> v_my_admin.admin_account_id THEN
+	        RAISE EXCEPTION 'permission_denied';
+	    END IF;
+
+	ELSIF p_new_status = 'require_resignation' THEN
+	
+	    IF v_my_admin.status <> 'joined' THEN
+	        RAISE EXCEPTION 'invalid_current_status';
+	    END IF;
+	
+	    IF p_account_id <> v_my_admin.member_account_id THEN
+	        RAISE EXCEPTION 'permission_denied';
+	    END IF;
+
+	ELSIF p_new_status = 'cancel_require_resignation' THEN
+	
+	    IF v_my_admin.status <> 'require_resignation' THEN
+	        RAISE EXCEPTION 'invalid_current_status';
+	    END IF;
+	
+	    IF p_account_id <> v_my_admin.member_account_id THEN
 	        RAISE EXCEPTION 'permission_denied';
 	    END IF;
 
@@ -1295,7 +1315,35 @@ AS $$
     );
 $$;
 
-CREATE OR REPLACE FUNCTION member_require_leave (
+CREATE OR REPLACE FUNCTION admin_require_leave (
+    p_my_admin_id UUID,
+    p_admin_account_id UUID
+)
+RETURNS my_admin
+LANGUAGE sql
+AS $$
+    SELECT my_admin_transition (
+        p_my_admin_id,
+        p_admin_account_id,
+        'require_leave'
+    );
+$$;
+
+CREATE OR REPLACE FUNCTION admin_cancel_require_leave (
+    p_my_admin_id UUID,
+    p_admin_account_id UUID
+)
+RETURNS my_admin
+LANGUAGE sql
+AS $$
+    SELECT my_admin_transition (
+        p_my_admin_id,
+        p_admin_account_id,
+        'cancel_require_leave'
+    );
+$$;
+
+CREATE OR REPLACE FUNCTION member_require_resignation (
     p_my_admin_id UUID,
     p_member_account_id UUID
 )
@@ -1305,11 +1353,39 @@ AS $$
     SELECT my_admin_transition (
         p_my_admin_id,
         p_member_account_id,
-        'require_leave'
+        'require_resignation'
     );
 $$;
 
-CREATE OR REPLACE FUNCTION admin_agree_require_leave (
+CREATE OR REPLACE FUNCTION member_cancel_require_resignation (
+    p_my_admin_id UUID,
+    p_member_account_id UUID
+)
+RETURNS my_admin
+LANGUAGE sql
+AS $$
+    SELECT my_admin_transition (
+        p_my_admin_id,
+        p_member_account_id,
+        'cancel_require_resignation'
+    );
+$$;
+
+CREATE OR REPLACE FUNCTION member_agree_require_leave (
+    p_my_admin_id UUID,
+    p_member_account_id UUID
+)
+RETURNS my_admin
+LANGUAGE sql
+AS $$
+    SELECT my_admin_transition (
+        p_my_admin_id,
+        p_member_account_id,
+        'leaved'
+    );
+$$;
+
+CREATE OR REPLACE FUNCTION admin_agree_require_resignation (
     p_my_admin_id UUID,
     p_admin_account_id UUID
 )

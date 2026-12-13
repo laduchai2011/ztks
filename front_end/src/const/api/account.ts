@@ -27,10 +27,15 @@ export const ACCOUNT_API = {
 
     // my_admin
     GET_MY_MEMBERS_V1: `${BASE_URL}${apiString}/service__account/query/get_my_members_v1`,
+    GET_MY_MEMBER_V1_BY_MEMBER_ACCOUNT_ID: `${BASE_URL}${apiString}/service__account/query/get_my_member_v1_by_member_account_id`,
     ADMIN_CREATE_INVITATION: `${BASE_URL}${apiString}/service__account/mutate/admin_create_invitation`,
     ADMIN_CANCEL_INVITATION: `${BASE_URL}${apiString}/service__account/mutate/admin_cancel_invitation`,
     MEMBER_JOIN: `${BASE_URL}${apiString}/service__account/mutate/member_join`,
     MEMBER_REFUSE: `${BASE_URL}${apiString}/service__account/mutate/member_refuse`,
-    MEMBER_REQUIRE_LEAVE: `${BASE_URL}${apiString}/service__account/mutate/member_require_leave`,
-    ADMIN_AGREE_REQUIRE_LEAVE: `${BASE_URL}${apiString}/service__account/mutate/admin_agree_require_leave`,
+    ADMIN_REQUIRE_LEAVE: `${BASE_URL}${apiString}/service__account/mutate/admin_require_leave`,
+    ADMIN_CANCEL_REQUIRE_LEAVE: `${BASE_URL}${apiString}/service__account/mutate/admin_cancel_require_leave`,
+    MEMBER_REQUIRE_RESIGNATION: `${BASE_URL}${apiString}/service__account/mutate/member_require_resignation`,
+    MEMBER_CANCEL_REQUIRE_RESIGNATION: `${BASE_URL}${apiString}/service__account/mutate/member_cancel_require_resignation`,
+    MEMBER_AGREE_REQUIRE_LEAVE: `${BASE_URL}${apiString}/service__account/mutate/member_agree_require_leave`,
+    ADMIN_AGREE_REQUIRE_RESIGNATION: `${BASE_URL}${apiString}/service__account/mutate/admin_agree_require_resignation`,
 };

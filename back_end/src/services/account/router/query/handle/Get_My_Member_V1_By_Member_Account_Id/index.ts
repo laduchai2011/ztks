@@ -1,19 +1,23 @@
 import { Request, Response, NextFunction } from 'express';
 import { verify_Refresh_Token } from '@src/token';
-import MutateDB_Admin_Agree_Require_Leave from '../../mutateDB/Admin_Agree_Require_Leave';
 import { getRefreshToken } from '@src/device/getDevice';
 import { My_Response_Field } from '@src/data_struct/response';
 import { My_Admin_Field } from '@src/data_struct/account';
-import { Admin_Agree_Require_Leave_Body_Field } from '@src/data_struct/account/body';
+import { Get_My_Member_V1_By_Member_Account_Id_Body_Field } from '@src/data_struct/account/body';
+import QueryDB_Get_My_Member_V1_By_Member_Account_Id from '../../queryDB/Get_My_Member_V1_By_Member_Account_Id';
 
-class Handle_Admin_Agree_Require_Leave {
-    setup = async (req: Request<any, any, Admin_Agree_Require_Leave_Body_Field>, res: Response, next: NextFunction) => {
+class Handle_Get_My_Member_V1_By_Member_Account_Id {
+    setup = async (
+        req: Request<any, any, Get_My_Member_V1_By_Member_Account_Id_Body_Field>,
+        res: Response,
+        next: NextFunction
+    ) => {
         const my_response: My_Response_Field<My_Admin_Field> = {
             is_success: false,
-            message: 'Bắt đầu (Handle_Admin_Agree_Require_Leave-setup)',
+            message: 'Bắt đầu (Handle_Get_My_Member_V1_By_Member_Account_Id-setup)',
         };
 
-        const admin_agree_require_leave_body = req.body;
+        const get_my_member_v1_by_member_account_id_body = req.body;
         const refreshToken = getRefreshToken(req);
 
         if (typeof refreshToken === 'string') {
@@ -32,8 +36,8 @@ class Handle_Admin_Agree_Require_Leave {
             }
 
             const { id } = verify_refreshToken;
-            admin_agree_require_leave_body.admin_account_id = id;
-            res.locals.admin_agree_require_leave_body = admin_agree_require_leave_body;
+            get_my_member_v1_by_member_account_id_body.admin_account_id = id;
+            res.locals.get_my_member_v1_by_member_account_id_body = get_my_member_v1_by_member_account_id_body;
 
             next();
             return;
@@ -45,32 +49,32 @@ class Handle_Admin_Agree_Require_Leave {
     };
 
     main = async (_: Request, res: Response) => {
-        const admin_agree_require_leave_body = res.locals
-            .admin_agree_require_leave_body as Admin_Agree_Require_Leave_Body_Field;
+        const get_my_member_v1_by_member_account_id_body = res.locals
+            .get_my_member_v1_by_member_account_id_body as Get_My_Member_V1_By_Member_Account_Id_Body_Field;
 
         const my_response: My_Response_Field<My_Admin_Field> = {
             is_success: false,
-            message: 'Bắt đầu (Handle_Admin_Agree_Require_Leave-main)',
+            message: 'Bắt đầu (Handle_Get_My_Member_V1_By_Member_Account_Id-main)',
         };
 
-        const mutateDB = new MutateDB_Admin_Agree_Require_Leave();
-        mutateDB.set_Admin_Agree_Require_Leave_Body(admin_agree_require_leave_body);
+        const queryDB = new QueryDB_Get_My_Member_V1_By_Member_Account_Id();
+        queryDB.set_Get_My_Member_V1_By_Member_Account_Id_Body(get_my_member_v1_by_member_account_id_body);
 
         try {
-            const result = await mutateDB.run();
+            const result = await queryDB.run();
             if (result) {
-                my_response.message = 'Admin đồng ý yêu cầu rời đi thành công !';
-                my_response.is_success = true;
                 my_response.data = result;
+                my_response.message = 'Lấy thành viên thành công !';
+                my_response.is_success = true;
                 res.status(200).json(my_response);
                 return;
             } else {
-                my_response.message = 'Admin đồng ý yêu cầu rời đi KHÔNG thành công !';
-                res.status(200).json(my_response);
+                my_response.message = 'Lấy thành viên KHÔNG thành công !';
+                res.status(204).json(my_response);
                 return;
             }
         } catch (error) {
-            my_response.message = 'Admin đồng ý yêu cầu rời đi KHÔNG thành công !!';
+            my_response.message = 'Lấy thành viên KHÔNG thành công !!';
             my_response.err = error;
             res.status(500).json(my_response);
             return;
@@ -78,4 +82,4 @@ class Handle_Admin_Agree_Require_Leave {
     };
 }
 
-export default Handle_Admin_Agree_Require_Leave;
+export default Handle_Get_My_Member_V1_By_Member_Account_Id;

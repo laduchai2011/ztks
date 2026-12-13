@@ -1,19 +1,23 @@
 import { Request, Response, NextFunction } from 'express';
 import { verify_Refresh_Token } from '@src/token';
-import MutateDB_Member_Require_Leave from '../../mutateDB/Member_Require_Leave';
+import MutateDB_Member_Require_Resignation from '../../mutateDB/Member_Require_Resignation';
 import { getRefreshToken } from '@src/device/getDevice';
 import { My_Response_Field } from '@src/data_struct/response';
 import { My_Admin_Field } from '@src/data_struct/account';
-import { Member_Require_Leave_Body_Field } from '@src/data_struct/account/body';
+import { Member_Require_Resignation_Body_Field } from '@src/data_struct/account/body';
 
-class Handle_Member_Require_Leave {
-    setup = async (req: Request<any, any, Member_Require_Leave_Body_Field>, res: Response, next: NextFunction) => {
+class Handle_Member_Require_Resignation {
+    setup = async (
+        req: Request<any, any, Member_Require_Resignation_Body_Field>,
+        res: Response,
+        next: NextFunction
+    ) => {
         const my_response: My_Response_Field<My_Admin_Field> = {
             is_success: false,
-            message: 'Bắt đầu (Handle_Member_Require_Leave-setup)',
+            message: 'Bắt đầu (Handle_Member_Require_Resignation-setup)',
         };
 
-        const member_require_leave_body = req.body;
+        const member_require_resignation_body = req.body;
         const refreshToken = getRefreshToken(req);
 
         if (typeof refreshToken === 'string') {
@@ -32,8 +36,8 @@ class Handle_Member_Require_Leave {
             }
 
             const { id } = verify_refreshToken;
-            member_require_leave_body.member_account_id = id;
-            res.locals.member_require_leave_body = member_require_leave_body;
+            member_require_resignation_body.member_account_id = id;
+            res.locals.member_require_resignation_body = member_require_resignation_body;
 
             next();
             return;
@@ -45,31 +49,32 @@ class Handle_Member_Require_Leave {
     };
 
     main = async (_: Request, res: Response) => {
-        const member_require_leave_body = res.locals.member_require_leave_body as Member_Require_Leave_Body_Field;
+        const member_require_resignation_body = res.locals
+            .member_require_resignation_body as Member_Require_Resignation_Body_Field;
 
         const my_response: My_Response_Field<My_Admin_Field> = {
             is_success: false,
-            message: 'Bắt đầu (Handle_Member_Require_Leave-main)',
+            message: 'Bắt đầu (Handle_Member_Require_Resignation-main)',
         };
 
-        const mutateDB = new MutateDB_Member_Require_Leave();
-        mutateDB.set_Member_Require_Leave_Body(member_require_leave_body);
+        const mutateDB = new MutateDB_Member_Require_Resignation();
+        mutateDB.set_Member_Require_Resignation_Body(member_require_resignation_body);
 
         try {
             const result = await mutateDB.run();
             if (result) {
-                my_response.message = 'Member yêu cầu rời đi thành công !';
+                my_response.message = 'Member gửi yêu cầu xin rời đi thành công !';
                 my_response.is_success = true;
                 my_response.data = result;
                 res.status(200).json(my_response);
                 return;
             } else {
-                my_response.message = 'Member yêu cầu rời đi KHÔNG thành công !';
+                my_response.message = 'Member gửi yêu cầu xin rời đi KHÔNG thành công !';
                 res.status(200).json(my_response);
                 return;
             }
         } catch (error) {
-            my_response.message = 'Member yêu cầu rời đi KHÔNG thành công !!';
+            my_response.message = 'Member gửi yêu cầu xin rời đi KHÔNG thành công !!';
             my_response.err = error;
             res.status(500).json(my_response);
             return;
@@ -77,4 +82,4 @@ class Handle_Member_Require_Leave {
     };
 }
 
-export default Handle_Member_Require_Leave;
+export default Handle_Member_Require_Resignation;

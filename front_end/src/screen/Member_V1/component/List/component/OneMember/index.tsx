@@ -14,21 +14,23 @@ const OneMember = () => {
     const navigate = useNavigate();
     // const dispatch = useDispatch<AppDispatch>();
 
-    const handle_Go_To_Product_Detail = () => {
-        navigate(route_enum.PRODUCT_DETAIL + '/' + `${1}`);
-    };
+    // const handle_Go_To_Product_Detail = () => {
+    //     navigate(route_enum.PRODUCT_DETAIL + '/' + `${1}`);
+    // };
 
     return (
-        <div className={style.parent} onClick={() => handle_Go_To_Product_Detail()}>
-            <div className={style.empty_img}>Chưa có hình ảnh</div>
+        <div className={style.parent}>
+            {/* <div className={style.empty_img}>Chưa có hình ảnh</div> */}
             <img src={avatarnull} alt="avatar" />
-            <div className={style.name}>Ten</div>
-            <div className={style.description}>description</div>
+            <div className={style.name}>Name</div>
+            <div className={style.description}>Title</div>
             <div className={style.infor}>
-                <span>Hình ảnh (images)</span>
-                <span>Thước phim (videos)</span>
-                <span>Số lượng (quantity)</span>
-                <span>Giá (price)</span>
+                <span>Khóa (Lock)</span>
+                <span>Loại nhân viên (type)</span>
+                <span>Trạng thái (status)</span>
+            </div>
+            <div className={style.time}>
+                <span>time_update</span>
             </div>
         </div>
     );

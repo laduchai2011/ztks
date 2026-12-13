@@ -1,19 +1,21 @@
-import { memo, useEffect, useRef, useCallback } from 'react';
+import { memo, useEffect, useRef, useCallback, useState } from 'react';
 import style from './style.module.scss';
 import { useSelector } from 'react-redux';
 import { RootState } from '@src/redux';
-import { v7 as uuidv7 } from 'uuid';
 import OneMember from './component/OneMember';
 import OneMemberWithSearch from './component/OneMemberWithSearch';
-import { useLazy_get_Random_Products_Query } from '@src/redux/query/product_RTK';
-import { Account_Information_Field } from '@src/data_struct/account';
-import { Product_Field } from '@src/data_struct/product';
+import { useLazy_get_My_Members_V1_Query } from '@src/redux/query/account_RTK';
+import { Account_Field } from '@src/data_struct/account';
+import { My_Admin_Field } from '@src/data_struct/account';
 import { useInfiniteScroll } from '@src/component/Hook/load_More/useInfiniteScroll';
 import { useLoadMore } from '@src/component/Hook/load_More/useLoadMore';
 
 const List = () => {
-    const account_information: Account_Information_Field | undefined = useSelector(
-        (state: RootState) => state.App_Slice.account_information
+    const account: Account_Field | undefined = useSelector((state: RootState) => state.App_Slice.account);
+
+    const is_admin: boolean = useSelector((state: RootState) => state.Global_Slice.is_admin);
+    const selected_my_admin: My_Admin_Field | undefined = useSelector(
+        (state: RootState) => state.Global_Slice.selected_my_admin
     );
 
     const searched_member_v1_ids: string[] = useSelector(
@@ -21,28 +23,32 @@ const List = () => {
     );
     const { is_delete } = useSelector((state: RootState) => state.Member_V1_Slice.filter);
 
-    // Giữ seed ổn định trong suốt vòng đời component
-    const seed_ref = useRef<string>(uuidv7());
-
-    const initializedAccountRef = useRef<string | null>(null);
+    const initializedAdminAccountRef = useRef<string | null>(null);
     const initializedIsDeleteRef = useRef<boolean | null>(null);
 
-    const [get_Random_Products] = useLazy_get_Random_Products_Query();
+    const [admin_account_id, set__admin_account_id] = useState<string>('');
 
-    const account_id = account_information?.added_by_id;
+    const [get_My_Members_V1] = useLazy_get_My_Members_V1_Query();
+
+    useEffect(() => {
+        if (!account) return;
+
+        if (is_admin) {
+            set__admin_account_id(account.id);
+        } else {
+            if (!selected_my_admin) return;
+            set__admin_account_id(selected_my_admin.admin_account_id);
+        }
+    }, [account, is_admin, selected_my_admin]);
 
     // Fetch dữ liệu
-    const fetchProduct = useCallback(
+    const fetchMembersV1 = useCallback(
         async (cursor: string | null) => {
-            if (!account_id) {
-                throw new Error('Account ID is not available');
-            }
-
-            const res = await get_Random_Products({
-                account_id,
-                seed: seed_ref.current,
-                is_delete: is_delete,
-                store_ids: [],
+            const res = await get_My_Members_V1({
+                admin_account_id: admin_account_id,
+                is_lock: null,
+                type: null,
+                status: null,
                 limit: 20,
                 cursor,
             });
@@ -55,12 +61,12 @@ const List = () => {
 
             throw new Error(res_data?.message || 'API returned unsuccessful response');
         },
-        [get_Random_Products, account_id, is_delete]
+        [get_My_Members_V1, admin_account_id]
     );
 
     // Quản lý danh sách
-    const { items, hasMore, isLoading, loadMore, refresh, clear } = useLoadMore<Product_Field>({
-        fetchData: fetchProduct,
+    const { items, hasMore, isLoading, loadMore, refresh, clear } = useLoadMore<My_Admin_Field>({
+        fetchData: fetchMembersV1,
     });
 
     // Infinite scroll sử dụng window viewport
@@ -72,25 +78,25 @@ const List = () => {
         threshold: 300,
     });
 
-    // Khởi tạo dữ liệu khi account thay đổi
+    // Khởi tạo dữ liệu khi admin_account_id thay đổi
     useEffect(() => {
-        if (!account_id) {
-            initializedAccountRef.current = null;
+        if (admin_account_id.length === 0) {
+            initializedAdminAccountRef.current = null;
             initializedIsDeleteRef.current = null;
             clear();
             return;
         }
 
-        const accountChanged = initializedAccountRef.current !== account_id;
+        const adminAccountChanged = initializedAdminAccountRef.current !== admin_account_id;
         const lockChanged = initializedIsDeleteRef.current !== is_delete;
 
-        if (accountChanged || lockChanged) {
-            initializedAccountRef.current = account_id;
+        if (adminAccountChanged || lockChanged) {
+            initializedAdminAccountRef.current = admin_account_id;
             initializedIsDeleteRef.current = is_delete;
 
             void refresh();
         }
-    }, [account_id, is_delete, refresh, clear]);
+    }, [admin_account_id, is_delete, refresh, clear]);
 
     const list_member = items.map((item, index) => <OneMember key={item.id} />);
 

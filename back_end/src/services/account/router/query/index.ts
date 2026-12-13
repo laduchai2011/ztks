@@ -15,6 +15,7 @@ import Handle_Get_My_Recommend from './handle/Get_My_Recommend';
 
 // my_admin
 import Handle_Get_My_Members_V1 from './handle/Get_My_Members_V1';
+import Handle_Get_My_Member_V1_By_Member_Account_Id from './handle/Get_My_Member_V1_By_Member_Account_Id';
 
 dotenv.config();
 const router_query_account: Router = express.Router();
@@ -33,6 +34,7 @@ const handle_get_my_recommend = new Handle_Get_My_Recommend();
 
 // my_admin
 const handle_get_my_members_v1 = new Handle_Get_My_Members_V1();
+const handle_get_my_member_v1_by_member_account_id = new Handle_Get_My_Member_V1_By_Member_Account_Id();
 
 router_query_account.get('/is_signin', authentication, handle_is_signin.main);
 
@@ -72,6 +74,18 @@ router_query_account.post(
 );
 
 // my_admin
-router_query_account.post('/get_my_members_v1', authentication, handle_get_my_members_v1.main);
+router_query_account.post(
+    '/get_my_members_v1',
+    authentication,
+    handle_get_my_members_v1.setup,
+    handle_get_my_members_v1.main
+);
+
+router_query_account.post(
+    '/get_my_member_v1_by_member_account_id',
+    authentication,
+    handle_get_my_member_v1_by_member_account_id.setup,
+    handle_get_my_member_v1_by_member_account_id.main
+);
 
 export default router_query_account;

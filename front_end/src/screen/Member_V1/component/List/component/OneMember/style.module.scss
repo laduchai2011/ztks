@@ -49,4 +49,15 @@
             color: gray;
         }
     }
+
+    > .time {
+        @include center-of-row;
+        justify-content: flex-end;
+
+        > span {
+            font-size: 0.8rem;
+            margin: 0 5px;
+            color: gray;
+        }
+    }
 }

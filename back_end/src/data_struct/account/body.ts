@@ -116,12 +116,32 @@ export interface Member_Refuse_Body_Field {
     member_account_id: string;
 }
 
-export interface Member_Require_Leave_Body_Field {
+export interface Admin_Require_Leave_Body_Field {
+    my_admin_id: string;
+    admin_account_id: string;
+}
+
+export interface Admin_Cancel_Require_Leave_Body_Field {
+    my_admin_id: string;
+    admin_account_id: string;
+}
+
+export interface Member_Require_Resignation_Body_Field {
     my_admin_id: string;
     member_account_id: string;
 }
 
-export interface Admin_Agree_Require_Leave_Body_Field {
+export interface Member_Cancel_Require_Resignation_Body_Field {
+    my_admin_id: string;
+    member_account_id: string;
+}
+
+export interface Member_Agree_Require_Leave_Body_Field {
+    my_admin_id: string;
+    member_account_id: string;
+}
+
+export interface Admin_Agree_Require_Resignation_Body_Field {
     my_admin_id: string;
     admin_account_id: string;
 }
@@ -133,4 +153,9 @@ export interface Get_My_Members_V1_Body_Field {
     status: My_Admin_Status_Type | null;
     limit: number;
     cursor: string | null;
+}
+
+export interface Get_My_Member_V1_By_Member_Account_Id_Body_Field {
+    admin_account_id: string;
+    member_account_id: string;
 }

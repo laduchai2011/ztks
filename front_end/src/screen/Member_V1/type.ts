@@ -3,4 +3,6 @@ export interface state_props {
     filter: {
         is_delete: boolean;
     };
+
+    is_show_add_member_v1: boolean;
 }

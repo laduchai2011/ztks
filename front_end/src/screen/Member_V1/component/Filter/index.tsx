@@ -7,7 +7,7 @@ import { global_set__data__toast_message } from '@src/redux/slice/Global';
 import { CiSearch } from 'react-icons/ci';
 import { MdKeyboardArrowDown } from 'react-icons/md';
 import { IoAddOutline } from 'react-icons/io5';
-import { set__is_show_create_order_v1 } from '@src/redux/slice/Order_V1';
+import { set__is_show_add_member_v1 } from '@src/redux/slice/Member_V1';
 import { My_Admin_Field, My_Admin_Status_Enum, My_Admin_Type_Enum } from '@src/data_struct/account';
 
 const Filter = () => {
@@ -15,8 +15,8 @@ const Filter = () => {
     const selected_option = '';
     const handle_Selected = () => {};
 
-    const handle_Open_Create_Order_V1 = () => {
-        dispatch(set__is_show_create_order_v1(true));
+    const handle_Open_Add_Member = () => {
+        dispatch(set__is_show_add_member_v1(true));
     };
 
     return (
@@ -37,6 +37,7 @@ const Filter = () => {
                             <option value={My_Admin_Status_Enum.JOINED}>Đã tham gia</option>
                             <option value={My_Admin_Status_Enum.REFUSE}>Đã từ trối</option>
                             <option value={My_Admin_Status_Enum.REQUIRE_LEAVE}>Yêu cầu rời đi</option>
+                            <option value={My_Admin_Status_Enum.CANCEL_REQUIRE_LEAVE}>Hủy yêu cầu rời đi</option>
                             <option value={My_Admin_Status_Enum.LEAVED}>Đã rời đi</option>
                         </select>
                     </div>
@@ -63,7 +64,7 @@ const Filter = () => {
                 </div>
             </div>
             <div className={style.filter2}>
-                <div onClick={() => handle_Open_Create_Order_V1()}>
+                <div onClick={() => handle_Open_Add_Member()}>
                     <IoAddOutline size={25} color="white" />
                     <div>Thêm thành viên</div>
                 </div>

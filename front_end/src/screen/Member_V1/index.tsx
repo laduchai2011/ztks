@@ -6,8 +6,12 @@ import { RootState, AppDispatch } from '@src/redux';
 import { MEMBER } from '@src/const/text';
 import ToolBar from '@src/screen/ToolBar';
 import { select_enum } from '@src/router/type';
+import GlobalLoading from '@src/Global/GlobalLoading';
+import GlobalToastMessage from '@src/Global/GlobalToastMessage';
 import Overview from './component/Overview';
 import Filter from './component/Filter';
+import List from './component/List';
+import AddMemberV1 from './component/AddMemberV1';
 
 const Member_V1 = () => {
     const navigate = useNavigate();
@@ -44,9 +48,14 @@ const Member_V1 = () => {
                         <div className={style.header}>{MEMBER}</div>
                         <Overview />
                         <Filter />
+                        <List />
                     </div>
                 </div>
-                <div></div>
+                <div>
+                    <GlobalLoading />
+                    <GlobalToastMessage />
+                    <AddMemberV1 />
+                </div>
             </div>
         </div>
     );

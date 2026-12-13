@@ -26,12 +26,17 @@ import {
     Leave_All_Account_Receive_Message_Body_Field,
     Leave_Admin_Body_Field,
     Get_My_Members_V1_Body_Field,
+    Get_My_Member_V1_By_Member_Account_Id_Body_Field,
     Admin_Create_Invitation_Body_Field,
     Admin_Cancel_Invitation_Body_Field,
     Member_Join_Body_Field,
     Member_Refuse_Body_Field,
-    Member_Require_Leave_Body_Field,
-    Admin_Agree_Require_Leave_Body_Field,
+    Admin_Require_Leave_Body_Field,
+    Admin_Cancel_Require_Leave_Body_Field,
+    Member_Require_Resignation_Body_Field,
+    Member_Cancel_Require_Resignation_Body_Field,
+    Member_Agree_Require_Leave_Body_Field,
+    Admin_Agree_Require_Resignation_Body_Field,
 } from '@src/data_struct/account/body';
 import { ACCOUNT_API } from '@src/const/api/account';
 import { router_res_type } from '@src/interface';
@@ -79,9 +84,27 @@ export const account_RTK = createApi({
             providesTags: (result) => [
                 { type: 'Member_V1', id: 'LIST' },
 
-                ...(result?.data?.items ?? []).map((shop) => ({
+                ...(result?.data?.items ?? []).map((my_admin) => ({
                     type: 'Member_V1' as const,
-                    id: shop.id,
+                    id: my_admin.id,
+                })),
+            ],
+        }),
+        _get_My_Member_V1_By_Member_Account_Id_: builder.query<
+            My_Response_Field<Cursor_My_Admin_Field>,
+            Get_My_Member_V1_By_Member_Account_Id_Body_Field
+        >({
+            query: (body) => ({
+                url: ACCOUNT_API.GET_MY_MEMBER_V1_BY_MEMBER_ACCOUNT_ID,
+                method: 'POST',
+                body,
+            }),
+            providesTags: (result) => [
+                { type: 'Member_V1', id: 'LIST' },
+
+                ...(result?.data?.items ?? []).map((my_admin) => ({
+                    type: 'Member_V1' as const,
+                    id: my_admin.id,
                 })),
             ],
         }),
@@ -291,20 +314,64 @@ export const account_RTK = createApi({
             }),
             invalidatesTags: (_result, _error, body) => [{ type: 'Member_V1', id: body.my_admin_id }],
         }),
-        _member_Require_Leave_: builder.mutation<My_Response_Field<My_Admin_Field>, Member_Require_Leave_Body_Field>({
+        _admin_Require_Leave_: builder.mutation<My_Response_Field<My_Admin_Field>, Admin_Require_Leave_Body_Field>({
             query: (body) => ({
-                url: ACCOUNT_API.MEMBER_REQUIRE_LEAVE,
+                url: ACCOUNT_API.ADMIN_REQUIRE_LEAVE,
                 method: 'POST',
                 body,
             }),
             invalidatesTags: (_result, _error, body) => [{ type: 'Member_V1', id: body.my_admin_id }],
         }),
-        _admin_Agree_Require_Leave_: builder.mutation<
+        _admin_Cancel_Require_Leave_: builder.mutation<
             My_Response_Field<My_Admin_Field>,
-            Admin_Agree_Require_Leave_Body_Field
+            Admin_Cancel_Require_Leave_Body_Field
         >({
             query: (body) => ({
-                url: ACCOUNT_API.ADMIN_AGREE_REQUIRE_LEAVE,
+                url: ACCOUNT_API.ADMIN_CANCEL_REQUIRE_LEAVE,
+                method: 'POST',
+                body,
+            }),
+            invalidatesTags: (_result, _error, body) => [{ type: 'Member_V1', id: body.my_admin_id }],
+        }),
+        _member_Require_Resignation_: builder.mutation<
+            My_Response_Field<My_Admin_Field>,
+            Member_Require_Resignation_Body_Field
+        >({
+            query: (body) => ({
+                url: ACCOUNT_API.MEMBER_REQUIRE_RESIGNATION,
+                method: 'POST',
+                body,
+            }),
+            invalidatesTags: (_result, _error, body) => [{ type: 'Member_V1', id: body.my_admin_id }],
+        }),
+        _member_Cancel_Require_Resignation_: builder.mutation<
+            My_Response_Field<My_Admin_Field>,
+            Member_Cancel_Require_Resignation_Body_Field
+        >({
+            query: (body) => ({
+                url: ACCOUNT_API.MEMBER_CANCEL_REQUIRE_RESIGNATION,
+                method: 'POST',
+                body,
+            }),
+            invalidatesTags: (_result, _error, body) => [{ type: 'Member_V1', id: body.my_admin_id }],
+        }),
+        _member_Agree_Require_Leave_: builder.mutation<
+            My_Response_Field<My_Admin_Field>,
+            Member_Agree_Require_Leave_Body_Field
+        >({
+            query: (body) => ({
+                url: ACCOUNT_API.MEMBER_AGREE_REQUIRE_LEAVE,
+                method: 'POST',
+                body,
+            }),
+            invalidatesTags: (_result, _error, body) => [{ type: 'Member_V1', id: body.my_admin_id }],
+        }),
+        _admin_Agree_Require_Resignation_: builder.mutation<
+            My_Response_Field<My_Admin_Field>,
+            Admin_Agree_Require_Resignation_Body_Field
+        >({
+            query: (body) => ({
+                url: ACCOUNT_API.ADMIN_AGREE_REQUIRE_RESIGNATION,
                 method: 'POST',
                 body,
             }),
@@ -321,6 +388,7 @@ export const {
     use_get_Not_Reply_Accounts_Query,
     useLazy_get_Members_Query,
     useLazy_get_My_Members_V1_Query,
+    useLazy_get_My_Member_V1_By_Member_Account_Id_Query,
     useLazy_check_Forget_Password_Query,
     useLazy_get_My_Recommend_Query,
     use_signup_Mutation,
@@ -340,6 +408,10 @@ export const {
     use_admin_Cancel_Invitaion_Mutation,
     use_member_Join_Mutation,
     use_member_Refuse_Mutation,
-    use_member_Require_Leave_Mutation,
-    use_admin_Agree_Require_Leave_Mutation,
+    use_admin_Require_Leave_Mutation,
+    use_admin_Cancel_Require_Leave_Mutation,
+    use_member_Require_Resignation_Mutation,
+    use_member_Cancel_Require_Resignation_Mutation,
+    use_member_Agree_Require_Leave_Mutation,
+    use_admin_Agree_Require_Resignation_Mutation,
 } = account_RTK;
