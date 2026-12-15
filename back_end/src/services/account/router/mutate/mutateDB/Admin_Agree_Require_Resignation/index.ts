@@ -19,10 +19,12 @@ class MutateDB_Admin_Agree_Require_Resignation {
                 await client.query('BEGIN');
 
                 const result = await client.query<My_Admin_Field>(
-                    'SELECT * FROM admin_agree_require_resignation($1::UUID, $2::UUID)',
+                    'SELECT * FROM admin_agree_require_resignation($1::UUID, $2::UUID, $3, $4)',
                     [
                         this._admin_agree_require_resignation_body.my_admin_id,
                         this._admin_agree_require_resignation_body.admin_account_id,
+                        this._admin_agree_require_resignation_body.title,
+                        this._admin_agree_require_resignation_body.content,
                     ]
                 );
 

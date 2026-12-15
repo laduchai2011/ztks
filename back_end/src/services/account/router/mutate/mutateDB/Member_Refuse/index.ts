@@ -16,10 +16,15 @@ class MutateDB_Member_Refuse {
             try {
                 await client.query('BEGIN');
 
-                const result = await client.query<My_Admin_Field>('SELECT * FROM member_refuse($1::UUID, $2::UUID)', [
-                    this._member_refuse_body.my_admin_id,
-                    this._member_refuse_body.member_account_id,
-                ]);
+                const result = await client.query<My_Admin_Field>(
+                    'SELECT * FROM member_refuse($1::UUID, $2::UUID, $3, $4)',
+                    [
+                        this._member_refuse_body.my_admin_id,
+                        this._member_refuse_body.member_account_id,
+                        this._member_refuse_body.title,
+                        this._member_refuse_body.content,
+                    ]
+                );
 
                 if (result.rows.length === 0) {
                     await client.query('ROLLBACK');

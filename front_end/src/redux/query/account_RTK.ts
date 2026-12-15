@@ -91,7 +91,7 @@ export const account_RTK = createApi({
             ],
         }),
         _get_My_Member_V1_By_Member_Account_Id_: builder.query<
-            My_Response_Field<Cursor_My_Admin_Field>,
+            My_Response_Field<My_Admin_Field>,
             Get_My_Member_V1_By_Member_Account_Id_Body_Field
         >({
             query: (body) => ({
@@ -101,11 +101,7 @@ export const account_RTK = createApi({
             }),
             providesTags: (result) => [
                 { type: 'Member_V1', id: 'LIST' },
-
-                ...(result?.data?.items ?? []).map((my_admin) => ({
-                    type: 'Member_V1' as const,
-                    id: my_admin.id,
-                })),
+                ...(result?.data ? [{ type: 'Member_V1' as const, id: result.data.id }] : []),
             ],
         }),
         _get_Reply_Accounts_: builder.query<My_Response_Field<Paged_Account_Field>, Get_Reply_Account_Body_Field>({

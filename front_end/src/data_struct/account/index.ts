@@ -67,9 +67,9 @@ export enum My_Admin_Status_Enum {
     JOINED = 'joined',
     REFUSE = 'refuse',
     REQUIRE_LEAVE = 'require_leave',
-    CANCEL_REQUIRE_LEAVE = 'cancel_require_leave',
+    // CANCEL_REQUIRE_LEAVE = 'cancel_require_leave',
     REQUIRE_RESIGNATION = 'require_resignation',
-    CANCEL_REQUIRE_RESIGNATION = 'cancel_require_resignation',
+    // CANCEL_REQUIRE_RESIGNATION = 'cancel_require_resignation',
     LEAVED = 'leaved',
 }
 
@@ -79,9 +79,9 @@ export type My_Admin_Status_Type =
     | My_Admin_Status_Enum.JOINED
     | My_Admin_Status_Enum.REFUSE
     | My_Admin_Status_Enum.REQUIRE_LEAVE
-    | My_Admin_Status_Enum.CANCEL_REQUIRE_LEAVE
+    // | My_Admin_Status_Enum.CANCEL_REQUIRE_LEAVE
     | My_Admin_Status_Enum.REQUIRE_RESIGNATION
-    | My_Admin_Status_Enum.CANCEL_REQUIRE_RESIGNATION
+    // | My_Admin_Status_Enum.CANCEL_REQUIRE_RESIGNATION
     | My_Admin_Status_Enum.LEAVED;
 
 export interface My_Admin_Field {

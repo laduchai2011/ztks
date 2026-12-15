@@ -17,10 +17,12 @@ class MutateDB_Admin_Cancel_Invitation {
                 await client.query('BEGIN');
 
                 const result = await client.query<My_Admin_Field>(
-                    'SELECT * FROM admin_cancel_invitation($1::UUID, $2::UUID)',
+                    'SELECT * FROM admin_cancel_invitation($1::UUID, $2::UUID, $3, $4)',
                     [
                         this._admin_cancel_invitation_body.my_admin_id,
                         this._admin_cancel_invitation_body.admin_account_id,
+                        this._admin_cancel_invitation_body.title,
+                        this._admin_cancel_invitation_body.content,
                     ]
                 );
 

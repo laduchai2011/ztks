@@ -17,8 +17,13 @@ class MutateDB_Admin_Require_Leave {
                 await client.query('BEGIN');
 
                 const result = await client.query<My_Admin_Field>(
-                    'SELECT * FROM admin_require_leave($1::UUID, $2::UUID)',
-                    [this._admin_require_leave_body.my_admin_id, this._admin_require_leave_body.admin_account_id]
+                    'SELECT * FROM admin_require_leave($1::UUID, $2::UUID, $3, $4)',
+                    [
+                        this._admin_require_leave_body.my_admin_id,
+                        this._admin_require_leave_body.admin_account_id,
+                        this._admin_require_leave_body.title,
+                        this._admin_require_leave_body.content,
+                    ]
                 );
 
                 if (result.rows.length === 0) {

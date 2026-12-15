@@ -14,10 +14,13 @@ class QueryDB_Get_My_Member_V1_By_Member_Account_Id {
     async run(): Promise<My_Admin_Field | void> {
         if (this._get_my_member_v1_by_member_account_id_body !== undefined) {
             try {
-                const result = await pool.query<My_Admin_Field>('SELECT * FROM get_my_members_v1($1::UUID, $2::UUID)', [
-                    this._get_my_member_v1_by_member_account_id_body.admin_account_id,
-                    this._get_my_member_v1_by_member_account_id_body.admin_account_id,
-                ]);
+                const result = await pool.query<My_Admin_Field>(
+                    'SELECT * FROM get_my_member_v1_by_member_account_id($1::UUID, $2::UUID)',
+                    [
+                        this._get_my_member_v1_by_member_account_id_body.admin_account_id,
+                        this._get_my_member_v1_by_member_account_id_body.member_account_id,
+                    ]
+                );
 
                 if (result.rows.length > 0) {
                     return result.rows[0];

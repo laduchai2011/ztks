@@ -16,10 +16,15 @@ class MutateDB_Member_Join {
             try {
                 await client.query('BEGIN');
 
-                const result = await client.query<My_Admin_Field>('SELECT * FROM member_join($1::UUID, $2::UUID)', [
-                    this._member_join_body.my_admin_id,
-                    this._member_join_body.member_account_id,
-                ]);
+                const result = await client.query<My_Admin_Field>(
+                    'SELECT * FROM member_join($1::UUID, $2::UUID, $3, $4)',
+                    [
+                        this._member_join_body.my_admin_id,
+                        this._member_join_body.member_account_id,
+                        this._member_join_body.title,
+                        this._member_join_body.content,
+                    ]
+                );
 
                 if (result.rows.length === 0) {
                     await client.query('ROLLBACK');

@@ -125,60 +125,60 @@ router_mutate_account.patch(
 router_mutate_account.patch('/leave_admin', authentication, handle_leave_admin.setup, handle_leave_admin.main);
 
 // my_admin
-router_mutate_account.patch(
+router_mutate_account.post(
     '/admin_create_invitation',
     authentication,
     handle_admin_create_invitation.setup,
     handle_admin_create_invitation.main
 );
 
-router_mutate_account.patch(
+router_mutate_account.post(
     '/admin_cancel_invitation',
     authentication,
     handle_admin_cancel_invitation.setup,
     handle_admin_cancel_invitation.main
 );
 
-router_mutate_account.patch('/member_join', authentication, handle_member_join.setup, handle_member_join.main);
+router_mutate_account.post('/member_join', authentication, handle_member_join.setup, handle_member_join.main);
 
-router_mutate_account.patch('/member_refuse', authentication, handle_member_refuse.setup, handle_member_refuse.main);
+router_mutate_account.post('/member_refuse', authentication, handle_member_refuse.setup, handle_member_refuse.main);
 
-router_mutate_account.patch(
+router_mutate_account.post(
     '/admin_require_leave',
     authentication,
     handle_admin_require_leave.setup,
     handle_admin_require_leave.main
 );
 
-router_mutate_account.patch(
+router_mutate_account.post(
     '/admin_cancel_require_leave',
     authentication,
     handle_admin_cancel_require_leave.setup,
     handle_admin_cancel_require_leave.main
 );
 
-router_mutate_account.patch(
+router_mutate_account.post(
     '/member_require_resignation',
     authentication,
     handle_member_require_resignation.setup,
     handle_member_require_resignation.main
 );
 
-router_mutate_account.patch(
+router_mutate_account.post(
     '/member_cancel_require_resignation',
     authentication,
     handle_member_cancel_require_resignation.setup,
     handle_member_cancel_require_resignation.main
 );
 
-router_mutate_account.patch(
+router_mutate_account.post(
     '/member_agree_require_leave',
     authentication,
     handle_member_agree_require_leave.setup,
     handle_member_agree_require_leave.main
 );
 
-router_mutate_account.patch(
+router_mutate_account.post(
     '/admin_agree_require_resignation',
     authentication,
     handle_admin_agree_require_resignation.setup,

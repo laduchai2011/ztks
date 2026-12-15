@@ -5,12 +5,13 @@ import { My_Response_Field } from '@src/data_struct/response';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@src/redux';
 import { set__account, set__account_information, set__my_admin, set__zalo_app } from '@src/redux/slice/App';
-import { Account_Field, Account_Information_Field } from '@src/data_struct/account';
+import { Account_Field, Account_Information_Field, account_type_enum } from '@src/data_struct/account';
 import { use_get_Zalo_App_With_Account_Id_Query } from '@src/redux/query/zalo_RTK';
 import { useLazy_get_Call_Agent_With_Account_Id_Query } from '@src/redux/query/call_agent_RTK';
 import { useLazy_get_Last_Message_With_Uid_Query } from '@src/redux/query/message_v1_RTK';
 import { get_Socket } from '@src/socketIo';
 import { My_Sip } from '@src/call';
+import { global_set__is_admin } from '@src/redux/slice/Global';
 import {
     Call_In_State_Enum,
     Call_Out_State_Enum,
@@ -176,6 +177,15 @@ const App = () => {
 
         get_Account();
     }, [dispatch]);
+
+    useEffect(() => {
+        if (!account_information) return;
+        if (account_information.account_type === account_type_enum.ADMIN) {
+            dispatch(global_set__is_admin(true));
+        } else {
+            dispatch(global_set__is_admin(false));
+        }
+    }, [dispatch, account_information]);
 
     const {
         data: data__zalo_app,

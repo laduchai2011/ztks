@@ -19,10 +19,12 @@ class MutateDB_Member_Cancel_Require_Resignation {
                 await client.query('BEGIN');
 
                 const result = await client.query<My_Admin_Field>(
-                    'SELECT * FROM member_cancel_require_resignation($1::UUID, $2::UUID)',
+                    'SELECT * FROM member_cancel_require_resignation($1::UUID, $2::UUID, $3, $4)',
                     [
                         this._member_cancel_require_resignation_body.my_admin_id,
                         this._member_cancel_require_resignation_body.member_account_id,
+                        this._member_cancel_require_resignation_body.title,
+                        this._member_cancel_require_resignation_body.content,
                     ]
                 );
 

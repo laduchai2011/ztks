@@ -17,10 +17,12 @@ class MutateDB_Member_Agree_Require_Leave {
                 await client.query('BEGIN');
 
                 const result = await client.query<My_Admin_Field>(
-                    'SELECT * FROM member_agree_require_leave($1::UUID, $2::UUID)',
+                    'SELECT * FROM member_agree_require_leave($1::UUID, $2::UUID, $3, $4)',
                     [
                         this._member_agree_require_leave_body.my_admin_id,
                         this._member_agree_require_leave_body.member_account_id,
+                        this._member_agree_require_leave_body.title,
+                        this._member_agree_require_leave_body.content,
                     ]
                 );
 

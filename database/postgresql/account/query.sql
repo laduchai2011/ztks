@@ -699,7 +699,7 @@ END;
 $$;
 
 CREATE OR REPLACE FUNCTION get_my_member_v1_by_member_account_id (
-	p_admin_account_id UUID
+	p_admin_account_id UUID,
     p_member_account_id UUID
 )
 RETURNS SETOF my_admin
@@ -710,7 +710,7 @@ BEGIN
     RETURN QUERY
     SELECT *
     FROM my_admin
-    WHERE member_account_id = p_member_account_id and admin_account_id = p_member_account_id
+    WHERE admin_account_id = p_admin_account_id and member_account_id = p_member_account_id
     ORDER BY create_time DESC;
 
 END;
