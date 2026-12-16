@@ -5,6 +5,7 @@ import JoinedMemberView from './component/JoinedMemberView';
 import WaitFeedBackView from './component/WaitFeedBackView';
 import RefusedMemberView from './component/RefusedMemberView';
 import RequireLeaveView from './component/RequireLeaveView';
+import RequireResignation from './component/RequireResignation';
 import LeavedMemberView from './component/LeavedMemberView';
 
 const Overview = () => {
@@ -15,6 +16,7 @@ const Overview = () => {
             <WaitFeedBackView />
             <RefusedMemberView />
             <RequireLeaveView />
+            <RequireResignation />
             <LeavedMemberView />
         </div>
     );

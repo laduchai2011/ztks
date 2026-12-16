@@ -6,19 +6,19 @@ import { RootState, AppDispatch } from '@src/redux';
 import { global_set__data__toast_message } from '@src/redux/slice/Global';
 import { LuMoveDown, LuMoveUp } from 'react-icons/lu';
 import { DiRequirejs } from 'react-icons/di';
-import { Order_Status_Color } from '@src/screen/Order_V1/util';
+import { Member_Status_Color } from '@src/screen/Member_V1/util';
 
 const RequireLeaveView = () => {
     const parent_element = useRef<HTMLDivElement>(null);
 
-    const [is_order_negative, set__is_order_negative] = useState<boolean>(true);
+    const [is_member_negative, set__is_member_negative] = useState<boolean>(true);
 
     useEffect(() => {
-        parent_element.current?.style.setProperty('--icon-background-color', Order_Status_Color.Deleted_Order);
+        parent_element.current?.style.setProperty('--icon-background-color', Member_Status_Color.Reuire_Leave_Member);
     }, []);
 
-    const handle_Class_Name_Order_Negative = () => {
-        if (is_order_negative) {
+    const handle_Class_Name_Member_Negative = () => {
+        if (is_member_negative) {
             return style.negative;
         }
         return style.positive;
@@ -35,17 +35,17 @@ const RequireLeaveView = () => {
                 <div>Yêu cầu rời đi</div>
                 <div>1.000.000</div>
                 <div>
-                    <div className={`${handle_Class_Name_Order_Negative()}`}>
-                        {!is_order_negative && <LuMoveUp />}
-                        {is_order_negative && <LuMoveDown />}
+                    <div className={`${handle_Class_Name_Member_Negative()}`}>
+                        {!is_member_negative && <LuMoveUp />}
+                        {is_member_negative && <LuMoveDown />}
                         <div>12%</div>
                     </div>
                     <div>So với tuần trước</div>
                 </div>
                 <div>
-                    <div className={`${handle_Class_Name_Order_Negative()}`}>
-                        {!is_order_negative && <LuMoveUp />}
-                        {is_order_negative && <LuMoveDown />}
+                    <div className={`${handle_Class_Name_Member_Negative()}`}>
+                        {!is_member_negative && <LuMoveUp />}
+                        {is_member_negative && <LuMoveDown />}
                         <div>12%</div>
                     </div>
                     <div>So với tháng trước</div>

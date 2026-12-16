@@ -34,10 +34,11 @@ const Filter = () => {
                         <select id="filter_select" onChange={handle_Selected} value={selected_option}>
                             <option value={''}>Tất cả</option>
                             <option value={My_Admin_Status_Enum.INVITATION}>Gửi lời mời</option>
+                            <option value={My_Admin_Status_Enum.CANCEL_INVITATION}>Hủy yêu cầu rời đi</option>
                             <option value={My_Admin_Status_Enum.JOINED}>Đã tham gia</option>
                             <option value={My_Admin_Status_Enum.REFUSE}>Đã từ trối</option>
                             <option value={My_Admin_Status_Enum.REQUIRE_LEAVE}>Yêu cầu rời đi</option>
-                            <option value={My_Admin_Status_Enum.CANCEL_REQUIRE_LEAVE}>Hủy yêu cầu rời đi</option>
+                            <option value={My_Admin_Status_Enum.REQUIRE_RESIGNATION}>Xin nghỉ</option>
                             <option value={My_Admin_Status_Enum.LEAVED}>Đã rời đi</option>
                         </select>
                     </div>

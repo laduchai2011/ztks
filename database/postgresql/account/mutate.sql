@@ -1270,8 +1270,7 @@ BEGIN
         status,
         admin_account_id,
         member_account_id,
-        my_admin_id,
-        changed_by_account_id
+        my_admin_id
     )
     VALUES (
         v_my_admin.title,
@@ -1283,8 +1282,7 @@ BEGIN
         v_my_admin.status,
         v_my_admin.admin_account_id,
         v_my_admin.member_account_id,
-        v_my_admin.id,
-        p_account_id
+        v_my_admin.id
     );
 
     RETURN v_my_admin;

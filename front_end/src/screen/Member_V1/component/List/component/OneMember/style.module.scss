@@ -10,13 +10,13 @@
         scale: 1.05;
     }
 
-    > .empty_img {
-        width: 100%;
-        aspect-ratio: 3/2;
-        background-color: gray;
-        @include center-of-rectangle;
-        color: white;
-    }
+    // > .empty_img {
+    //     width: 100%;
+    //     aspect-ratio: 3/2;
+    //     background-color: gray;
+    //     @include center-of-rectangle;
+    //     color: white;
+    // }
 
     > img {
         width: 100%;

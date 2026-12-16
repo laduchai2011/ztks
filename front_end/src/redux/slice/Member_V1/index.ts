@@ -4,7 +4,7 @@ import { state_props } from '@src/screen/Member_V1/type';
 const initialState: state_props = {
     searched_member_v1_ids: [],
     filter: { is_delete: false },
-    is_show_add_member_v1: true,
+    is_show_add_member_v1: false,
 };
 
 const Member_V1_Slice = createSlice({

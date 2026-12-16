@@ -288,7 +288,7 @@ export const account_RTK = createApi({
             Admin_Cancel_Invitation_Body_Field
         >({
             query: (body) => ({
-                url: ACCOUNT_API.ADMIN_CREATE_INVITATION,
+                url: ACCOUNT_API.ADMIN_CANCEL_INVITATION,
                 method: 'POST',
                 body,
             }),

@@ -7,7 +7,6 @@ import { messageType_enum } from '@src/component/ToastMessage/type';
 import { IoMdClose } from 'react-icons/io';
 import { CLOSE } from '@src/const/text';
 import { set__is_show_add_member_v1 } from '@src/redux/slice/Member_V1';
-import { avatarnull } from '@src/utility/string';
 import TextEditor from '@src/component/TextEditor';
 import { Account_Field } from '@src/data_struct/account';
 import { My_Admin_Field, My_Admin_Type_Enum, My_Admin_Status_Enum } from '@src/data_struct/account';
@@ -17,8 +16,8 @@ import {
     use_admin_Create_Invitaion_Mutation,
     use_admin_Cancel_Invitaion_Mutation,
 } from '@src/redux/query/account_RTK';
-import { handleSrcImage, formatDate } from '@src/utility/string';
-import { handle_Status_Text, handle_Type_Text, handle_Lock_Text, handle_Delete_Text } from './handle';
+import { avatarnull, handleSrcImage, formatDate } from '@src/utility/string';
+import { handle_Status_Text, handle_Type_Text, handle_Lock_Text, handle_Delete_Text } from '../../handle';
 
 const AddMemberV1 = () => {
     const dispatch = useDispatch<AppDispatch>();
@@ -77,7 +76,6 @@ const AddMemberV1 = () => {
         if (!account) return;
         if (!is_admin) return;
         if (member_account_id.length === 0) return;
-        console.log('lay member', member_account_id);
 
         const timeout = setTimeout(() => {
             get_My_Member_V1_By_Member_Account_Id({

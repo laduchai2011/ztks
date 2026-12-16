@@ -98,10 +98,12 @@ const List = () => {
         }
     }, [admin_account_id, is_delete, refresh, clear]);
 
-    const list_member = items.map((item, index) => <OneMember key={item.id} />);
+    const list_member = items.map((item) => <OneMember key={item.id} my_admin={item} />);
 
     // Danh sách sản phẩm tìm kiếm
-    const list_member_search = searched_member_v1_ids.map((item) => <OneMemberWithSearch key={item} />);
+    const list_member_search = searched_member_v1_ids.map((item) => (
+        <OneMemberWithSearch key={item} member_account_id={item} />
+    ));
 
     const list_final = searched_member_v1_ids.length === 0 ? list_member : list_member_search;
 
