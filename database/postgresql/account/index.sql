@@ -42,18 +42,16 @@ CREATE TABLE my_admin (
 	CONSTRAINT FK_my_admin_member FOREIGN KEY (member_account_id) REFERENCES account(id),
 	CONSTRAINT my_admin_type CHECK (type IN (
 			'worker',
-			'freelance'
+			'freelancer'
 		)
 	),
 	CONSTRAINT my_admin_status CHECK (status IN (
-			'invitation',
-			'cancel_invitation',
+			'invited',
+			'cancel_invited',
 			'joined',
-			'refuse',
-			'require_leave',
-			-- 'cancel_require_leave',
-			'require_resignation',
-			-- 'cancel_require_resignation',
+			'refused',
+			'required_leave',
+			'required_resignation',
 			'leaved'
 		)
 	),
@@ -79,6 +77,177 @@ CREATE TABLE my_admin_change (
 	CONSTRAINT FK_my_admin_change_my_admin FOREIGN KEY (my_admin_id) REFERENCES my_admin(id)
 );
 CREATE INDEX idx_my_admin_change_my_admin ON my_admin_change(my_admin_id);
+
+CREATE TABLE my_admin_processed_statistics (
+	id UUID PRIMARY KEY DEFAULT uuidv7(),
+	is_processed BOOLEAN NOT NULL DEFAULT FALSE,
+	old_status VARCHAR(255) NOT NULL,
+	new_status VARCHAR(255) NOT NULL,
+	my_admin_id UUID NOT NULL,
+	processed_at TIMESTAMPTZ,
+    create_time TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+	CONSTRAINT FK_my_admin_processed_statistics_my_admin FOREIGN KEY (my_admin_id) REFERENCES my_admin(id)
+);
+CREATE INDEX idx_my_admin_processed_statistics_my_admin ON my_admin_processed_statistics(my_admin_id);
+CREATE INDEX idx_my_admin_processed_statistics_pending ON my_admin_processed_statistics (create_time, id) WHERE is_processed = FALSE;
+
+CREATE TABLE my_admin_statistics_admin (
+    id UUID PRIMARY KEY DEFAULT uuidv7(),
+	all_members INTEGER NOT NULL DEFAULT 0,
+	all_members_this_week INTEGER NOT NULL DEFAULT 0,
+	all_members_this_month INTEGER NOT NULL DEFAULT 0,
+	all_members_last_week INTEGER NOT NULL DEFAULT 0,
+	all_members_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	joined_members INTEGER NOT NULL DEFAULT 0,
+	joined_members_this_week INTEGER NOT NULL DEFAULT 0,
+	joined_members_this_month INTEGER NOT NULL DEFAULT 0,
+	joined_members_last_week INTEGER NOT NULL DEFAULT 0,
+	joined_members_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	refused_members INTEGER NOT NULL DEFAULT 0,
+	refused_members_this_week INTEGER NOT NULL DEFAULT 0,
+	refused_members_this_month INTEGER NOT NULL DEFAULT 0,
+	refused_members_last_week INTEGER NOT NULL DEFAULT 0,
+	refused_members_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	invited_members INTEGER NOT NULL DEFAULT 0,
+	invited_members_this_week INTEGER NOT NULL DEFAULT 0,
+	invited_members_this_month INTEGER NOT NULL DEFAULT 0,
+	invited_members_last_week INTEGER NOT NULL DEFAULT 0,
+	invited_members_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	required_leave_members INTEGER NOT NULL DEFAULT 0,
+	required_leave_members_this_week INTEGER NOT NULL DEFAULT 0,
+	required_leave_members_this_month INTEGER NOT NULL DEFAULT 0,
+	required_leave_members_last_week INTEGER NOT NULL DEFAULT 0,
+	required_leave_members_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	required_resignation_members INTEGER NOT NULL DEFAULT 0,
+	required_resignation_members_this_week INTEGER NOT NULL DEFAULT 0,
+	required_resignation_members_this_month INTEGER NOT NULL DEFAULT 0,
+	required_resignation_members_last_week INTEGER NOT NULL DEFAULT 0,
+	required_resignation_members_last_month INTEGER NOT NULL DEFAULT 0,
+
+	leaved_members INTEGER NOT NULL DEFAULT 0,
+	leaved_members_this_week INTEGER NOT NULL DEFAULT 0,
+	leaved_members_this_month INTEGER NOT NULL DEFAULT 0,
+	leaved_members_last_week INTEGER NOT NULL DEFAULT 0,
+	leaved_members_last_month INTEGER NOT NULL DEFAULT 0,
+
+	admin_account_id UUID NOT NULL UNIQUE,
+	update_time TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    create_time TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+	CONSTRAINT FK_my_admin_statistics_admin FOREIGN KEY (admin_account_id) REFERENCES account(id)
+);
+
+CREATE TABLE my_admin_statistics_member (
+    id UUID PRIMARY KEY DEFAULT uuidv7(),
+	all_admins INTEGER NOT NULL DEFAULT 0,
+	all_admins_this_week INTEGER NOT NULL DEFAULT 0,
+	all_admins_this_month INTEGER NOT NULL DEFAULT 0,
+	all_admins_last_week INTEGER NOT NULL DEFAULT 0,
+	all_admins_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	joined_admins INTEGER NOT NULL DEFAULT 0,
+	joined_admins_this_week INTEGER NOT NULL DEFAULT 0,
+	joined_admins_this_month INTEGER NOT NULL DEFAULT 0,
+	joined_admins_last_week INTEGER NOT NULL DEFAULT 0,
+	joined_admins_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	refused_admins INTEGER NOT NULL DEFAULT 0,
+	refused_admins_this_week INTEGER NOT NULL DEFAULT 0,
+	refused_admins_this_month INTEGER NOT NULL DEFAULT 0,
+	refused_admins_last_week INTEGER NOT NULL DEFAULT 0,
+	refused_admins_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	invited_admins INTEGER NOT NULL DEFAULT 0,
+	invited_admins_this_week INTEGER NOT NULL DEFAULT 0,
+	invited_admins_this_month INTEGER NOT NULL DEFAULT 0,
+	invited_admins_last_week INTEGER NOT NULL DEFAULT 0,
+	invited_admins_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	required_leave_admins INTEGER NOT NULL DEFAULT 0,
+	required_leave_admins_this_week INTEGER NOT NULL DEFAULT 0,
+	required_leave_admins_this_month INTEGER NOT NULL DEFAULT 0,
+	required_leave_admins_last_week INTEGER NOT NULL DEFAULT 0,
+	required_leave_admins_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	required_resignation_admins INTEGER NOT NULL DEFAULT 0,
+	required_resignation_admins_this_week INTEGER NOT NULL DEFAULT 0,
+	required_resignation_admins_this_month INTEGER NOT NULL DEFAULT 0,
+	required_resignation_admins_last_week INTEGER NOT NULL DEFAULT 0,
+	required_resignation_admins_last_month INTEGER NOT NULL DEFAULT 0,
+
+	leaved_admins INTEGER NOT NULL DEFAULT 0,
+	leaved_admins_this_week INTEGER NOT NULL DEFAULT 0,
+	leaved_admins_this_month INTEGER NOT NULL DEFAULT 0,
+	leaved_admins_last_week INTEGER NOT NULL DEFAULT 0,
+	leaved_admins_last_month INTEGER NOT NULL DEFAULT 0,
+
+	member_account_id UUID NOT NULL UNIQUE,
+	update_time TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    create_time TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+	CONSTRAINT FK_my_admin_statistics_account FOREIGN KEY (member_account_id) REFERENCES account(id)
+);
+
+CREATE TABLE my_admin_statistics_admin_member (
+    id UUID PRIMARY KEY DEFAULT uuidv7(),
+	"all" INTEGER NOT NULL DEFAULT 0,
+	all_this_week INTEGER NOT NULL DEFAULT 0,
+	all_this_month INTEGER NOT NULL DEFAULT 0,
+	all_last_week INTEGER NOT NULL DEFAULT 0,
+	all_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	joined INTEGER NOT NULL DEFAULT 0,
+	joined_this_week INTEGER NOT NULL DEFAULT 0,
+	joined_this_month INTEGER NOT NULL DEFAULT 0,
+	joined_last_week INTEGER NOT NULL DEFAULT 0,
+	joined_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	refused INTEGER NOT NULL DEFAULT 0,
+	refused_this_week INTEGER NOT NULL DEFAULT 0,
+	refused_this_month INTEGER NOT NULL DEFAULT 0,
+	refused_last_week INTEGER NOT NULL DEFAULT 0,
+	refused_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	invited INTEGER NOT NULL DEFAULT 0,
+	invited_this_week INTEGER NOT NULL DEFAULT 0,
+	invited_this_month INTEGER NOT NULL DEFAULT 0,
+	invited_last_week INTEGER NOT NULL DEFAULT 0,
+	invited_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	required_leave INTEGER NOT NULL DEFAULT 0,
+	required_leave_this_week INTEGER NOT NULL DEFAULT 0,
+	required_leave_this_month INTEGER NOT NULL DEFAULT 0,
+	required_leave_last_week INTEGER NOT NULL DEFAULT 0,
+	required_leave_last_month INTEGER NOT NULL DEFAULT 0,
+	
+	required_resignation INTEGER NOT NULL DEFAULT 0,
+	required_resignation_this_week INTEGER NOT NULL DEFAULT 0,
+	required_resignation_this_month INTEGER NOT NULL DEFAULT 0,
+	required_resignation_last_week INTEGER NOT NULL DEFAULT 0,
+	required_resignation_last_month INTEGER NOT NULL DEFAULT 0,
+
+	leaved INTEGER NOT NULL DEFAULT 0,
+	leaved_this_week INTEGER NOT NULL DEFAULT 0,
+	leaved_this_month INTEGER NOT NULL DEFAULT 0,
+	leaved_last_week INTEGER NOT NULL DEFAULT 0,
+	leaved_last_month INTEGER NOT NULL DEFAULT 0,
+
+	admin_account_id UUID NOT NULL,
+	member_account_id UUID NOT NULL,
+	update_time TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    create_time TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+	CONSTRAINT FK_my_admin_statistics_admin_member_admin FOREIGN KEY (admin_account_id) REFERENCES account(id),
+	CONSTRAINT FK_my_admin_statistics_admin_member_member FOREIGN KEY (member_account_id) REFERENCES account(id),
+
+	CONSTRAINT ux_my_admin_statistics_admin_member_admin_member UNIQUE (admin_account_id, member_account_id)
+);
 
 
 CREATE TABLE account_receive_message (

@@ -12,7 +12,7 @@ import {
     useLazy_get_My_Member_V1_By_Member_Account_Id_Query,
 } from '@src/redux/query/account_RTK';
 import { avatarnull, handleSrcImage, formatDate } from '@src/utility/string';
-import { handle_Status_Text, handle_Type_Text, handle_Lock_Text, handle_Delete_Text } from '../../../../handle';
+import { handle_Status_Text, handle_Type_Text, handle_Lock_Text } from '../../../../handle';
 
 const OneMemberWithSearch: FC<{ member_account_id: string }> = ({ member_account_id }) => {
     // const navigate = useNavigate();

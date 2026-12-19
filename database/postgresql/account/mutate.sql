@@ -996,7 +996,6 @@ $$;
 
 
 
-
 CREATE OR REPLACE FUNCTION admin_create_invitation (
     p_title VARCHAR(255),
     p_content TEXT,
@@ -1010,6 +1009,7 @@ LANGUAGE plpgsql
 AS $$
 DECLARE
     v_my_admin my_admin%ROWTYPE;
+    v_old_status VARCHAR(255);
 BEGIN
 
     -- 1. Kiểm tra tài khoản admin
@@ -1047,11 +1047,14 @@ BEGIN
 
     IF FOUND THEN
 
+        -- Lưu trạng thái cũ
+        v_old_status := v_my_admin.status;
+
         -- 5. Kiểm tra trạng thái được phép mời lại
         IF v_my_admin.status NOT IN (
-            'refuse',
+            'refused',
             'leaved',
-            'cancel_invitation'
+            'cancel_invited'
         ) THEN
             RAISE EXCEPTION
                 'Cannot reinvite with current status: %',
@@ -1125,13 +1128,32 @@ BEGIN
         )
         RETURNING * INTO v_my_admin;
 
+        -- Bản ghi mới: old_status = ''
+        v_old_status := '';
+
     END IF;
 
+    -- 9. Ghi nhận sự thay đổi trạng thái
+    INSERT INTO my_admin_processed_statistics (
+        my_admin_id,
+        old_status,
+        new_status,
+        is_processed
+    )
+    VALUES (
+        v_my_admin.id,
+        v_old_status,
+        v_my_admin.status,
+        FALSE
+    );
+
+    -- 10. Trả về bản ghi
     RETURN NEXT v_my_admin;
     RETURN;
 
 END;
 $$;
+
 
 
 CREATE OR REPLACE FUNCTION my_admin_transition (
@@ -1146,6 +1168,7 @@ LANGUAGE plpgsql
 AS $$
 DECLARE
     v_my_admin my_admin%ROWTYPE;
+	v_old_status VARCHAR(255);
 BEGIN
     -- Khóa bản ghi
     SELECT *
@@ -1153,6 +1176,8 @@ BEGIN
     FROM my_admin
     WHERE id = p_my_admin_id
     FOR UPDATE;
+
+	v_old_status := v_my_admin.status;
 
     IF NOT FOUND THEN
         RAISE EXCEPTION 'my_admin_not_found';
@@ -1169,7 +1194,7 @@ BEGIN
     -- Kiểm tra trạng thái và quyền
     IF p_new_status IN ('joined', 'refuse') THEN
 
-        IF v_my_admin.status <> 'invitation' THEN
+        IF v_my_admin.status <> 'invited' THEN
             RAISE EXCEPTION 'invalid_current_status';
         END IF;
 
@@ -1177,9 +1202,9 @@ BEGIN
             RAISE EXCEPTION 'permission_denied';
         END IF;
 
-    ELSIF p_new_status = 'cancel_invitation' THEN
+    ELSIF p_new_status = 'cancel_invited' THEN
 
-        IF v_my_admin.status <> 'invitation' THEN
+        IF v_my_admin.status <> 'invited' THEN
             RAISE EXCEPTION 'invalid_current_status';
         END IF;
 
@@ -1187,7 +1212,7 @@ BEGIN
             RAISE EXCEPTION 'permission_denied';
         END IF;
 
-    ELSIF p_new_status = 'require_leave' THEN
+    ELSIF p_new_status = 'required_leave' THEN
 
         IF v_my_admin.status <> 'joined' THEN
             RAISE EXCEPTION 'invalid_current_status';
@@ -1197,7 +1222,7 @@ BEGIN
             RAISE EXCEPTION 'permission_denied';
         END IF;
 
-    ELSIF p_new_status = 'require_resignation' THEN
+    ELSIF p_new_status = 'required_resignation' THEN
 
         IF v_my_admin.status <> 'joined' THEN
             RAISE EXCEPTION 'invalid_current_status';
@@ -1210,18 +1235,18 @@ BEGIN
     ELSIF p_new_status = 'leaved' THEN
 
         IF v_my_admin.status NOT IN (
-            'require_leave',
-            'require_resignation'
+            'required_leave',
+            'required_resignation'
         ) THEN
             RAISE EXCEPTION 'invalid_current_status';
         END IF;
 
-        IF v_my_admin.status = 'require_leave'
+        IF v_my_admin.status = 'required_leave'
            AND p_account_id <> v_my_admin.member_account_id THEN
             RAISE EXCEPTION 'permission_denied';
         END IF;
 
-        IF v_my_admin.status = 'require_resignation'
+        IF v_my_admin.status = 'required_resignation'
            AND p_account_id <> v_my_admin.admin_account_id THEN
             RAISE EXCEPTION 'permission_denied';
         END IF;
@@ -1229,18 +1254,18 @@ BEGIN
     ELSIF p_new_status = 'joined' THEN
 
         IF v_my_admin.status NOT IN (
-            'require_leave',
-            'require_resignation'
+            'required_leave',
+            'required_resignation'
         ) THEN
             RAISE EXCEPTION 'invalid_current_status';
         END IF;
 
-        IF v_my_admin.status = 'require_leave'
+        IF v_my_admin.status = 'required_leave'
            AND p_account_id <> v_my_admin.admin_account_id THEN
             RAISE EXCEPTION 'permission_denied';
         END IF;
 
-        IF v_my_admin.status = 'require_resignation'
+        IF v_my_admin.status = 'required_resignation'
            AND p_account_id <> v_my_admin.member_account_id THEN
             RAISE EXCEPTION 'permission_denied';
         END IF;
@@ -1248,6 +1273,22 @@ BEGIN
     ELSE
         RAISE EXCEPTION 'invalid_new_status';
     END IF;
+
+	-- Ghi nhận sự thay đổi status để xử lý thống kê nền
+	IF v_old_status <> v_my_admin.status THEN
+	    INSERT INTO my_admin_processed_statistics (
+	        my_admin_id,
+	        old_status,
+	        new_status,
+	        is_processed
+	    )
+	    VALUES (
+	        v_my_admin.id,
+	        v_old_status,
+	        v_my_admin.status,
+	        FALSE
+	    );
+	END IF;
 
     -- Cập nhật thông tin và trạng thái
     UPDATE my_admin
@@ -1302,7 +1343,7 @@ AS $$
     SELECT my_admin_transition(
         p_my_admin_id,
         p_admin_account_id,
-        'cancel_invitation',
+        'cancel_invited',
         p_title,
         p_content
     );
@@ -1340,7 +1381,7 @@ AS $$
     SELECT my_admin_transition(
         p_my_admin_id,
         p_member_account_id,
-        'refuse',
+        'refused',
         p_title,
         p_content
     );
@@ -1359,7 +1400,7 @@ AS $$
     SELECT my_admin_transition(
         p_my_admin_id,
         p_admin_account_id,
-        'require_leave',
+        'required_leave',
         p_title,
         p_content
     );
@@ -1397,7 +1438,7 @@ AS $$
     SELECT my_admin_transition(
         p_my_admin_id,
         p_member_account_id,
-        'require_resignation',
+        'required_resignation',
         p_title,
         p_content
     );

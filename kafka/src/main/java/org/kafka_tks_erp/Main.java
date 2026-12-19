@@ -2,7 +2,6 @@
 package org.kafka_tks_erp;
 
 import org.kafka_tks_erp.config.PostgresqlConfig;
-
 import org.kafka_tks_erp.services.outbox.OutboxApplication;
 
 // Product
@@ -26,6 +25,12 @@ import org.kafka_tks_erp.services.orderV1.OrderV1FromPgToElastic.OrderV1Consumer
 
 // Order V1 - Statistics
 import org.kafka_tks_erp.services.orderV1.statistics.OrderV1StatisticsConsumer;
+
+// MyAdmin - Elasticsearch
+import org.kafka_tks_erp.services.myAdmin.MyAdminConsumer;
+
+// MyAdmin - Statistics
+import org.kafka_tks_erp.services.myAdmin.statistics.MyAdminStatistics;
 
 public class Main {
 
@@ -64,6 +69,12 @@ public class Main {
 
         OrderV1StatisticsConsumer orderV1StatisticsConsumer =
                 new OrderV1StatisticsConsumer();
+
+        // MyAdmin
+        MyAdminConsumer myAdminConsumer = new MyAdminConsumer();
+
+        MyAdminStatistics myAdminStatistics =
+                new MyAdminStatistics();
 
         // Cleanup
         DeleteDepotOfDeletedShop deleteDepotOfDeletedShop =
@@ -163,6 +174,18 @@ public class Main {
                 "order-v1-statistics-consumer"
         );
 
+        // MyAdmin - Elasticsearch
+        Thread myAdminThread = new Thread(
+                myAdminConsumer,
+                "my-admin-elastic-consumer"
+        );
+
+        // MyAdmin - Statistics
+        Thread myAdminStatisticsThread = new Thread(
+                myAdminStatistics,
+                "my-admin-statistics"
+        );
+
         // Cleanup
         Thread deleteDepotOfDeletedShopThread = new Thread(
                 deleteDepotOfDeletedShop::execute,
@@ -212,6 +235,10 @@ public class Main {
             orderV1ConsumerPgToElasTicThread.start();
             orderV1StatisticsThread.start();
 
+            // MyAdmin
+            myAdminThread.start();
+            myAdminStatisticsThread.start();
+
             // Cleanup
             deleteDepotOfDeletedShopThread.start();
             deleteStoreOfDeletedDepotThread.start();
@@ -241,6 +268,10 @@ public class Main {
             inventoryReservationThread.interrupt();
             orderV1ConsumerPgToElasTicThread.interrupt();
             orderV1StatisticsThread.interrupt();
+
+            // Stop MyAdmin
+            myAdminThread.interrupt();
+            myAdminStatisticsThread.interrupt();
 
             // Stop Cleanup
             deleteDepotOfDeletedShopThread.interrupt();
@@ -279,6 +310,10 @@ public class Main {
                     orderV1ConsumerPgToElasTicThread.interrupt();
                     orderV1StatisticsThread.interrupt();
 
+                    // Interrupt MyAdmin
+                    myAdminThread.interrupt();
+                    myAdminStatisticsThread.interrupt();
+
                     // Interrupt Cleanup
                     deleteDepotOfDeletedShopThread.interrupt();
                     deleteStoreOfDeletedDepotThread.interrupt();
@@ -304,6 +339,10 @@ public class Main {
                         inventoryReservationThread.join(5000);
                         orderV1ConsumerPgToElasTicThread.join(5000);
                         orderV1StatisticsThread.join(5000);
+
+                        // MyAdmin
+                        myAdminThread.join(5000);
+                        myAdminStatisticsThread.join(5000);
 
                         // Cleanup
                         deleteDepotOfDeletedShopThread.join(5000);

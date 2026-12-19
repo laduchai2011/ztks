@@ -715,3 +715,63 @@ BEGIN
 
 END;
 $$;
+
+CREATE OR REPLACE FUNCTION get_my_admin_statistics_admin (
+    p_admin_account_id UUID
+)
+RETURNS SETOF my_admin_statistics_admin
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    IF p_admin_account_id IS NULL THEN
+        RAISE EXCEPTION 'admin_account_id is required';
+    END IF;
+
+    RETURN QUERY
+    SELECT *
+    FROM my_admin_statistics_admin
+    WHERE admin_account_id = p_admin_account_id;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION get_my_admin_statistics_member (
+    p_member_account_id UUID
+)
+RETURNS SETOF my_admin_statistics_member
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    IF p_member_account_id IS NULL THEN
+        RAISE EXCEPTION 'member_account_id is required';
+    END IF;
+
+    RETURN QUERY
+    SELECT *
+    FROM my_admin_statistics_member
+    WHERE member_account_id = p_member_account_id;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION get_my_admin_statistics_admin_member (
+    p_admin_account_id UUID,
+    p_member_account_id UUID
+)
+RETURNS SETOF my_admin_statistics_admin_member
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    IF p_admin_account_id IS NULL THEN
+        RAISE EXCEPTION 'admin_account_id is required';
+    END IF;
+
+    IF p_member_account_id IS NULL THEN
+        RAISE EXCEPTION 'member_account_id is required';
+    END IF;
+
+    RETURN QUERY
+    SELECT *
+    FROM my_admin_statistics_admin_member
+    WHERE admin_account_id = p_admin_account_id
+      AND member_account_id = p_member_account_id;
+END;
+$$;

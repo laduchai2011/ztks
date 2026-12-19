@@ -1,0 +1,148 @@
+PUT /my_admin_dev
+{
+  "mappings": {
+    "properties": {
+      "admin_account_id": {
+        "type": "keyword"
+      },
+      "member_account_id": {
+        "type": "keyword"
+      },
+      "search_content": {
+        "type": "text"
+      },
+      "content": {
+        "type": "text"
+      },
+      "office": {
+        "type": "keyword"
+      },
+      "type": {
+        "type": "keyword"
+      },
+      "status": {
+        "type": "keyword"
+      },
+      "is_lock": {
+        "type": "boolean"
+      },
+      "is_delete": {
+        "type": "boolean"
+      },
+      "create_time": {
+        "type": "date"
+      },
+      "update_time": {
+        "type": "date"
+      }
+    }
+  }
+}
+
+PUT /_scripts/my_admin_dev_search
+{
+  "script": {
+    "lang": "mustache",
+    "source": """
+{
+  "from": {{from}},
+  "size": {{size}},
+  "track_total_hits": true,
+  "query": {
+    "bool": {
+      "filter": [
+        {{#admin_account_id}}
+        {
+          "term": {
+            "admin_account_id": "{{admin_account_id}}"
+          }
+        }
+        {{/admin_account_id}}
+        {{#member_account_id}}
+        {
+          "term": {
+            "member_account_id": "{{member_account_id}}"
+          }
+        }
+        {{/member_account_id}}
+        {
+          "term": {
+            "is_delete": {{#toJson}}is_delete{{/toJson}}
+          }
+        }
+        {{#is_lock_enabled}},
+        {
+          "term": {
+            "is_lock": {{#toJson}}is_lock{{/toJson}}
+          }
+        }
+        {{/is_lock_enabled}}
+        {{#type}},
+        {
+          "term": {
+            "type": "{{type}}"
+          }
+        }
+        {{/type}}
+        {{#office}},
+        {
+          "term": {
+            "office": "{{office}}"
+          }
+        }
+        {{/office}}
+        {{#status}},
+        {
+          "term": {
+            "status": "{{status}}"
+          }
+        }
+        {{/status}}
+      ]
+      {{#search_content}},
+      "should": [
+        {
+          "term": {
+            "_id": {
+              "value": "{{search_content}}",
+              "boost": 100
+            }
+          }
+        },
+        {
+          "match": {
+            "title": {
+              "query": "{{search_content}}",
+              "operator": "and"
+            }
+          }
+        }
+      ],
+      "minimum_should_match": 1
+      {{/search_content}}
+    }
+  },
+  "sort": [
+    {
+      "_score": {
+        "order": "desc"
+      }
+    },
+    {
+      "create_time": {
+        "order": "desc"
+      }
+    }
+  ]
+}
+"""
+  }
+}
+
+GET /my_admin_dev/_search
+{
+  "size": "100",
+  "query": {
+    "match_all": {}
+  }
+}

@@ -177,3 +177,16 @@ export interface Get_My_Member_V1_By_Member_Account_Id_Body_Field {
     admin_account_id: string;
     member_account_id: string;
 }
+
+export interface Get_My_Admin_Statistics_Admin_Body_Field {
+    admin_account_id: string;
+}
+
+export interface Get_My_Admin_Statistics_Member_Body_Field {
+    member_account_id: string;
+}
+
+export interface Get_My_Admin_Statistics_Admin_Member_Body_Field {
+    admin_account_id: string;
+    member_account_id: string;
+}

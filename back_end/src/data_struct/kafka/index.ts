@@ -4,31 +4,40 @@ export enum Kafka_Event_Topic_Enum {
     ORDER_EVENTS = 'order_events',
     PRODUCT_EVENTS = 'product_events',
     SHOP_EVENTS = 'shop_events',
+    MY_ADMIN_EVENTS = 'my_admin_events',
 }
 
 export type Kafka_Event_Topic_Type =
     | Kafka_Event_Topic_Enum.ORDER_EVENTS
     | Kafka_Event_Topic_Enum.PRODUCT_EVENTS
-    | Kafka_Event_Topic_Enum.SHOP_EVENTS;
+    | Kafka_Event_Topic_Enum.SHOP_EVENTS
+    | Kafka_Event_Topic_Enum.MY_ADMIN_EVENTS;
 
 export enum Kafka_Event_Aggregate_Type_Enum {
     ORDER_V1 = 'order_v1',
     PRODUCT = 'product',
     SHOP = 'shop',
+    MY_ADMIN = 'my_admin',
 }
 
 export type Kafka_Event_Aggregate_Type_Type =
     | Kafka_Event_Aggregate_Type_Enum.ORDER_V1
     | Kafka_Event_Aggregate_Type_Enum.PRODUCT
-    | Kafka_Event_Aggregate_Type_Enum.SHOP;
+    | Kafka_Event_Aggregate_Type_Enum.SHOP
+    | Kafka_Event_Aggregate_Type_Enum.MY_ADMIN;
 
 export enum Kafka_Event_Event_Type_Enum {
+    // ORDER
     ORDER_V1_CREATED = 'order_v1_created',
+
+    // PRODUCT
     PRODUCT_CODE_CREATED = 'product_code_created',
     PRODUCT_CREATED = 'product_created',
     PRODUCT_EDITED = 'product_edited',
     PRODUCT_DELETED = 'product_deleted',
     PRODUCT_RE_DELETED = 'product_re_deleted',
+
+    // STORE
     SHOP_CREATED = 'shop_created',
     DEPOT_CREATED = 'depot_created',
     STORE_CREATED = 'store_created',
@@ -38,15 +47,27 @@ export enum Kafka_Event_Event_Type_Enum {
     SHOP_DELETED = 'shop_deleted',
     DEPOT_DELETED = 'depot_deleted',
     STORE_DELETED = 'store_deleted',
+
+    // MY_ADMIN
+    MY_ADMIN_UPSERT = 'my_admin_upsert',
+    MY_ADMIN_DELETED = 'my_admin_deleted',
+    MY_ADMIN_UN_DELETED = 'my_admin_un_delete',
+    MY_ADMIN_LOCKED = 'my_admin_locked',
+    MY_ADMIN_UN_LOCKED = 'my_admin_un_lock',
 }
 
 export type Kafka_Event_Event_Type_Type =
+    // ORDER
     | Kafka_Event_Event_Type_Enum.ORDER_V1_CREATED
+
+    // PRODUCT
     | Kafka_Event_Event_Type_Enum.PRODUCT_CODE_CREATED
     | Kafka_Event_Event_Type_Enum.PRODUCT_CREATED
     | Kafka_Event_Event_Type_Enum.PRODUCT_EDITED
     | Kafka_Event_Event_Type_Enum.PRODUCT_DELETED
     | Kafka_Event_Event_Type_Enum.PRODUCT_RE_DELETED
+
+    // STORE
     | Kafka_Event_Event_Type_Enum.SHOP_CREATED
     | Kafka_Event_Event_Type_Enum.DEPOT_CREATED
     | Kafka_Event_Event_Type_Enum.STORE_CREATED
@@ -55,7 +76,14 @@ export type Kafka_Event_Event_Type_Type =
     | Kafka_Event_Event_Type_Enum.STORE_EDITED
     | Kafka_Event_Event_Type_Enum.SHOP_DELETED
     | Kafka_Event_Event_Type_Enum.DEPOT_DELETED
-    | Kafka_Event_Event_Type_Enum.STORE_DELETED;
+    | Kafka_Event_Event_Type_Enum.STORE_DELETED
+
+    // MY_ADMIN
+    | Kafka_Event_Event_Type_Enum.MY_ADMIN_UPSERT
+    | Kafka_Event_Event_Type_Enum.MY_ADMIN_DELETED
+    | Kafka_Event_Event_Type_Enum.MY_ADMIN_UN_DELETED
+    | Kafka_Event_Event_Type_Enum.MY_ADMIN_LOCKED
+    | Kafka_Event_Event_Type_Enum.MY_ADMIN_UN_LOCKED;
 
 export enum Kafka_Event_Status_Enum {
     PENDING = 'pending',

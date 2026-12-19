@@ -1,6 +1,17 @@
 import { pool } from '@src/connect/postgresql';
 import { My_Admin_Field } from '@src/data_struct/account';
 import { Admin_Create_Invitation_Body_Field } from '@src/data_struct/account/body';
+import {
+    Kafka_Event_Field,
+    Kafka_Event_Topic_Enum,
+    Kafka_Event_Event_Type_Enum,
+    Kafka_Event_Aggregate_Type_Enum,
+} from '@src/data_struct/kafka';
+import { Create_Kafka_Event_Body_Field } from '@src/data_struct/kafka/body';
+import { getEnv } from '@src/mode';
+import { myEnv } from '@src/mode/type';
+
+const prefix = getEnv() === myEnv.Dev ? '_dev' : '';
 
 class MutateDB_Admin_Create_Invitation {
     private _admin_create_invitation_body: Admin_Create_Invitation_Body_Field | undefined;
@@ -32,8 +43,34 @@ class MutateDB_Admin_Create_Invitation {
                     await client.query('ROLLBACK');
                     throw new Error('Admin_Create_Invitation_FAILED');
                 } else {
+                    const my_admin = result.rows[0];
+
+                    const create_kafka_event_body: Create_Kafka_Event_Body_Field<My_Admin_Field> = {
+                        aggregate_id: my_admin.id,
+                        aggregate_type: Kafka_Event_Aggregate_Type_Enum.MY_ADMIN,
+                        event_type: Kafka_Event_Event_Type_Enum.MY_ADMIN_UPSERT,
+                        topic: Kafka_Event_Topic_Enum.MY_ADMIN_EVENTS,
+                        payload: my_admin,
+                    };
+
+                    const result_kafka_event = await client.query<Kafka_Event_Field>(
+                        'SELECT * FROM create_kafka_event($1::UUID, $2, $3, $4, $5::JSONB)',
+                        [
+                            create_kafka_event_body.aggregate_id,
+                            create_kafka_event_body.aggregate_type,
+                            create_kafka_event_body.event_type,
+                            create_kafka_event_body.topic + prefix,
+                            create_kafka_event_body.payload,
+                        ]
+                    );
+
+                    if (result_kafka_event.rows.length === 0) {
+                        await client.query('ROLLBACK');
+                        throw new Error('CREATE_KAFKA_EVENT_FAILED');
+                    }
+
                     await client.query('COMMIT');
-                    return result.rows[0];
+                    return my_admin;
                 }
             } catch (error) {
                 try {
