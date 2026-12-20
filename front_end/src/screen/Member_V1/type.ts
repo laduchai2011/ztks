@@ -5,4 +5,6 @@ export interface state_props {
     };
 
     is_show_add_member_v1: boolean;
+
+    is_statistics_admin_member: boolean;
 }

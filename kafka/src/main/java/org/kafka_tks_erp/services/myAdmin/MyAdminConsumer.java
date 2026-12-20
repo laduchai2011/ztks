@@ -5,9 +5,10 @@ import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
+import org.apache.kafka.clients.consumer.KafkaConsumer;
+
 import org.kafka_tks_erp.config.EnvironmentConfig;
 import org.kafka_tks_erp.config.KafkaConsumerConfig;
-import org.apache.kafka.clients.consumer.KafkaConsumer;
 
 import org.kafka_tks_erp.dto.myAdmin.MyAdminDTO;
 import org.kafka_tks_erp.elastic.myAdmin.ElasticMyAdminService;
@@ -30,7 +31,8 @@ public class MyAdminConsumer implements Runnable {
     private final ProcessedKafkaEventService processedEventService =
             new ProcessedKafkaEventService();
 
-    private static final ObjectMapper objectMapper = createObjectMapper();
+    private static final ObjectMapper objectMapper =
+            createObjectMapper();
 
     // ==========================================
     // OBJECT MAPPER
@@ -78,32 +80,6 @@ public class MyAdminConsumer implements Runnable {
     }
 
     // ==========================================
-    // CONVERT DTO TO ELASTIC DOCUMENT
-    // ==========================================
-
-    private ElasticMyAdminService.MyAdminDocument toDocument(
-            MyAdminDTO myAdmin
-    ) {
-
-        String search_content =
-                myAdmin.title();
-
-        return new ElasticMyAdminService.MyAdminDocument(
-                myAdmin.id().toString(),
-                myAdmin.admin_account_id().toString(),
-                myAdmin.member_account_id().toString(),
-                search_content,
-                myAdmin.office(),
-                myAdmin.type(),
-                myAdmin.status(),
-                myAdmin.is_lock(),
-                myAdmin.is_delete(),
-                myAdmin.create_time().toString(),
-                myAdmin.update_time().toString()
-        );
-    }
-
-    // ==========================================
     // PROCESS EVENT
     // ==========================================
 
@@ -128,9 +104,7 @@ public class MyAdminConsumer implements Runnable {
                         MyAdminDTO.class
                 );
 
-                elasticMyAdminService.create(
-                        toDocument(myAdmin)
-                );
+                elasticMyAdminService.create(myAdmin);
 
                 registerEvent(
                         event_id,
@@ -238,6 +212,10 @@ public class MyAdminConsumer implements Runnable {
             }
 
             default:
+
+                System.out.println(
+                        "Unknown MyAdmin event type: " + event_type
+                );
 
                 break;
         }

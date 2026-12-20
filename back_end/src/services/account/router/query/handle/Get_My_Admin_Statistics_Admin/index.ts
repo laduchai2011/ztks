@@ -37,7 +37,7 @@ class Handle_Get_My_Admin_Statistics_Admin {
 
             const { id } = verify_refreshToken;
             get_my_admin_statistics_admin_body.admin_account_id = id;
-            res.locals.get_my_admin_statistics_admin_body = id;
+            res.locals.get_my_admin_statistics_admin_body = get_my_admin_statistics_admin_body;
 
             next();
             return;

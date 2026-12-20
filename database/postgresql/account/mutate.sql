@@ -1096,7 +1096,7 @@ BEGIN
             is_delete = FALSE,
             office = p_office,
             type = p_type,
-            status = 'invitation',
+            status = 'invited',
             update_time = CURRENT_TIMESTAMP
         WHERE id = v_my_admin.id
         RETURNING * INTO v_my_admin;
@@ -1122,7 +1122,7 @@ BEGIN
             FALSE,
             p_office,
             p_type,
-            'invitation',
+            'invited',
             p_admin_account_id,
             p_member_account_id
         )

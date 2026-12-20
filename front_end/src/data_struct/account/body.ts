@@ -186,7 +186,7 @@ export interface Get_My_Admin_Statistics_Member_Body_Field {
     member_account_id: string;
 }
 
-export interface Get_My_Admin_Statistics_Admin_Member_Id_Body_Field {
+export interface Get_My_Admin_Statistics_Admin_Member_Body_Field {
     admin_account_id: string;
     member_account_id: string;
 }

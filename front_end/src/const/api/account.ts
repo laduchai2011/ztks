@@ -38,4 +38,9 @@ export const ACCOUNT_API = {
     MEMBER_CANCEL_REQUIRE_RESIGNATION: `${BASE_URL}${apiString}/service__account/mutate/member_cancel_require_resignation`,
     MEMBER_AGREE_REQUIRE_LEAVE: `${BASE_URL}${apiString}/service__account/mutate/member_agree_require_leave`,
     ADMIN_AGREE_REQUIRE_RESIGNATION: `${BASE_URL}${apiString}/service__account/mutate/admin_agree_require_resignation`,
+
+    // my_admin statistics
+    GET_MY_ADMIN_STATISTICS_ADMIN: `${BASE_URL}${apiString}/service__account/query/get_my_admin_statistics_admin`,
+    GET_MY_ADMIN_STATISTICS_MEMBER: `${BASE_URL}${apiString}/service__account/query/get_my_admin_statistics_member`,
+    GET_MY_ADMIN_STATISTICS_ADMIN_MEMBER: `${BASE_URL}${apiString}/service__account/query/get_my_admin_statistics_admin_member`,
 };

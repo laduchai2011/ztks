@@ -14,14 +14,13 @@ class QueryDB_Get_My_Admin_Statistics_Admin {
     async run(): Promise<My_Admin_Statistics_Admin | void> {
         if (this._get_my_admin_statistics_admin_body !== undefined) {
             try {
-                const result = await pool.query<{
-                    get_my_admin_statistics_admin: My_Admin_Statistics_Admin;
-                }>('SELECT * FROM get_my_admin_statistics_admin($1::UUID)', [
-                    this._get_my_admin_statistics_admin_body.admin_account_id,
-                ]);
+                const result = await pool.query<My_Admin_Statistics_Admin>(
+                    'SELECT * FROM get_my_admin_statistics_admin($1::UUID)',
+                    [this._get_my_admin_statistics_admin_body.admin_account_id]
+                );
 
                 if (result.rows.length > 0) {
-                    return result.rows[0].get_my_admin_statistics_admin;
+                    return result.rows[0];
                 }
             } catch (error) {
                 console.error(error);

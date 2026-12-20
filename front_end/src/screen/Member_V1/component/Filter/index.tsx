@@ -33,12 +33,12 @@ const Filter = () => {
                     <div className={style.select_box}>
                         <select id="filter_select" onChange={handle_Selected} value={selected_option}>
                             <option value={''}>Tất cả</option>
-                            <option value={My_Admin_Status_Enum.INVITATION}>Gửi lời mời</option>
-                            <option value={My_Admin_Status_Enum.CANCEL_INVITATION}>Hủy yêu cầu rời đi</option>
+                            <option value={My_Admin_Status_Enum.INVITED}>Gửi lời mời</option>
+                            <option value={My_Admin_Status_Enum.CANCEL_INVITED}>Hủy yêu cầu rời đi</option>
                             <option value={My_Admin_Status_Enum.JOINED}>Đã tham gia</option>
-                            <option value={My_Admin_Status_Enum.REFUSE}>Đã từ trối</option>
-                            <option value={My_Admin_Status_Enum.REQUIRE_LEAVE}>Yêu cầu rời đi</option>
-                            <option value={My_Admin_Status_Enum.REQUIRE_RESIGNATION}>Xin nghỉ</option>
+                            <option value={My_Admin_Status_Enum.REFUSED}>Đã từ trối</option>
+                            <option value={My_Admin_Status_Enum.REQUIRED_LEAVE}>Yêu cầu rời đi</option>
+                            <option value={My_Admin_Status_Enum.REQUIRED_RESIGNATION}>Xin nghỉ</option>
                             <option value={My_Admin_Status_Enum.LEAVED}>Đã rời đi</option>
                         </select>
                     </div>
@@ -59,7 +59,7 @@ const Filter = () => {
                         <select id="filter_select" onChange={handle_Selected} value={selected_option}>
                             <option value={''}>Tất cả</option>
                             <option value={My_Admin_Type_Enum.WORKER}>Nhân viên</option>
-                            <option value={My_Admin_Type_Enum.FREELANCE}>Cộng tác viên</option>
+                            <option value={My_Admin_Type_Enum.FREELANCER}>Cộng tác viên</option>
                         </select>
                     </div>
                 </div>

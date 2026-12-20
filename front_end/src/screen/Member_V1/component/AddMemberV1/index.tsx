@@ -129,24 +129,24 @@ const AddMemberV1 = () => {
             return;
         }
         switch (my_admin.status) {
-            case My_Admin_Status_Enum.INVITATION: {
+            case My_Admin_Status_Enum.INVITED: {
                 handle_Cancel_Invitaion();
                 break;
             }
-            case My_Admin_Status_Enum.CANCEL_INVITATION: {
+            case My_Admin_Status_Enum.CANCEL_INVITED: {
                 handle_Send_Invitaion();
                 break;
             }
             case My_Admin_Status_Enum.JOINED: {
                 break;
             }
-            case My_Admin_Status_Enum.REFUSE: {
+            case My_Admin_Status_Enum.REFUSED: {
                 break;
             }
-            case My_Admin_Status_Enum.REQUIRE_LEAVE: {
+            case My_Admin_Status_Enum.REQUIRED_LEAVE: {
                 break;
             }
-            case My_Admin_Status_Enum.REQUIRE_RESIGNATION: {
+            case My_Admin_Status_Enum.REQUIRED_RESIGNATION: {
                 break;
             }
             case My_Admin_Status_Enum.LEAVED: {

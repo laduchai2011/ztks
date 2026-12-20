@@ -1,30 +1,45 @@
-import { memo, useEffect, useState, useRef } from 'react';
+import { FC, memo, useEffect, useRef } from 'react';
 import style from './style.module.scss';
-import { useNavigate } from 'react-router-dom';
-import { useSelector, useDispatch } from 'react-redux';
-import { RootState, AppDispatch } from '@src/redux';
-import { global_set__data__toast_message } from '@src/redux/slice/Global';
+import { useSelector } from 'react-redux';
+import { RootState } from '@src/redux';
 import { LuMoveDown, LuMoveUp } from 'react-icons/lu';
 import { IoIosCheckmarkCircleOutline } from 'react-icons/io';
 import { Member_Status_Color } from '@src/screen/Member_V1/util';
+import { My_Admin_Statistics_Admin, My_Admin_Statistics_Admin_Member } from '@src/data_struct/account';
 
-const JoinedMemberView = () => {
+const JoinedMemberView: FC<{ data: My_Admin_Statistics_Admin | My_Admin_Statistics_Admin_Member }> = ({ data }) => {
     const parent_element = useRef<HTMLDivElement>(null);
 
-    const [is_member_negative, set__is_member_negative] = useState<boolean>(true);
+    const is_statistics_admin_member: boolean = useSelector(
+        (state: RootState) => state.Member_V1_Slice.is_statistics_admin_member
+    );
 
     useEffect(() => {
         parent_element.current?.style.setProperty('--icon-background-color', Member_Status_Color.Joined_Member);
     }, []);
 
-    const handle_Class_Name_Member_Negative = () => {
-        if (is_member_negative) {
+    const handle_Class_Name_Member_Negative = (negative_number: number) => {
+        if (negative_number < 0) {
             return style.negative;
         }
         return style.positive;
     };
 
-    return (
+    const handle_Member_Nagative = (parameter_of_this_time: number, parameter_of_last_time: number) => {
+        return parameter_of_this_time - parameter_of_last_time;
+    };
+
+    if (is_statistics_admin_member) {
+        const data_my_admin_statistics_admin_member = data as My_Admin_Statistics_Admin_Member;
+        const member_nagative_with_week = handle_Member_Nagative(
+            data_my_admin_statistics_admin_member.joined_this_week,
+            data_my_admin_statistics_admin_member.joined_last_week
+        );
+        const member_nagative_with_month = handle_Member_Nagative(
+            data_my_admin_statistics_admin_member.joined_this_month,
+            data_my_admin_statistics_admin_member.joined_last_month
+        );
+
         <div className={style.parent} ref={parent_element}>
             <div className={style.icon_column}>
                 <div className={style.icon_box}>
@@ -33,26 +48,66 @@ const JoinedMemberView = () => {
             </div>
             <div className={style.txt_column}>
                 <div>Đã tham gia</div>
-                <div>1.000.000</div>
+                <div>{data_my_admin_statistics_admin_member.joined}</div>
                 <div>
-                    <div className={`${handle_Class_Name_Member_Negative()}`}>
-                        {!is_member_negative && <LuMoveUp />}
-                        {is_member_negative && <LuMoveDown />}
-                        <div>12%</div>
+                    <div className={`${handle_Class_Name_Member_Negative(member_nagative_with_week)}`}>
+                        {member_nagative_with_week >= 0 && <LuMoveUp />}
+                        {member_nagative_with_week < 0 && <LuMoveDown />}
+                        <div>{`${member_nagative_with_week} %`}</div>
                     </div>
                     <div>So với tuần trước</div>
                 </div>
                 <div>
-                    <div className={`${handle_Class_Name_Member_Negative()}`}>
-                        {!is_member_negative && <LuMoveUp />}
-                        {is_member_negative && <LuMoveDown />}
-                        <div>12%</div>
+                    <div className={`${handle_Class_Name_Member_Negative(member_nagative_with_month)}`}>
+                        {member_nagative_with_month >= 0 && <LuMoveUp />}
+                        {member_nagative_with_month < 0 && <LuMoveDown />}
+                        <div>{`${member_nagative_with_week} %`}</div>
                     </div>
                     <div>So với tháng trước</div>
                 </div>
             </div>
-        </div>
-    );
+        </div>;
+    } else {
+        const data_my_admin_statistics_admin = data as My_Admin_Statistics_Admin;
+        const member_nagative_with_week = handle_Member_Nagative(
+            data_my_admin_statistics_admin.joined_members_this_week,
+            data_my_admin_statistics_admin.joined_members_last_week
+        );
+        const member_nagative_with_month = handle_Member_Nagative(
+            data_my_admin_statistics_admin.joined_members_this_month,
+            data_my_admin_statistics_admin.joined_members_last_month
+        );
+
+        return (
+            <div className={style.parent} ref={parent_element}>
+                <div className={style.icon_column}>
+                    <div className={style.icon_box}>
+                        <IoIosCheckmarkCircleOutline size={25} color="white" />
+                    </div>
+                </div>
+                <div className={style.txt_column}>
+                    <div>Đã tham gia</div>
+                    <div>{data_my_admin_statistics_admin.joined_members}</div>
+                    <div>
+                        <div className={`${handle_Class_Name_Member_Negative(member_nagative_with_week)}`}>
+                            {member_nagative_with_week >= 0 && <LuMoveUp />}
+                            {member_nagative_with_week < 0 && <LuMoveDown />}
+                            <div>{`${member_nagative_with_week} %`}</div>
+                        </div>
+                        <div>So với tuần trước</div>
+                    </div>
+                    <div>
+                        <div className={`${handle_Class_Name_Member_Negative(member_nagative_with_month)}`}>
+                            {member_nagative_with_month >= 0 && <LuMoveUp />}
+                            {member_nagative_with_month < 0 && <LuMoveDown />}
+                            <div>{`${member_nagative_with_week} %`}</div>
+                        </div>
+                        <div>So với tháng trước</div>
+                    </div>
+                </div>
+            </div>
+        );
+    }
 };
 
 export default memo(JoinedMemberView);
