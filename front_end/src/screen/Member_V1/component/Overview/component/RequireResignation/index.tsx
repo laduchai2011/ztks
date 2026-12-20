@@ -77,12 +77,12 @@ const RequireResignation: FC<{ data: My_Admin_Statistics_Admin | My_Admin_Statis
     } else {
         const data_my_admin_statistics_admin = data as My_Admin_Statistics_Admin;
         const member_nagative_with_week = handle_Member_Nagative(
-            data_my_admin_statistics_admin.all_members_this_week,
-            data_my_admin_statistics_admin.all_members_last_week
+            data_my_admin_statistics_admin.required_resignation_members_this_week,
+            data_my_admin_statistics_admin.required_resignation_members_last_week
         );
         const member_nagative_with_month = handle_Member_Nagative(
-            data_my_admin_statistics_admin.all_members_this_month,
-            data_my_admin_statistics_admin.all_members_last_month
+            data_my_admin_statistics_admin.required_resignation_members_this_month,
+            data_my_admin_statistics_admin.required_resignation_members_last_month
         );
 
         return (

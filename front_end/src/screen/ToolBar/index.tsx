@@ -8,11 +8,11 @@ import { avatarnull } from '@src/utility/string';
 import { handleSrcImage } from '@src/utility/string';
 import { Account_Field } from '@src/data_struct/account';
 import { route_enum, selected_type, select_enum } from '@src/router/type';
-import { CHECK_IN_OUT, SHOP, TEAM, ORDER, PRODUCT, MEMBER } from '@src/const/text';
+import { CHECK_IN_OUT, SHOP, TEAM, ORDER, PRODUCT, MEMBER, ADMIN } from '@src/const/text';
 import { MdDashboard } from 'react-icons/md';
 import { IoIosCheckmarkCircleOutline } from 'react-icons/io';
 import { MdGroups, MdMenu } from 'react-icons/md';
-import { FcShop } from 'react-icons/fc';
+import { FcShop, FcBusinessman } from 'react-icons/fc';
 import { TbArrowsMoveHorizontal } from 'react-icons/tb';
 import { FaShoppingCart, FaProductHunt } from 'react-icons/fa';
 import { FaUsers } from 'react-icons/fa6';
@@ -25,6 +25,8 @@ const ToolBar: FC<{ selected: selected_type }> = ({ selected }) => {
     const account: Account_Field | undefined = useSelector((state: RootState) => state.App_Slice.account);
     const is_show: boolean = useSelector((state: RootState) => state.Tool_Bar_Slice.is_show);
     const is_max_show: boolean = useSelector((state: RootState) => state.Tool_Bar_Slice.is_max_show);
+
+    const is_admin: boolean = useSelector((state: RootState) => state.Global_Slice.is_admin);
 
     const [avatar_url, set__avatar_url] = useState<string>(avatarnull);
     const { is_md } = useWindowSize();
@@ -99,6 +101,9 @@ const ToolBar: FC<{ selected: selected_type }> = ({ selected }) => {
             case select_enum.MEMBER_V1:
                 navigate(route_enum.MEMBER_V1);
                 break;
+            case select_enum.ADMIN:
+                navigate(route_enum.ADMIN);
+                break;
 
             default:
                 console.log('Không xác định');
@@ -159,13 +164,24 @@ const ToolBar: FC<{ selected: selected_type }> = ({ selected }) => {
                     {is_max_show && <div>{PRODUCT}</div>}
                     {!is_max_show && <FaProductHunt color="blue" />}
                 </div>
-                <div
-                    className={handle_Selected_Class(select_enum.MEMBER_V1)}
-                    onClick={() => handle_Go_To(select_enum.MEMBER_V1)}
-                >
-                    {is_max_show && <div>{MEMBER}</div>}
-                    {!is_max_show && <FaUsers color="gray" />}
-                </div>
+                {is_admin && (
+                    <div
+                        className={handle_Selected_Class(select_enum.MEMBER_V1)}
+                        onClick={() => handle_Go_To(select_enum.MEMBER_V1)}
+                    >
+                        {is_max_show && <div>{MEMBER}</div>}
+                        {!is_max_show && <FaUsers color="gray" />}
+                    </div>
+                )}
+                {!is_admin && (
+                    <div
+                        className={handle_Selected_Class(select_enum.ADMIN)}
+                        onClick={() => handle_Go_To(select_enum.ADMIN)}
+                    >
+                        {is_max_show && <div>{ADMIN}</div>}
+                        {!is_max_show && <FcBusinessman />}
+                    </div>
+                )}
             </div>
             <div className={style.avatar}>
                 <img onClick={() => handle_Go_To_Profile()} src={avatar_url} alt="logoZtks" />

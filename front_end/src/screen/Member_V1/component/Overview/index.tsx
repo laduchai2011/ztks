@@ -75,11 +75,6 @@ const Overview = () => {
         get_My_Admin_Statistics_Admin,
     ]);
 
-    useEffect(() => {
-        if (!statistics_admin) return;
-        console.log('statistics_admin', statistics_admin);
-    }, [statistics_admin]);
-
     if (!is_statistics_admin_member) {
         if (!statistics_admin) return;
         return (

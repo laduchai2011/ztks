@@ -1,6 +1,5 @@
 import { FC, memo, useEffect, useRef } from 'react';
 import style from './style.module.scss';
-import { useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { RootState, AppDispatch } from '@src/redux';
 import { global_set__data__toast_message } from '@src/redux/slice/Global';
@@ -74,12 +73,12 @@ const LeavedMemberView: FC<{ data: My_Admin_Statistics_Admin | My_Admin_Statisti
     } else {
         const data_my_admin_statistics_admin = data as My_Admin_Statistics_Admin;
         const member_nagative_with_week = handle_Member_Nagative(
-            data_my_admin_statistics_admin.all_members_this_week,
-            data_my_admin_statistics_admin.all_members_last_week
+            data_my_admin_statistics_admin.leaved_members_this_week,
+            data_my_admin_statistics_admin.leaved_members_last_week
         );
         const member_nagative_with_month = handle_Member_Nagative(
-            data_my_admin_statistics_admin.all_members_this_month,
-            data_my_admin_statistics_admin.all_members_last_month
+            data_my_admin_statistics_admin.leaved_members_this_month,
+            data_my_admin_statistics_admin.leaved_members_last_month
         );
 
         return (

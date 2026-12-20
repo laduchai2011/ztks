@@ -18,7 +18,6 @@ export const MESSAGE = 'Tin nhắn';
 export const SUPPORT_ROOM = 'Hỗ trợ phòng hội thoại';
 export const MEMBER = 'Thành viên';
 export const PROFILE = 'Trang cá nhân';
-// export const ADMIN = 'Quản lý';
 export const ACCOUNT_RECEIVE_MESSAGE = 'Tài khoản nhận tin nhắn';
 export const MANAGE_MEMBERS = 'Quản lý thành viên';
 export const MANAGE_AGENT = 'Quản lý nhân viên';

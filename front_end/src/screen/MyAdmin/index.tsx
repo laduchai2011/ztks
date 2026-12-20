@@ -3,14 +3,14 @@ import style from './style.module.scss';
 import { useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { RootState, AppDispatch } from '@src/redux';
-import { MEMBER } from '@src/const/text';
+import { ADMIN } from '@src/const/text';
 import ToolBar from '@src/screen/ToolBar';
 import { select_enum } from '@src/router/type';
 import GlobalLoading from '@src/Global/GlobalLoading';
 import GlobalToastMessage from '@src/Global/GlobalToastMessage';
-// import Overview from './component/Overview';
-// import Filter from './component/Filter';
-// import List from './component/List';
+import Overview from './component/Overview';
+import Filter from './component/Filter';
+import List from './component/List';
 
 const MyAdmin = () => {
     const navigate = useNavigate();
@@ -40,14 +40,14 @@ const MyAdmin = () => {
         <div className={style.parent}>
             <div className={style.main}>
                 <div className={`${style.toolbar} ${hand_Is_Show()} ${hand_Is_Max_Show()}`}>
-                    <ToolBar selected={select_enum.MEMBER_V1} />
+                    <ToolBar selected={select_enum.ADMIN} />
                 </div>
                 <div className={`${style.main1} ${hand_Is_Show()} ${hand_Is_Max_Show()}`}>
                     <div>
-                        <div className={style.header}>{MEMBER}</div>
-                        {/* <Overview />
+                        <div className={style.header}>{ADMIN}</div>
+                        <Overview />
                         <Filter />
-                        <List /> */}
+                        <List />
                     </div>
                 </div>
                 <div>

@@ -1,6 +1,5 @@
 import { FC, memo, useEffect, useRef } from 'react';
 import style from './style.module.scss';
-import { useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { RootState, AppDispatch } from '@src/redux';
 import { global_set__data__toast_message } from '@src/redux/slice/Global';
@@ -91,7 +90,7 @@ const WaitFeedBackView: FC<{ data: My_Admin_Statistics_Admin | My_Admin_Statisti
                 </div>
                 <div className={style.txt_column}>
                     <div>Chờ phản hồi</div>
-                    <div>{data_my_admin_statistics_admin.joined_members}</div>
+                    <div>{data_my_admin_statistics_admin.invited_members}</div>
                     <div>
                         <div className={`${handle_Class_Name_Member_Negative(member_nagative_with_week)}`}>
                             {member_nagative_with_week >= 0 && <LuMoveUp />}
