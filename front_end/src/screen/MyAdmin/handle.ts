@@ -2,22 +2,22 @@ import { My_Admin_Field, My_Admin_Status_Enum, My_Admin_Type_Enum } from '@src/d
 
 export const handle_Status_Text = (my_admin: My_Admin_Field) => {
     switch (my_admin.status) {
-        case My_Admin_Status_Enum.INVITATION: {
+        case My_Admin_Status_Enum.INVITED: {
             return { status_text: 'Gửi lời mời', btn_text: 'Hủy lời mời' };
         }
-        case My_Admin_Status_Enum.CANCEL_INVITATION: {
+        case My_Admin_Status_Enum.CANCEL_INVITED: {
             return { status_text: 'Hủy gửi lời mời', btn_text: 'Gửi lại lời mời' };
         }
         case My_Admin_Status_Enum.JOINED: {
             return { status_text: 'Tham gia', btn_text: 'Yêu cầu rời đi' };
         }
-        case My_Admin_Status_Enum.REFUSE: {
+        case My_Admin_Status_Enum.REFUSED: {
             return { status_text: 'Từ trối', btn_text: 'Gửi lại lời mời' };
         }
-        case My_Admin_Status_Enum.REQUIRE_LEAVE: {
+        case My_Admin_Status_Enum.REQUIRED_LEAVE: {
             return { status_text: 'Yêu cầu rời đi', btn_text: 'Hủy yêu cầu rời đi' };
         }
-        case My_Admin_Status_Enum.REQUIRE_RESIGNATION: {
+        case My_Admin_Status_Enum.REQUIRED_RESIGNATION: {
             return { status_text: 'Yêu cầu xin nghỉ', btn_text: 'Đồng ý yêu cầu chấm dứt hợp tác' };
         }
         case My_Admin_Status_Enum.LEAVED: {
@@ -34,7 +34,7 @@ export const handle_Type_Text = (my_admin: My_Admin_Field) => {
         case My_Admin_Type_Enum.WORKER: {
             return 'Nhân viên';
         }
-        case My_Admin_Type_Enum.FREELANCE: {
+        case My_Admin_Type_Enum.FREELANCER: {
             return 'CTV';
         }
         default: {

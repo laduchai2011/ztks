@@ -104,7 +104,19 @@ public class MyAdminConsumer implements Runnable {
                         MyAdminDTO.class
                 );
 
-                elasticMyAdminService.create(myAdmin);
+                elasticMyAdminService.create(
+                        myAdmin.id().toString(),
+                        myAdmin.admin_account_id().toString(),
+                        myAdmin.member_account_id().toString(),
+                        myAdmin.title(),
+                        myAdmin.office(),
+                        myAdmin.type().toString(),
+                        myAdmin.status().toString(),
+                        myAdmin.is_lock(),
+                        myAdmin.is_delete(),
+                        myAdmin.create_time().toString(),
+                        myAdmin.update_time().toString()
+                        );
 
                 registerEvent(
                         event_id,

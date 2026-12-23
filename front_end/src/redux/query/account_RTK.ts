@@ -12,6 +12,7 @@ import {
     My_Admin_Statistics_Admin,
     My_Admin_Statistics_Member,
     My_Admin_Statistics_Admin_Member,
+    My_Admin_Hit_Field,
 } from '@src/data_struct/account';
 import {
     Get_Reply_Account_Body_Field,
@@ -40,9 +41,11 @@ import {
     Member_Cancel_Require_Resignation_Body_Field,
     Member_Agree_Require_Leave_Body_Field,
     Admin_Agree_Require_Resignation_Body_Field,
+    Get_My_Admin_Body_Field,
     Get_My_Admin_Statistics_Admin_Body_Field,
     Get_My_Admin_Statistics_Member_Body_Field,
     Get_My_Admin_Statistics_Admin_Member_Body_Field,
+    My_Admin_Search_Body_Field,
 } from '@src/data_struct/account/body';
 import { ACCOUNT_API } from '@src/const/api/account';
 import { router_res_type } from '@src/interface';
@@ -68,6 +71,7 @@ export const account_RTK = createApi({
         'Not_Reply_Accounts',
         'Account_Receive_Message',
         'Recommend',
+        'My_Admin',
         'My_Admin_Statistics',
     ],
     endpoints: (builder) => ({
@@ -165,6 +169,23 @@ export const account_RTK = createApi({
             providesTags: ['Recommend'],
         }),
 
+        //my_admin
+        _get_My_Admin_: builder.query<My_Response_Field<Cursor_My_Admin_Field>, Get_My_Admin_Body_Field>({
+            query: (body) => ({
+                url: ACCOUNT_API.GET_MY_ADMIN,
+                method: 'POST',
+                body,
+            }),
+            providesTags: (result) => [
+                { type: 'My_Admin', id: 'LIST' },
+
+                ...(result?.data?.items ?? []).map((my_admin) => ({
+                    type: 'My_Admin' as const,
+                    id: my_admin.id,
+                })),
+            ],
+        }),
+
         // my_admin statistics
         _get_My_Admin_Statistics_Admin_: builder.query<
             My_Response_Field<My_Admin_Statistics_Admin>,
@@ -200,6 +221,14 @@ export const account_RTK = createApi({
                 body,
             }),
             providesTags: ['My_Admin_Statistics'],
+        }),
+
+        _my_Admin_Search_: builder.query<My_Response_Field<My_Admin_Hit_Field>, My_Admin_Search_Body_Field>({
+            query: (body) => ({
+                url: ACCOUNT_API.MY_ADMIN_SEARCH,
+                method: 'POST',
+                body,
+            }),
         }),
         // Mutation (POST)
         _signup_: builder.mutation<router_res_type, { body: Account_Field; token: string }>({
@@ -431,10 +460,15 @@ export const {
     useLazy_get_My_Member_V1_By_Member_Account_Id_Query,
     useLazy_check_Forget_Password_Query,
     useLazy_get_My_Recommend_Query,
+
+    //my_admin
+    useLazy_get_My_Admin_Query,
     // my_admin statistics
     useLazy_get_My_Admin_Statistics_Admin_Query,
     useLazy_get_My_Admin_Statistics_Member_Query,
     useLazy_get_My_Admin_Statistics_Admin_Member_Query,
+    // my_admin search
+    useLazy_my_Admin_Search_Query,
     use_signup_Mutation,
     use_signin_Mutation,
     use_signout_Mutation,

@@ -1,4 +1,4 @@
-import { FC, memo, useEffect, useState } from 'react';
+import { FC, memo, useEffect, useState, Ref } from 'react';
 import style from './style.module.scss';
 // import { useNavigate } from 'react-router-dom';
 // import { useSelector, useDispatch } from 'react-redux';
@@ -9,13 +9,13 @@ import { Account_Field } from '@src/data_struct/account';
 import { My_Admin_Field } from '@src/data_struct/account';
 import { avatarnull, handleSrcImage, formatDate } from '@src/utility/string';
 import { useLazy_get_Account_With_Id_Query } from '@src/redux/query/account_RTK';
-import { handle_Status_Text, handle_Type_Text, handle_Lock_Text, handle_Delete_Text } from '../../../../handle';
+import { handle_Status_Text, handle_Type_Text, handle_Lock_Text } from '../../../../handle';
 
-const OneMember: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
+const OneAdmin: FC<{ my_admin: My_Admin_Field; ref?: Ref<HTMLDivElement> }> = ({ my_admin, ref }) => {
     // const navigate = useNavigate();
     // const dispatch = useDispatch<AppDispatch>();
 
-    const [member_account, set__member_account] = useState<Account_Field | null>(null);
+    const [admin_account, set__admin_account] = useState<Account_Field | null>(null);
     const [status_text, set__status_text] = useState<string>('Gửi lời mời');
     const [type_text, set__type_text] = useState<string>('Nhân viên');
     const [lock_text, set__lock_text] = useState<string>('Chưa khóa');
@@ -23,11 +23,11 @@ const OneMember: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
     const [get_Account_With_Id] = useLazy_get_Account_With_Id_Query();
 
     useEffect(() => {
-        get_Account_With_Id({ id: my_admin.member_account_id })
+        get_Account_With_Id({ id: my_admin.admin_account_id })
             .then((res) => {
                 const res_data = res.data;
                 if (res_data?.is_success && res_data.data) {
-                    set__member_account(res_data.data);
+                    set__admin_account(res_data.data);
                 }
             })
             .catch((err) => {
@@ -46,11 +46,11 @@ const OneMember: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
     // };
 
     return (
-        <div className={style.parent}>
+        <div className={style.parent} ref={ref}>
             {/* <div className={style.empty_img}>Chưa có hình ảnh</div> */}
-            <img src={member_account?.avatar ? handleSrcImage(member_account?.avatar) : avatarnull} alt="" />
+            <img src={admin_account?.avatar ? handleSrcImage(admin_account?.avatar) : avatarnull} alt="" />
             <div className={style.name}>
-                <span>{member_account?.first_name + ' ' + member_account?.last_name}</span>
+                <span>{admin_account?.first_name + ' ' + admin_account?.last_name}</span>
             </div>
             <div className={style.description}>{my_admin.title}</div>
             <div className={style.infor}>
@@ -66,4 +66,4 @@ const OneMember: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
     );
 };
 
-export default memo(OneMember);
+export default memo(OneAdmin);

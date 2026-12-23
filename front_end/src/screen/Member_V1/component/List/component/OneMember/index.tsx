@@ -1,4 +1,4 @@
-import { FC, memo, useEffect, useState } from 'react';
+import { FC, memo, useEffect, useState, Ref } from 'react';
 import style from './style.module.scss';
 // import { useNavigate } from 'react-router-dom';
 // import { useSelector, useDispatch } from 'react-redux';
@@ -9,9 +9,9 @@ import { Account_Field } from '@src/data_struct/account';
 import { My_Admin_Field } from '@src/data_struct/account';
 import { avatarnull, handleSrcImage, formatDate } from '@src/utility/string';
 import { useLazy_get_Account_With_Id_Query } from '@src/redux/query/account_RTK';
-import { handle_Status_Text, handle_Type_Text, handle_Lock_Text, handle_Delete_Text } from '../../../../handle';
+import { handle_Status_Text, handle_Type_Text, handle_Lock_Text } from '../../../../handle';
 
-const OneMember: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
+const OneMember: FC<{ my_admin: My_Admin_Field; ref?: Ref<HTMLDivElement> }> = ({ my_admin, ref }) => {
     // const navigate = useNavigate();
     // const dispatch = useDispatch<AppDispatch>();
 
@@ -46,7 +46,7 @@ const OneMember: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
     // };
 
     return (
-        <div className={style.parent}>
+        <div className={style.parent} ref={ref}>
             {/* <div className={style.empty_img}>Chưa có hình ảnh</div> */}
             <img src={member_account?.avatar ? handleSrcImage(member_account?.avatar) : avatarnull} alt="" />
             <div className={style.name}>

@@ -173,6 +173,16 @@ export interface Get_My_Members_V1_Body_Field {
     cursor: string | null;
 }
 
+export interface Get_My_Admin_Body_Field {
+    admin_account_id: string | null;
+    member_account_id: string | null;
+    is_lock: boolean | null;
+    type: My_Admin_Type_Type | null;
+    status: My_Admin_Status_Type | null;
+    limit: number;
+    cursor: string | null;
+}
+
 export interface Get_My_Member_V1_By_Member_Account_Id_Body_Field {
     admin_account_id: string;
     member_account_id: string;
@@ -189,4 +199,18 @@ export interface Get_My_Admin_Statistics_Member_Body_Field {
 export interface Get_My_Admin_Statistics_Admin_Member_Body_Field {
     admin_account_id: string;
     member_account_id: string;
+}
+
+export interface My_Admin_Search_Body_Field {
+    from: number;
+    size: number;
+    admin_account_id?: string;
+    member_account_id?: string;
+    search_content?: string;
+    is_delete: boolean;
+    is_lock_enabled?: boolean;
+    is_lock?: boolean;
+    type?: My_Admin_Type_Type | null;
+    office?: string | null;
+    status?: My_Admin_Status_Type | null;
 }

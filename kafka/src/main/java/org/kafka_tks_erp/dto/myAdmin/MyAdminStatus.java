@@ -1,6 +1,10 @@
 package org.kafka_tks_erp.dto.myAdmin;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonValue;
+
 public enum MyAdminStatus {
+
     INVITED("invited"),
     CANCEL_INVITED("cancel_invited"),
     JOINED("joined"),
@@ -15,16 +19,23 @@ public enum MyAdminStatus {
         this.value = value;
     }
 
+    @JsonValue
     public String getValue() {
         return value;
     }
 
+    @JsonCreator
     public static MyAdminStatus fromValue(String value) {
+
         for (MyAdminStatus status : values()) {
+
             if (status.value.equals(value)) {
                 return status;
             }
         }
-        throw new IllegalArgumentException("Invalid my_admin status: " + value);
+
+        throw new IllegalArgumentException(
+                "Invalid my_admin status: " + value
+        );
     }
 }

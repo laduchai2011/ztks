@@ -41,12 +41,11 @@ const Overview = () => {
 
     useEffect(() => {
         if (!account) return;
-        if (is_admin) {
+        if (!is_admin) {
             if (is_statistics_admin_member) {
                 get_My_Admin_Statistics_Admin_Member({ admin_account_id: account.id, member_account_id: '' })
                     .then((res) => {
                         const res_data = res.data;
-                        console.log('get_My_Admin_Statistics_Admin_Member', res_data);
                         if (res_data?.is_success && res_data.data) {
                             set__statistics_admin_member(res_data.data);
                         }
@@ -58,7 +57,6 @@ const Overview = () => {
                 get_My_Admin_Statistics_Member({ member_account_id: account.id })
                     .then((res) => {
                         const res_data = res.data;
-                        console.log('get_My_Admin_Statistics_Admin', res_data);
                         if (res_data?.is_success && res_data.data) {
                             set__statistics_member(res_data.data);
                         }

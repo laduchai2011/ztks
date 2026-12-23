@@ -1,6 +1,5 @@
 import { FC, memo, useEffect, useRef } from 'react';
 import style from './style.module.scss';
-import { useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { RootState, AppDispatch } from '@src/redux';
 import { global_set__data__toast_message } from '@src/redux/slice/Global';
@@ -77,12 +76,12 @@ const RequireResignation: FC<{ data: My_Admin_Statistics_Member | My_Admin_Stati
     } else {
         const data_my_admin_statistics_member = data as My_Admin_Statistics_Member;
         const admin_nagative_with_week = handle_Admin_Nagative(
-            data_my_admin_statistics_member.all_admins_this_week,
-            data_my_admin_statistics_member.all_admins_last_week
+            data_my_admin_statistics_member.required_resignation_admins_this_week,
+            data_my_admin_statistics_member.required_resignation_admins_last_week
         );
         const admin_nagative_with_month = handle_Admin_Nagative(
-            data_my_admin_statistics_member.all_admins_this_month,
-            data_my_admin_statistics_member.all_admins_last_month
+            data_my_admin_statistics_member.required_resignation_admins_this_month,
+            data_my_admin_statistics_member.required_resignation_admins_last_month
         );
 
         return (

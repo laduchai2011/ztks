@@ -73,12 +73,12 @@ const LeavedAdminView: FC<{ data: My_Admin_Statistics_Member | My_Admin_Statisti
     } else {
         const data_my_admin_statistics_member = data as My_Admin_Statistics_Member;
         const admin_nagative_with_week = handle_Admin_Nagative(
-            data_my_admin_statistics_member.all_admins_this_week,
-            data_my_admin_statistics_member.all_admins_last_week
+            data_my_admin_statistics_member.leaved_admins_this_week,
+            data_my_admin_statistics_member.leaved_admins_last_week
         );
         const admin_nagative_with_month = handle_Admin_Nagative(
-            data_my_admin_statistics_member.all_admins_this_month,
-            data_my_admin_statistics_member.all_admins_last_month
+            data_my_admin_statistics_member.leaved_admins_this_month,
+            data_my_admin_statistics_member.leaved_admins_last_month
         );
 
         return (

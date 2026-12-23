@@ -27,6 +27,7 @@ export const ACCOUNT_API = {
 
     // my_admin
     GET_MY_MEMBERS_V1: `${BASE_URL}${apiString}/service__account/query/get_my_members_v1`,
+    GET_MY_ADMIN: `${BASE_URL}${apiString}/service__account/query/get_my_admin`,
     GET_MY_MEMBER_V1_BY_MEMBER_ACCOUNT_ID: `${BASE_URL}${apiString}/service__account/query/get_my_member_v1_by_member_account_id`,
     ADMIN_CREATE_INVITATION: `${BASE_URL}${apiString}/service__account/mutate/admin_create_invitation`,
     ADMIN_CANCEL_INVITATION: `${BASE_URL}${apiString}/service__account/mutate/admin_cancel_invitation`,
@@ -43,4 +44,7 @@ export const ACCOUNT_API = {
     GET_MY_ADMIN_STATISTICS_ADMIN: `${BASE_URL}${apiString}/service__account/query/get_my_admin_statistics_admin`,
     GET_MY_ADMIN_STATISTICS_MEMBER: `${BASE_URL}${apiString}/service__account/query/get_my_admin_statistics_member`,
     GET_MY_ADMIN_STATISTICS_ADMIN_MEMBER: `${BASE_URL}${apiString}/service__account/query/get_my_admin_statistics_admin_member`,
+
+    // my_admin search
+    MY_ADMIN_SEARCH: `${BASE_URL}${apiString}/service__account/query/my_admin_search`,
 };

@@ -100,7 +100,6 @@ export interface Cursor_My_Admin_Field {
     next_cursor: string | null;
 }
 
-
 export interface My_Admin_Statistics_Admin {
     id: string;
 
@@ -250,4 +249,29 @@ export interface My_Admin_Statistics_Admin_Member {
     member_account_id: string;
     update_time: Date;
     create_time: Date;
+}
+
+export interface My_Admin_Hit_Field {
+    total: {
+        value: number;
+        relation: string;
+    };
+    max_score: number;
+    hits: {
+        _index: string;
+        _id: string;
+        _score: number;
+        _source: {
+            admin_account_id: string;
+            member_account_id: string;
+            search_content: string;
+            is_lock: boolean;
+            office: string;
+            type: My_Admin_Type_Type;
+            status: My_Admin_Status_Type;
+            is_delete: false;
+            update_time: string;
+            create_time: string;
+        };
+    }[];
 }

@@ -5,8 +5,8 @@ import { RootState } from '@src/redux';
 import OneMember from './component/OneMember';
 import OneMemberWithSearch from './component/OneMemberWithSearch';
 import { useLazy_get_My_Members_V1_Query } from '@src/redux/query/account_RTK';
-import { Account_Field } from '@src/data_struct/account';
-import { My_Admin_Field } from '@src/data_struct/account';
+import { Account_Field, My_Admin_Field } from '@src/data_struct/account';
+import { Get_My_Members_V1_Body_Field } from '@src/data_struct/account/body';
 import { useInfiniteScroll } from '@src/component/Hook/load_More/useInfiniteScroll';
 import { useLoadMore } from '@src/component/Hook/load_More/useLoadMore';
 
@@ -22,6 +22,10 @@ const List = () => {
         (state: RootState) => state.Member_V1_Slice.searched_member_v1_ids
     );
     const { is_delete } = useSelector((state: RootState) => state.Member_V1_Slice.filter);
+
+    const get_my_member_v1_body: Get_My_Members_V1_Body_Field = useSelector(
+        (state: RootState) => state.Member_V1_Slice.get_my_member_v1_body
+    );
 
     const initializedAdminAccountRef = useRef<string | null>(null);
     const initializedIsDeleteRef = useRef<boolean | null>(null);
@@ -44,14 +48,10 @@ const List = () => {
     // Fetch dữ liệu
     const fetchMembersV1 = useCallback(
         async (cursor: string | null) => {
-            const res = await get_My_Members_V1({
-                admin_account_id: admin_account_id,
-                is_lock: null,
-                type: null,
-                status: null,
-                limit: 20,
-                cursor,
-            });
+            const cp_get_my_member_v1_body = { ...get_my_member_v1_body };
+            cp_get_my_member_v1_body.admin_account_id = admin_account_id;
+            cp_get_my_member_v1_body.cursor = cursor;
+            const res = await get_My_Members_V1(cp_get_my_member_v1_body);
 
             const res_data = res.data;
 
@@ -61,7 +61,7 @@ const List = () => {
 
             throw new Error(res_data?.message || 'API returned unsuccessful response');
         },
-        [get_My_Members_V1, admin_account_id]
+        [get_My_Members_V1, admin_account_id, get_my_member_v1_body]
     );
 
     // Quản lý danh sách
@@ -88,9 +88,9 @@ const List = () => {
         }
 
         const adminAccountChanged = initializedAdminAccountRef.current !== admin_account_id;
-        const lockChanged = initializedIsDeleteRef.current !== is_delete;
+        const deleteChanged = initializedIsDeleteRef.current !== is_delete;
 
-        if (adminAccountChanged || lockChanged) {
+        if (adminAccountChanged || deleteChanged) {
             initializedAdminAccountRef.current = admin_account_id;
             initializedIsDeleteRef.current = is_delete;
 
@@ -98,12 +98,17 @@ const List = () => {
         }
     }, [admin_account_id, is_delete, refresh, clear]);
 
-    const list_member = items.map((item) => <OneMember key={item.id} my_admin={item} />);
+    useEffect(() => {
+        void refresh();
+    }, [get_my_member_v1_body, refresh]);
 
-    // Danh sách sản phẩm tìm kiếm
-    const list_member_search = searched_member_v1_ids.map((item) => (
-        <OneMemberWithSearch key={item} member_account_id={item} />
+    const list_member = items.map((item, index) => (
+        <OneMember key={item.id} ref={index === items.length - 1 ? lastElementRef : undefined} my_admin={item} />
     ));
+
+    const list_member_search = searched_member_v1_ids.map((item) => {
+        return <OneMemberWithSearch key={item} member_account_id={item} />;
+    });
 
     const list_final = searched_member_v1_ids.length === 0 ? list_member : list_member_search;
 

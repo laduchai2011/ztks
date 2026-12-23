@@ -1,12 +1,9 @@
 import { FC, memo, useState, useEffect } from 'react';
 import style from './style.module.scss';
-// import { useNavigate } from 'react-router-dom';
-import { useSelector, useDispatch } from 'react-redux';
-import { RootState, AppDispatch } from '@src/redux';
-// import { global_set__data__toast_message } from '@src/redux/slice/Global';
-import { route_enum } from '@src/router/type';
+import { useSelector } from 'react-redux';
+import { RootState } from '@src/redux';
 import { Account_Field } from '@src/data_struct/account';
-import { My_Admin_Field, My_Admin_Type_Enum, My_Admin_Status_Enum } from '@src/data_struct/account';
+import { My_Admin_Field } from '@src/data_struct/account';
 import {
     useLazy_get_Account_With_Id_Query,
     useLazy_get_My_Member_V1_By_Member_Account_Id_Query,
@@ -17,6 +14,10 @@ import { handle_Status_Text, handle_Type_Text, handle_Lock_Text } from '../../..
 const OneMemberWithSearch: FC<{ member_account_id: string }> = ({ member_account_id }) => {
     // const navigate = useNavigate();
     // const dispatch = useDispatch<AppDispatch>();
+
+    useEffect(() => {
+        console.log('OneMemberWithSearch mounted:', member_account_id);
+    }, [member_account_id]);
 
     const account: Account_Field | undefined = useSelector((state: RootState) => state.App_Slice.account);
     const is_admin: boolean = useSelector((state: RootState) => state.Global_Slice.is_admin);
@@ -42,6 +43,7 @@ const OneMemberWithSearch: FC<{ member_account_id: string }> = ({ member_account
             })
                 .then((res) => {
                     const res_data = res.data;
+                    console.log('get_My_Member_V1_By_Member_Account_Id', res_data);
                     if (res_data?.is_success && res_data.data) {
                         set__my_admin(res_data.data);
                     }

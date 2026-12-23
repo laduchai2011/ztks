@@ -89,8 +89,8 @@ const WaitFeedBackView: FC<{ data: My_Admin_Statistics_Member | My_Admin_Statist
                     </div>
                 </div>
                 <div className={style.txt_column}>
-                    <div>Chờ phản hồi</div>
-                    <div>{data_my_admin_statistics_member.joined_admins}</div>
+                    <div>Lời mời cho bạn</div>
+                    <div>{data_my_admin_statistics_member.invited_admins}</div>
                     <div>
                         <div className={`${handle_Class_Name_Admin_Negative(admin_nagative_with_week)}`}>
                             {admin_nagative_with_week >= 0 && <LuMoveUp />}

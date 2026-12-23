@@ -1,3 +1,5 @@
+DELETE /my_admin_dev
+
 PUT /my_admin_dev
 {
   "mappings": {
@@ -9,9 +11,6 @@ PUT /my_admin_dev
         "type": "keyword"
       },
       "search_content": {
-        "type": "text"
-      },
-      "content": {
         "type": "text"
       },
       "office": {
@@ -39,6 +38,7 @@ PUT /my_admin_dev
   }
 }
 
+
 PUT /_scripts/my_admin_dev_search
 {
   "script": {
@@ -51,25 +51,25 @@ PUT /_scripts/my_admin_dev_search
   "query": {
     "bool": {
       "filter": [
-        {{#admin_account_id}}
+        {
+          "term": {
+            "is_delete": {{#toJson}}is_delete{{/toJson}}
+          }
+        }
+        {{#admin_account_id}},
         {
           "term": {
             "admin_account_id": "{{admin_account_id}}"
           }
         }
         {{/admin_account_id}}
-        {{#member_account_id}}
+        {{#member_account_id}},
         {
           "term": {
             "member_account_id": "{{member_account_id}}"
           }
         }
         {{/member_account_id}}
-        {
-          "term": {
-            "is_delete": {{#toJson}}is_delete{{/toJson}}
-          }
-        }
         {{#is_lock_enabled}},
         {
           "term": {
@@ -100,25 +100,16 @@ PUT /_scripts/my_admin_dev_search
         {{/status}}
       ]
       {{#search_content}},
-      "should": [
-        {
-          "term": {
-            "_id": {
-              "value": "{{search_content}}",
-              "boost": 100
-            }
-          }
-        },
+      "must": [
         {
           "match": {
-            "title": {
+            "search_content": {
               "query": "{{search_content}}",
               "operator": "and"
             }
           }
         }
-      ],
-      "minimum_should_match": 1
+      ]
       {{/search_content}}
     }
   },
