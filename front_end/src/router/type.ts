@@ -33,6 +33,7 @@ import {
     EDIT_PRODUCT,
     CREATE_PRODUCT_CODE,
     ADMIN,
+    ADMIN_DETAIL,
 } from '@src/const/text';
 
 const _HOME = HOME;
@@ -71,6 +72,7 @@ const _PRODUCT_DETAIL = PRODUCT_DETAIL;
 const _EDIT_PRODUCT = EDIT_PRODUCT;
 const _CREATE_PRODUCT_CODE = CREATE_PRODUCT_CODE;
 const _ADMIN = ADMIN;
+const _ADMIN_DETAIL = ADMIN_DETAIL;
 
 export enum select_enum {
     HOME = _HOME,
@@ -111,6 +113,7 @@ export enum select_enum {
     EDIT_PRODUCT = _EDIT_PRODUCT,
     CREATE_PRODUCT_CODE = _CREATE_PRODUCT_CODE,
     ADMIN = _ADMIN,
+    ADMIN_DETAIL = _ADMIN_DETAIL,
 }
 export type selected_type =
     | select_enum.HOME
@@ -150,7 +153,8 @@ export type selected_type =
     | select_enum.PRODUCT_DETAIL
     | select_enum.EDIT_PRODUCT
     | select_enum.CREATE_PRODUCT_CODE
-    | select_enum.ADMIN;
+    | select_enum.ADMIN
+    | select_enum.ADMIN_DETAIL;
 
 export enum route_enum {
     HOME = '/',
@@ -191,6 +195,7 @@ export enum route_enum {
     EDIT_PRODUCT = '/edit_product',
     CREATE_PRODUCT_CODE = '/create_product_code',
     ADMIN = '/admin',
+    ADMIN_DETAIL = '/admin_detail',
 }
 export type routed_type =
     | route_enum.HOME
@@ -230,4 +235,5 @@ export type routed_type =
     | route_enum.PRODUCT_DETAIL
     | route_enum.EDIT_PRODUCT
     | route_enum.CREATE_PRODUCT_CODE
-    | route_enum.ADMIN;
+    | route_enum.ADMIN
+    | route_enum.ADMIN_DETAIL;

@@ -13,7 +13,7 @@ class QueryDB_Get_My_Admin {
         if (this._get_my_admin_body !== undefined) {
             try {
                 const result = await pool.query<{ get_my_admin: Cursor_My_Admin_Field }>(
-                    'SELECT * FROM get_my_members_v1($1::UUID, $2::UUID, $3, $4, $5, $6, $7::UUID)',
+                    'SELECT * FROM get_my_admin($1::UUID, $2::UUID, $3, $4, $5, $6, $7::UUID)',
                     [
                         this._get_my_admin_body.admin_account_id,
                         this._get_my_admin_body.member_account_id,

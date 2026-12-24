@@ -65,7 +65,7 @@ export enum My_Admin_Status_Enum {
     INVITED = 'invited',
     CANCEL_INVITED = 'cancel_invited',
     JOINED = 'joined',
-    REFUSED = 'refuse',
+    REFUSED = 'refused',
     REQUIRED_LEAVE = 'required_leave',
     REQUIRED_RESIGNATION = 'required_resignation',
     LEAVED = 'leaved',
@@ -95,8 +95,28 @@ export interface My_Admin_Field {
     create_time: string;
 }
 
+export interface My_Admin_Change_Field {
+    id: string;
+    title: string;
+    content: string;
+    is_lock: boolean;
+    is_delete: boolean;
+    office: string;
+    type: My_Admin_Type_Type;
+    status: My_Admin_Status_Type;
+    admin_account_id: string;
+    member_account_id: string;
+    my_admin_id: string;
+    create_time: string;
+}
+
 export interface Cursor_My_Admin_Field {
     items: My_Admin_Field[];
+    next_cursor: string | null;
+}
+
+export interface Cursor_My_Admin_Change_Field {
+    items: My_Admin_Change_Field[];
     next_cursor: string | null;
 }
 

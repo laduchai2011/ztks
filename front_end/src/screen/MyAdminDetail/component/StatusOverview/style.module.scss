@@ -1,0 +1,56 @@
+.parent {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 18px;
+    background: white;
+    border: 1px solid #e2e8f5;
+    border-radius: 12px;
+
+    > .status {
+        padding: 9px 18px;
+        border-radius: 20px;
+        font-weight: 700;
+        background: #e8efff;
+        color: #1769ed;
+    }
+
+    > .joined {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+    > .invited {
+        background: #ffedd5;
+        color: #c2410c;
+    }
+
+    > .refused,
+    > .cancel_invited {
+        background: #fee2e2;
+        color: #dc2626;
+    }
+
+    > .required_leave,
+    > .required_resignation {
+        background: #fef3c7;
+        color: #b45309;
+    }
+
+    > .leaved {
+        background: #e5e7eb;
+        color: #4b5563;
+    }
+
+    > .info {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+
+        span {
+            color: #777;
+            font-size: 0.85rem;
+        }
+    }
+}

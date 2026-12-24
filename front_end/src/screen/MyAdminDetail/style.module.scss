@@ -1,0 +1,27 @@
+@use 'src/utility/style/mixin.scss' as *;
+
+.parent {
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: #f5f7fb;
+
+    > .main {
+        width: 100%;
+        max-width: 1500px;
+        margin: 0 auto;
+
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+.loading,
+.empty {
+    width: 100%;
+    min-height: 300px;
+    @include center-of-rectangle;
+    color: #777;
+}

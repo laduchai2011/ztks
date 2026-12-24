@@ -13,6 +13,7 @@ import {
     My_Admin_Statistics_Member,
     My_Admin_Statistics_Admin_Member,
     My_Admin_Hit_Field,
+    Cursor_My_Admin_Change_Field,
 } from '@src/data_struct/account';
 import {
     Get_Reply_Account_Body_Field,
@@ -31,6 +32,7 @@ import {
     Leave_Admin_Body_Field,
     Get_My_Members_V1_Body_Field,
     Get_My_Member_V1_By_Member_Account_Id_Body_Field,
+    Get_My_Admin_By_Fk_Body_Field,
     Admin_Create_Invitation_Body_Field,
     Admin_Cancel_Invitation_Body_Field,
     Member_Join_Body_Field,
@@ -42,10 +44,12 @@ import {
     Member_Agree_Require_Leave_Body_Field,
     Admin_Agree_Require_Resignation_Body_Field,
     Get_My_Admin_Body_Field,
+    Get_My_Admin_By_Id_Body_Field,
     Get_My_Admin_Statistics_Admin_Body_Field,
     Get_My_Admin_Statistics_Member_Body_Field,
     Get_My_Admin_Statistics_Admin_Member_Body_Field,
     My_Admin_Search_Body_Field,
+    Get_My_Admin_Changes_By_Fk_Body_Field,
 } from '@src/data_struct/account/body';
 import { ACCOUNT_API } from '@src/const/api/account';
 import { router_res_type } from '@src/interface';
@@ -72,6 +76,7 @@ export const account_RTK = createApi({
         'Account_Receive_Message',
         'Recommend',
         'My_Admin',
+        'My_Admin_Change',
         'My_Admin_Statistics',
     ],
     endpoints: (builder) => ({
@@ -113,6 +118,17 @@ export const account_RTK = createApi({
             providesTags: (result) => [
                 { type: 'Member_V1', id: 'LIST' },
                 ...(result?.data ? [{ type: 'Member_V1' as const, id: result.data.id }] : []),
+            ],
+        }),
+        _get_My_Admin_By_Fk_: builder.query<My_Response_Field<My_Admin_Field>, Get_My_Admin_By_Fk_Body_Field>({
+            query: (body) => ({
+                url: ACCOUNT_API.GET_MY_ADMIN_BY_FK,
+                method: 'POST',
+                body,
+            }),
+            providesTags: (result) => [
+                { type: 'My_Admin', id: 'LIST' },
+                ...(result?.data ? [{ type: 'My_Admin' as const, id: result.data.id }] : []),
             ],
         }),
         _get_Reply_Accounts_: builder.query<My_Response_Field<Paged_Account_Field>, Get_Reply_Account_Body_Field>({
@@ -182,6 +198,37 @@ export const account_RTK = createApi({
                 ...(result?.data?.items ?? []).map((my_admin) => ({
                     type: 'My_Admin' as const,
                     id: my_admin.id,
+                })),
+            ],
+        }),
+
+        _get_My_Admin_By_Id_: builder.query<My_Response_Field<My_Admin_Field>, Get_My_Admin_By_Id_Body_Field>({
+            query: (body) => ({
+                url: ACCOUNT_API.GET_MY_ADMIN_BY_ID,
+                method: 'POST',
+                body,
+            }),
+            providesTags: (result) => [
+                { type: 'My_Admin', id: 'LIST' },
+                ...(result?.data ? [{ type: 'My_Admin' as const, id: result.data.id }] : []),
+            ],
+        }),
+
+        _get_My_Admin_Changes_By_FK_: builder.query<
+            My_Response_Field<Cursor_My_Admin_Change_Field>,
+            Get_My_Admin_Changes_By_Fk_Body_Field
+        >({
+            query: (body) => ({
+                url: ACCOUNT_API.GET_MY_ADMIN_CHANGES_BY_FK,
+                method: 'POST',
+                body,
+            }),
+            providesTags: (result) => [
+                { type: 'My_Admin_Change', id: 'LIST' },
+
+                ...(result?.data?.items ?? []).map((my_admin_change) => ({
+                    type: 'My_Admin_Change' as const,
+                    id: my_admin_change.id,
                 })),
             ],
         }),
@@ -458,11 +505,16 @@ export const {
     useLazy_get_Members_Query,
     useLazy_get_My_Members_V1_Query,
     useLazy_get_My_Member_V1_By_Member_Account_Id_Query,
+
     useLazy_check_Forget_Password_Query,
     useLazy_get_My_Recommend_Query,
 
     //my_admin
     useLazy_get_My_Admin_Query,
+    useLazy_get_My_Admin_By_Id_Query,
+    useLazy_get_My_Admin_By_Fk_Query,
+    useLazy_get_My_Admin_Changes_By_FK_Query,
+
     // my_admin statistics
     useLazy_get_My_Admin_Statistics_Admin_Query,
     useLazy_get_My_Admin_Statistics_Member_Query,

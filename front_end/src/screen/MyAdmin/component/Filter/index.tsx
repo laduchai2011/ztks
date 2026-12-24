@@ -138,7 +138,7 @@ const Filter = () => {
                     if (res_data?.is_success && res_data.data) {
                         const id_array: string[] = [];
                         for (let i: number = 0; i < res_data.data.hits.length; i++) {
-                            id_array.push(res_data.data.hits[i]._source.member_account_id);
+                            id_array.push(res_data.data.hits[i]._source.admin_account_id);
                         }
 
                         dispatch(set__searched_my_admin_ids(id_array));

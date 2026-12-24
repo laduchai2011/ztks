@@ -16,7 +16,10 @@ import Handle_Get_My_Recommend from './handle/Get_My_Recommend';
 // my_admin
 import Handle_Get_My_Members_V1 from './handle/Get_My_Members_V1';
 import Handle_Get_My_Admin from './handle/Get_My_Admin';
+import Handle_Get_My_Admin_By_Id from './handle/Get_My_Admin_By_Id';
 import Handle_Get_My_Member_V1_By_Member_Account_Id from './handle/Get_My_Member_V1_By_Member_Account_Id';
+import Handle_Get_My_Admin_By_Fk from './handle/Get_My_Admin_By_Fk';
+import Handle_Get_My_Admin_Changes_By_Fk from './handle/Get_My_Admin_Changes_By_Fk';
 
 // my_admin statistics
 import Handle_Get_My_Admin_Statistics_Admin from './handle/Get_My_Admin_Statistics_Admin';
@@ -44,7 +47,10 @@ const handle_get_my_recommend = new Handle_Get_My_Recommend();
 // my_admin
 const handle_get_my_members_v1 = new Handle_Get_My_Members_V1();
 const handle_get_my_admin = new Handle_Get_My_Admin();
+const handle_get_my_admin_by_id = new Handle_Get_My_Admin_By_Id();
 const handle_get_my_member_v1_by_member_account_id = new Handle_Get_My_Member_V1_By_Member_Account_Id();
+const handle_get_my_admin_by_fk = new Handle_Get_My_Admin_By_Fk();
+const handle_get_my_admin_changes_by_fk = new Handle_Get_My_Admin_Changes_By_Fk();
 
 // my_admin statistics
 const handle_get_my_admin_statistics_admin = new Handle_Get_My_Admin_Statistics_Admin();
@@ -101,12 +107,23 @@ router_query_account.post(
 
 router_query_account.post('/get_my_admin', authentication, handle_get_my_admin.setup, handle_get_my_admin.main);
 
+router_query_account.post('/get_my_admin_by_id', authentication, handle_get_my_admin_by_id.main);
+
 router_query_account.post(
     '/get_my_member_v1_by_member_account_id',
     authentication,
     handle_get_my_member_v1_by_member_account_id.setup,
     handle_get_my_member_v1_by_member_account_id.main
 );
+
+router_query_account.post(
+    '/get_my_admin_by_fk',
+    authentication,
+    handle_get_my_admin_by_fk.setup,
+    handle_get_my_admin_by_fk.main
+);
+
+router_query_account.post('/get_my_admin_changes_by_fk', authentication, handle_get_my_admin_changes_by_fk.main);
 
 // my_admin statistics
 router_query_account.post(

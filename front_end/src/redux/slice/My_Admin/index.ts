@@ -8,8 +8,8 @@ const initialState: state_props = {
 
     is_statistics_admin_member: false,
     get_my_admin_body: {
-        admin_account_id: '',
-        member_account_id: '',
+        admin_account_id: null,
+        member_account_id: null,
         is_lock: null,
         type: null,
         status: null,

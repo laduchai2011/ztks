@@ -778,6 +778,20 @@ BEGIN
 END;
 $$;
 
+CREATE OR REPLACE FUNCTION get_my_admin_by_id (
+    p_id UUID
+)
+RETURNS SETOF my_admin
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    RETURN QUERY
+    SELECT *
+    FROM my_admin
+    WHERE id = p_id;
+END;
+$$;
+
 CREATE OR REPLACE FUNCTION get_my_member_v1_by_member_account_id (
 	p_admin_account_id UUID,
     p_member_account_id UUID
@@ -792,6 +806,23 @@ BEGIN
     FROM my_admin
     WHERE admin_account_id = p_admin_account_id and member_account_id = p_member_account_id
     ORDER BY create_time DESC;
+
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION get_my_admin_by_fk (
+	p_admin_account_id UUID,
+    p_member_account_id UUID
+)
+RETURNS SETOF my_admin
+LANGUAGE plpgsql
+AS $$
+BEGIN
+
+    RETURN QUERY
+    SELECT *
+    FROM my_admin
+    WHERE admin_account_id = p_admin_account_id and member_account_id = p_member_account_id;
 
 END;
 $$;
@@ -853,5 +884,84 @@ BEGIN
     FROM my_admin_statistics_admin_member
     WHERE admin_account_id = p_admin_account_id
       AND member_account_id = p_member_account_id;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION get_my_admin_changes_by_fk (
+    p_my_admin_id UUID,
+    p_limit INTEGER DEFAULT 20,
+    p_cursor UUID DEFAULT NULL
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_limit INTEGER;
+    v_result JSONB;
+BEGIN
+    v_limit := LEAST(GREATEST(COALESCE(p_limit, 20), 1), 100);
+
+    WITH cursor_data AS (
+        SELECT create_time, id
+        FROM my_admin_change
+        WHERE id = p_cursor
+          AND my_admin_id = p_my_admin_id
+    ),
+    filtered AS (
+        SELECT mac.*
+        FROM my_admin_change mac
+        WHERE mac.my_admin_id = p_my_admin_id
+          AND (
+              p_cursor IS NULL
+              OR (
+                  EXISTS (SELECT 1 FROM cursor_data)
+                  AND (mac.create_time, mac.id) < (
+                      SELECT create_time, id
+                      FROM cursor_data
+                  )
+              )
+          )
+        ORDER BY mac.create_time DESC, mac.id DESC
+        LIMIT v_limit + 1
+    ),
+    numbered AS (
+        SELECT
+            *,
+            ROW_NUMBER() OVER (
+                ORDER BY create_time DESC, id DESC
+            ) AS rn
+        FROM filtered
+    ),
+    page_data AS (
+        SELECT *
+        FROM numbered
+        WHERE rn <= v_limit
+    )
+    SELECT jsonb_build_object(
+        'items',
+        COALESCE(
+            (
+                SELECT jsonb_agg(
+                    to_jsonb(pd) - 'rn'
+                    ORDER BY pd.create_time DESC, pd.id DESC
+                )
+                FROM page_data pd
+            ),
+            '[]'::JSONB
+        ),
+        'next_cursor',
+        CASE
+            WHEN (SELECT COUNT(*) FROM numbered) > v_limit
+            THEN (
+                SELECT id
+                FROM page_data
+                WHERE rn = v_limit
+            )
+            ELSE NULL
+        END
+    )
+    INTO v_result;
+
+    RETURN v_result;
 END;
 $$;

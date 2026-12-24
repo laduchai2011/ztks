@@ -183,7 +183,16 @@ export interface Get_My_Admin_Body_Field {
     cursor: string | null;
 }
 
+export interface Get_My_Admin_By_Id_Body_Field {
+    id: string;
+}
+
 export interface Get_My_Member_V1_By_Member_Account_Id_Body_Field {
+    admin_account_id: string;
+    member_account_id: string;
+}
+
+export interface Get_My_Admin_By_Fk_Body_Field {
     admin_account_id: string;
     member_account_id: string;
 }
@@ -213,4 +222,8 @@ export interface My_Admin_Search_Body_Field {
     type?: My_Admin_Type_Type | null;
     office?: string | null;
     status?: My_Admin_Status_Type | null;
+}
+
+export interface Get_My_Admin_Changes_By_Fk_Body_Field {
+    my_admin_id: string;
 }

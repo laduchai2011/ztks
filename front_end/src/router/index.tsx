@@ -36,6 +36,7 @@ import ProductDetail from '@src/screen/ProductDetail';
 import ProductEdit from '@src/screen/ProductEdit';
 import ProductCodeCreate from '@src/screen/ProductCodeCreate';
 import MyAdmin from '@src/screen/MyAdmin';
+import MyAdminDetail from '@src/screen/MyAdminDetail';
 import { route_enum } from './type';
 
 const router = createBrowserRouter(
@@ -76,6 +77,7 @@ const router = createBrowserRouter(
         { path: route_enum.EDIT_PRODUCT + '/:id', element: <ProductEdit /> },
         { path: route_enum.CREATE_PRODUCT_CODE, element: <ProductCodeCreate /> },
         { path: route_enum.ADMIN, element: <MyAdmin /> },
+        { path: route_enum.ADMIN_DETAIL + '/:id', element: <MyAdminDetail /> },
         { path: '*', element: <NotFoundPage /> }, // Trang 404
     ],
     {

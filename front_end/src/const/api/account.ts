@@ -28,7 +28,10 @@ export const ACCOUNT_API = {
     // my_admin
     GET_MY_MEMBERS_V1: `${BASE_URL}${apiString}/service__account/query/get_my_members_v1`,
     GET_MY_ADMIN: `${BASE_URL}${apiString}/service__account/query/get_my_admin`,
+    GET_MY_ADMIN_BY_ID: `${BASE_URL}${apiString}/service__account/query/get_my_admin_by_id`,
     GET_MY_MEMBER_V1_BY_MEMBER_ACCOUNT_ID: `${BASE_URL}${apiString}/service__account/query/get_my_member_v1_by_member_account_id`,
+    GET_MY_ADMIN_BY_FK: `${BASE_URL}${apiString}/service__account/query/get_my_admin_by_fk`,
+    GET_MY_ADMIN_CHANGES_BY_FK: `${BASE_URL}${apiString}/service__account/query/get_my_admin_changes_by_fk`,
     ADMIN_CREATE_INVITATION: `${BASE_URL}${apiString}/service__account/mutate/admin_create_invitation`,
     ADMIN_CANCEL_INVITATION: `${BASE_URL}${apiString}/service__account/mutate/admin_cancel_invitation`,
     MEMBER_JOIN: `${BASE_URL}${apiString}/service__account/mutate/member_join`,

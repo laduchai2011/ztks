@@ -1,0 +1,45 @@
+.parent {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px;
+    background: white;
+    border: 1px solid #e2e8f5;
+    border-radius: 12px;
+
+    > .title {
+        font-weight: 700;
+        font-size: 1rem;
+    }
+
+    > .actions {
+        display: flex;
+        gap: 10px;
+
+        select,
+        button {
+            min-height: 40px;
+            border-radius: 8px;
+            padding: 0 14px;
+        }
+
+        select {
+            border: 1px solid #ddd;
+            background: white;
+        }
+
+        button {
+            border: none;
+            color: white;
+            background: #1769ed;
+            cursor: pointer;
+
+            &:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+        }
+    }
+}

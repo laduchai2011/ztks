@@ -1,4 +1,5 @@
 export const ADMIN = 'Quản lý';
+export const ADMIN_DETAIL = 'Chi tiết quản lý';
 export const HOME = 'Trang chủ';
 export const SIGNUP = 'Đăng ký';
 export const SIGNIN = 'Đăng nhập';
