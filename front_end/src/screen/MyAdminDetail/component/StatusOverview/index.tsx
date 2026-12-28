@@ -1,25 +1,33 @@
-import { memo } from 'react';
+import { FC, memo } from 'react';
 import style from './style.module.scss';
-import { My_Admin_Field, My_Admin_Status_Type, My_Admin_Status_Enum } from '@src/data_struct/account';
+import { My_Admin_Field, My_Admin_Status_Type } from '@src/data_struct/account';
 
-interface Props {
-    my_admin: My_Admin_Field;
-}
-
-const statusLabel: Record<My_Admin_Status_Type, string> = {
-    invited: My_Admin_Status_Enum.INVITED,
-    cancel_invited: My_Admin_Status_Enum.CANCEL_INVITED,
-    joined: My_Admin_Status_Enum.JOINED,
-    refused: My_Admin_Status_Enum.REFUSED,
-    required_leave: My_Admin_Status_Enum.REQUIRED_LEAVE,
-    required_resignation: My_Admin_Status_Enum.REQUIRED_RESIGNATION,
-    leaved: My_Admin_Status_Enum.LEAVED,
+const status_label: Record<My_Admin_Status_Type, string> = {
+    invited: 'Đã mời',
+    cancel_invited: 'Hủy lời mời',
+    joined: 'Đã tham gia',
+    refused: 'Đã từ chối',
+    required_leave: 'Yêu cầu rời đi',
+    required_resignation: 'Xin nghỉ việc',
+    leaved: 'Đã rời đi',
 };
 
-const StatusOverview = ({ my_admin }: Props) => {
+// const status_options: { value: My_Admin_Status_Type; label: string }[] = [
+//     { value: My_Admin_Status_Enum.INVITED, label: 'Đã mời' },
+//     { value: My_Admin_Status_Enum.CANCEL_INVITED, label: 'Hủy lời mời' },
+//     { value: My_Admin_Status_Enum.JOINED, label: 'Đã tham gia' },
+//     { value: My_Admin_Status_Enum.REFUSED, label: 'Đã từ chối' },
+//     { value: My_Admin_Status_Enum.REQUIRED_LEAVE, label: 'Yêu cầu rời đi' },
+//     { value: My_Admin_Status_Enum.REQUIRED_RESIGNATION, label: 'Xin nghỉ việc' },
+//     { value: My_Admin_Status_Enum.LEAVED, label: 'Đã rời đi' },
+// ];
+
+const StatusOverview: FC<{
+    my_admin: My_Admin_Field;
+}> = ({ my_admin }) => {
     return (
         <div className={style.parent}>
-            <div className={`${style.status} ${style[my_admin.status]}`}>{statusLabel[my_admin.status]}</div>
+            <div className={`${style.status} ${style[my_admin.status]}`}>{status_label[my_admin.status]}</div>
 
             <div className={style.info}>
                 <span>Cập nhật lần cuối</span>

@@ -1,19 +1,29 @@
 import { FC, memo, useState } from 'react';
 import style from './style.module.scss';
-import { useDispatch } from 'react-redux';
-import { AppDispatch } from '@src/redux';
+import { useSelector, useDispatch } from 'react-redux';
+import { RootState, AppDispatch } from '@src/redux';
 import { EditorContent, useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Underline from '@tiptap/extension-underline';
 import Link from '@tiptap/extension-link';
 import TextAlign from '@tiptap/extension-text-align';
-import { My_Admin_Field } from '@src/data_struct/account';
+import { My_Admin_Field, My_Admin_Status_Type } from '@src/data_struct/account';
 import { set__new_content } from '@src/redux/slice/My_Admin_Detail';
+
+const status_label: Record<My_Admin_Status_Type, string> = {
+    invited: 'Đã mời',
+    cancel_invited: 'Hủy lời mời',
+    joined: 'Đã tham gia',
+    refused: 'Đã từ chối',
+    required_leave: 'Yêu cầu rời đi',
+    required_resignation: 'Xin nghỉ việc',
+    leaved: 'Đã rời đi',
+};
 
 const NewContentHistory: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
     const dispatch = useDispatch<AppDispatch>();
 
-    // const new_content: string = useSelector((state: RootState) => state.My_Admin_Detail_Slice.new_content);
+    const new_content: string = useSelector((state: RootState) => state.My_Admin_Detail_Slice.new_content);
 
     const [has_content, set__has_content] = useState(false);
     const [, set__revision] = useState(0);
@@ -39,7 +49,7 @@ const NewContentHistory: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
                 types: ['heading', 'paragraph'],
             }),
         ],
-        content: '',
+        content: new_content,
         editorProps: {
             attributes: {
                 class: style.editor_content,
@@ -62,7 +72,7 @@ const NewContentHistory: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
         // onSubmit?.(content);
         dispatch(set__new_content(content));
 
-        editor.commands.clearContent();
+        // editor.commands.clearContent();
         set__has_content(false);
     };
 
@@ -101,7 +111,7 @@ const NewContentHistory: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
             <div className={style.content}>
                 <div className={style.current_status}>
                     <span>Trạng thái hiện tại</span>
-                    <strong>{my_admin.status}</strong>
+                    <strong>{status_label[my_admin.status]}</strong>
                 </div>
 
                 <div className={style.item}>

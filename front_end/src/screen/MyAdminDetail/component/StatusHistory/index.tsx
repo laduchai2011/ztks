@@ -2,8 +2,18 @@ import { memo, useEffect, useState } from 'react';
 import style from './style.module.scss';
 import { useParams } from 'react-router-dom';
 import { SEE_MORE } from '@src/const/text';
-import { My_Admin_Change_Field } from '@src/data_struct/account';
+import { My_Admin_Change_Field, My_Admin_Status_Type } from '@src/data_struct/account';
 import { useLazy_get_My_Admin_Changes_By_FK_Query } from '@src/redux/query/account_RTK';
+
+const status_label: Record<My_Admin_Status_Type, string> = {
+    invited: 'Đã mời',
+    cancel_invited: 'Hủy lời mời',
+    joined: 'Đã tham gia',
+    refused: 'Đã từ chối',
+    required_leave: 'Yêu cầu rời đi',
+    required_resignation: 'Xin nghỉ việc',
+    leaved: 'Đã rời đi',
+};
 
 const StatusHistory = () => {
     const { id } = useParams<{ id: string }>();
@@ -20,7 +30,7 @@ const StatusHistory = () => {
 
         const fetchData = async () => {
             try {
-                const res = await get_My_Admin_Changes_By_Fk({ my_admin_id: id });
+                const res = await get_My_Admin_Changes_By_Fk({ my_admin_id: id, limit: 10, cursor: cursor });
                 const res_data = res.data;
 
                 if (res_data?.is_success && res_data.data) {
@@ -62,11 +72,18 @@ const StatusHistory = () => {
                             <div className={style.dot} />
 
                             <div className={style.content}>
-                                <strong>{item.status}</strong>
+                                <strong>{status_label[item.status]}</strong>
+
+                                <div>{item.title}</div>
+
+                                <div
+                                    className={style.rich_content}
+                                    dangerouslySetInnerHTML={{
+                                        __html: item.content || '<p>Chưa có nội dung.</p>',
+                                    }}
+                                />
 
                                 <span>{new Date(item.create_time).toLocaleString('vi-VN')}</span>
-
-                                <span>Người thực hiện: {item.member_account_id}</span>
                             </div>
                         </div>
                     ))}

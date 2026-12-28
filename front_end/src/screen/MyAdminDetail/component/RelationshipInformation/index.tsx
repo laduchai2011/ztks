@@ -1,12 +1,8 @@
-import { memo } from 'react';
+import { FC, memo } from 'react';
 import style from './style.module.scss';
 import { My_Admin_Field } from '@src/data_struct/account';
 
-interface Props {
-    my_admin: My_Admin_Field;
-}
-
-const RelationshipInformation = ({ my_admin }: Props) => {
+const RelationshipInformation: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
     return (
         <div className={style.parent}>
             <div className={style.header}>Thông tin chi tiết quan hệ</div>
@@ -22,9 +18,14 @@ const RelationshipInformation = ({ my_admin }: Props) => {
                     <strong>{my_admin.title}</strong>
                 </div>
 
-                <div className={style.item}>
+                <div className={`${style.item} ${style.content_item}`}>
                     <span>Nội dung</span>
-                    <strong>{my_admin.content}</strong>
+                    <div
+                        className={style.rich_content}
+                        dangerouslySetInnerHTML={{
+                            __html: my_admin.content || '<p>Chưa có nội dung.</p>',
+                        }}
+                    />
                 </div>
 
                 <div className={style.item}>

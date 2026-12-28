@@ -226,4 +226,6 @@ export interface My_Admin_Search_Body_Field {
 
 export interface Get_My_Admin_Changes_By_Fk_Body_Field {
     my_admin_id: string;
+    limit: number;
+    cursor: string | null;
 }

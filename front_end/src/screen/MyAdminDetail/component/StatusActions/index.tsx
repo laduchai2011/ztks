@@ -1,4 +1,4 @@
-import { FC, memo, useState } from 'react';
+import { FC, memo, useEffect, useState } from 'react';
 import style from './style.module.scss';
 import { useSelector } from 'react-redux';
 import { RootState } from '@src/redux';
@@ -37,6 +37,12 @@ const StatusActions: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
     const is_admin: boolean = useSelector((state: RootState) => state.Global_Slice.is_admin);
 
     const new_content: string = useSelector((state: RootState) => state.My_Admin_Detail_Slice.new_content);
+    const admin_account: Account_Field | undefined = useSelector(
+        (state: RootState) => state.My_Admin_Detail_Slice.admin_account
+    );
+    const member_account: Account_Field | undefined = useSelector(
+        (state: RootState) => state.My_Admin_Detail_Slice.member_account
+    );
 
     const [selected, set__selected] = useState<My_Admin_Status_Type>(my_admin.status);
     const [is_submitting, set__is_submitting] = useState(false);
@@ -54,8 +60,14 @@ const StatusActions: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
 
     const status = my_admin.status;
 
+    useEffect(() => {
+        console.log(new_content);
+    }, [new_content]);
+
     const handle_Submit = async () => {
         if (!account) return;
+        if (!admin_account) return;
+        if (!member_account) return;
 
         if (selected === status || is_submitting) return;
 
@@ -64,6 +76,9 @@ const StatusActions: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
         if (!confirmed) return;
 
         set__is_submitting(true);
+
+        const admin_name = admin_account.first_name + ' ' + admin_account.last_name;
+        const member_name = member_account.first_name + ' ' + member_account.last_name;
 
         try {
             const common = {
@@ -78,6 +93,7 @@ const StatusActions: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
                         if (selected === My_Admin_Status_Enum.CANCEL_INVITED) {
                             await admin_Cancel_Invitaion({
                                 ...common,
+                                title: `${admin_name} hủy lời mời ${member_name}`,
                                 admin_account_id: account.id,
                             }).unwrap();
                         }
@@ -89,8 +105,8 @@ const StatusActions: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
                     case My_Admin_Status_Enum.LEAVED: {
                         if (selected === My_Admin_Status_Enum.INVITED) {
                             await admin_Create_Invitaion({
-                                title: my_admin.title,
-                                content: my_admin.content,
+                                title: `${admin_name} gửi lời mời ${member_name}`,
+                                content: new_content,
                                 office: my_admin.office,
                                 type: my_admin.type,
                                 admin_account_id: my_admin.admin_account_id,
@@ -104,6 +120,7 @@ const StatusActions: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
                         if (selected === My_Admin_Status_Enum.REQUIRED_LEAVE) {
                             await admin_Require_Leave({
                                 ...common,
+                                title: `${admin_name} yêu cầu ${member_name} rời đi`,
                                 admin_account_id: account.id,
                             }).unwrap();
                         }
@@ -114,6 +131,7 @@ const StatusActions: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
                         if (selected === My_Admin_Status_Enum.JOINED) {
                             await admin_Cancel_Require_Leave({
                                 ...common,
+                                title: `${admin_name} hủy yêu cầu ${member_name} rời đi`,
                                 admin_account_id: account.id,
                             }).unwrap();
                         }
@@ -124,6 +142,7 @@ const StatusActions: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
                         if (selected === My_Admin_Status_Enum.LEAVED) {
                             await admin_Agree_Require_Resignation({
                                 ...common,
+                                title: `${admin_name} đồng ý yêu cầu xin nghỉ của ${member_name}`,
                                 admin_account_id: account.id,
                             }).unwrap();
                         }
@@ -136,11 +155,13 @@ const StatusActions: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
                         if (selected === My_Admin_Status_Enum.JOINED) {
                             await member_Join({
                                 ...common,
+                                title: `${member_name} đồng ý lời mời của ${admin_name}`,
                                 member_account_id: account.id,
                             }).unwrap();
                         } else if (selected === My_Admin_Status_Enum.REFUSED) {
                             await member_Refuse({
                                 ...common,
+                                title: `${member_name} từ chối lời mời của ${admin_name}`,
                                 member_account_id: account.id,
                             }).unwrap();
                         }
@@ -151,6 +172,7 @@ const StatusActions: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
                         if (selected === My_Admin_Status_Enum.REQUIRED_RESIGNATION) {
                             await member_Require_Resignation({
                                 ...common,
+                                title: `${member_name} xin nghỉ với ${admin_name}`,
                                 member_account_id: account.id,
                             }).unwrap();
                         }
@@ -161,6 +183,7 @@ const StatusActions: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
                         if (selected === My_Admin_Status_Enum.LEAVED) {
                             await member_Agree_Require_Leave({
                                 ...common,
+                                title: `${member_name} đồng ý rời đi với ${admin_name}`,
                                 member_account_id: account.id,
                             }).unwrap();
                         }
@@ -171,6 +194,7 @@ const StatusActions: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
                         if (selected === My_Admin_Status_Enum.JOINED) {
                             await member_Cancel_Require_Resignation({
                                 ...common,
+                                title: `${member_name} hủy xin nghỉ với ${admin_name}`,
                                 member_account_id: account.id,
                             }).unwrap();
                         }
@@ -181,6 +205,9 @@ const StatusActions: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
 
             // Chờ dữ liệu mới từ API cập nhật lại trạng thái.
             set__selected(status);
+            setTimeout(() => {
+                window.location.reload();
+            }, 1000);
         } catch (error) {
             console.error('Update My Admin Status Error:', error);
             window.alert('Không thể cập nhật trạng thái. Vui lòng thử lại!');
