@@ -13,6 +13,7 @@ import Manage_Agent_Reducer from '@src/redux/slice/Manage_Agent';
 import Member_Reducer from '@src/redux/slice/Member';
 import Member_V1_Reducer from '@src/redux/slice/Member_V1';
 import My_Admin_Reducer from '@src/redux/slice/My_Admin';
+import My_Admin_Detail_Reducer from '@src/redux/slice/My_Admin_Detail';
 import Note_Reducer from '@src/redux/slice/Note';
 import Signup_Reducer from '@src/redux/slice/Signup';
 import Profile_Reducer from '@src/redux/slice/Profile';
@@ -74,6 +75,7 @@ export const store = configureStore({
         Member_Slice: Member_Reducer,
         Member_V1_Slice: Member_V1_Reducer,
         My_Admin_Slice: My_Admin_Reducer,
+        My_Admin_Detail_Slice: My_Admin_Detail_Reducer,
         Note_Slice: Note_Reducer,
         Signup_Slice: Signup_Reducer,
         Profile_Slice: Profile_Reducer,

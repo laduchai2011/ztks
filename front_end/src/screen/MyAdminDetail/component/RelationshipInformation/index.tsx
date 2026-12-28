@@ -3,10 +3,10 @@ import style from './style.module.scss';
 import { My_Admin_Field } from '@src/data_struct/account';
 
 interface Props {
-    data: My_Admin_Field;
+    my_admin: My_Admin_Field;
 }
 
-const RelationshipInformation = ({ data }: Props) => {
+const RelationshipInformation = ({ my_admin }: Props) => {
     return (
         <div className={style.parent}>
             <div className={style.header}>Thông tin chi tiết quan hệ</div>
@@ -14,57 +14,57 @@ const RelationshipInformation = ({ data }: Props) => {
             <div className={style.content}>
                 <div className={style.item}>
                     <span>ID quan hệ</span>
-                    <strong>{data.id}</strong>
+                    <strong>{my_admin.id}</strong>
                 </div>
 
                 <div className={style.item}>
                     <span>Tiêu đề</span>
-                    <strong>{data.title}</strong>
+                    <strong>{my_admin.title}</strong>
                 </div>
 
                 <div className={style.item}>
                     <span>Nội dung</span>
-                    <strong>{data.content}</strong>
+                    <strong>{my_admin.content}</strong>
                 </div>
 
                 <div className={style.item}>
                     <span>Văn phòng</span>
-                    <strong>{data.office}</strong>
+                    <strong>{my_admin.office}</strong>
                 </div>
 
                 <div className={style.item}>
                     <span>Loại quan hệ</span>
-                    <strong>{data.type}</strong>
+                    <strong>{my_admin.type}</strong>
                 </div>
 
                 <div className={style.item}>
                     <span>Admin Account ID</span>
-                    <strong>{data.admin_account_id}</strong>
+                    <strong>{my_admin.admin_account_id}</strong>
                 </div>
 
                 <div className={style.item}>
                     <span>Member Account ID</span>
-                    <strong>{data.member_account_id}</strong>
+                    <strong>{my_admin.member_account_id}</strong>
                 </div>
 
                 <div className={style.item}>
                     <span>Khóa</span>
-                    <strong>{data.is_lock ? 'Có' : 'Không'}</strong>
+                    <strong>{my_admin.is_lock ? 'Có' : 'Không'}</strong>
                 </div>
 
                 <div className={style.item}>
                     <span>Xóa</span>
-                    <strong>{data.is_delete ? 'Có' : 'Không'}</strong>
+                    <strong>{my_admin.is_delete ? 'Có' : 'Không'}</strong>
                 </div>
 
                 <div className={style.item}>
                     <span>Ngày tạo</span>
-                    <strong>{new Date(data.create_time).toLocaleString('vi-VN')}</strong>
+                    <strong>{new Date(my_admin.create_time).toLocaleString('vi-VN')}</strong>
                 </div>
 
                 <div className={style.item}>
                     <span>Cập nhật</span>
-                    <strong>{new Date(data.update_time).toLocaleString('vi-VN')}</strong>
+                    <strong>{new Date(my_admin.update_time).toLocaleString('vi-VN')}</strong>
                 </div>
             </div>
         </div>

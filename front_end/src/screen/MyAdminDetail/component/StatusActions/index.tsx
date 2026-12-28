@@ -36,6 +36,8 @@ const StatusActions: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
     const account: Account_Field | undefined = useSelector((state: RootState) => state.App_Slice.account);
     const is_admin: boolean = useSelector((state: RootState) => state.Global_Slice.is_admin);
 
+    const new_content: string = useSelector((state: RootState) => state.My_Admin_Detail_Slice.new_content);
+
     const [selected, set__selected] = useState<My_Admin_Status_Type>(my_admin.status);
     const [is_submitting, set__is_submitting] = useState(false);
 
@@ -67,7 +69,7 @@ const StatusActions: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
             const common = {
                 my_admin_id: my_admin.id,
                 title: '',
-                content: '',
+                content: new_content,
             };
 
             if (is_admin) {

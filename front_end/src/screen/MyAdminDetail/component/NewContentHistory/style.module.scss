@@ -1,0 +1,208 @@
+@use 'src/utility/style/mixin.scss' as *;
+
+.parent {
+    background: white;
+    border: 1px solid #e2e8f5;
+    border-radius: 12px;
+    overflow: hidden;
+
+    > .header {
+        padding: 15px 20px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        background: #f4f7ff;
+    }
+
+    > .content {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+
+        > .current_status {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+
+            > span {
+                color: #777;
+                font-size: 0.9rem;
+            }
+
+            > strong {
+                font-weight: 600;
+                color: #344054;
+            }
+        }
+
+        > .item {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+
+            > span {
+                color: #777;
+                font-size: 0.9rem;
+            }
+
+            > .editor {
+                border: 1px solid #e2e8f5;
+                border-radius: 8px;
+                overflow: hidden;
+
+                > .toolbar {
+                    @include center-of-row;
+                    flex-wrap: wrap;
+                    gap: 4px;
+                    padding: 8px;
+                    background: #f8faff;
+                    border-bottom: 1px solid #e2e8f5;
+
+                    > button {
+                        @include center-of-rectangle;
+                        min-width: 32px;
+                        height: 32px;
+                        padding: 0 8px;
+                        border: 1px solid transparent;
+                        border-radius: 5px;
+                        background: transparent;
+                        color: #475467;
+                        font-size: 0.9rem;
+                        cursor: pointer;
+
+                        &:hover {
+                            background: #eaf0ff;
+                        }
+
+                        &.active {
+                            background: #e3edff;
+                            border-color: #c7d9ff;
+                            color: #2563eb;
+                        }
+                    }
+
+                    > .separator {
+                        width: 1px;
+                        height: 22px;
+                        margin: 0 5px;
+                        background: #dce3ef;
+                    }
+                }
+
+                :global(.tiptap) {
+                    min-height: 160px;
+                    padding: 14px;
+                    outline: none;
+                    color: #344054;
+                    font-size: 0.95rem;
+                    line-height: 1.7;
+                    overflow-wrap: anywhere;
+
+                    > *:first-child {
+                        margin-top: 0;
+                    }
+
+                    > *:last-child {
+                        margin-bottom: 0;
+                    }
+
+                    p {
+                        margin: 0 0 10px;
+                    }
+
+                    h2 {
+                        margin: 14px 0 8px;
+                        font-size: 1.3rem;
+                        font-weight: 700;
+                    }
+
+                    h3 {
+                        margin: 12px 0 8px;
+                        font-size: 1.1rem;
+                        font-weight: 700;
+                    }
+
+                    ul,
+                    ol {
+                        padding-left: 24px;
+                        margin: 8px 0;
+                    }
+
+                    a {
+                        color: #2563eb;
+                        text-decoration: underline;
+                        cursor: pointer;
+                    }
+
+                    blockquote {
+                        margin: 10px 0;
+                        padding-left: 12px;
+                        border-left: 3px solid #9bb8f5;
+                        color: #667085;
+                    }
+
+                    &:focus {
+                        outline: none;
+                    }
+
+                    p.is-editor-empty:first-child::before {
+                        content: 'Nhập nội dung giải thích cho lần cập nhật trạng thái...';
+                        color: #a0a8b5;
+                        float: left;
+                        height: 0;
+                        pointer-events: none;
+                    }
+                }
+            }
+        }
+
+        > .actions {
+            @include center-of-row;
+            justify-content: flex-end;
+            gap: 10px;
+
+            > button {
+                padding: 9px 16px;
+                border-radius: 7px;
+                font-size: 0.9rem;
+                font-weight: 600;
+                cursor: pointer;
+
+                &:disabled {
+                    opacity: 0.5;
+                    cursor: not-allowed;
+                }
+
+                &:first-child {
+                    border: 1px solid #e2e8f5;
+                    background: white;
+                    color: #555;
+                }
+
+                &:last-child {
+                    border: 1px solid #2563eb;
+                    background: #2563eb;
+                    color: white;
+
+                    &:hover:not(:disabled) {
+                        background: #1d4ed8;
+                    }
+                }
+            }
+        }
+    }
+
+    @include responsive(sm) {
+        > .content {
+            padding: 14px;
+
+            > .item {
+                > .editor {
+                    > .toolbar {
+                        padding: 6px;
+                    }
+                }
+            }
+        }
+    }
+}

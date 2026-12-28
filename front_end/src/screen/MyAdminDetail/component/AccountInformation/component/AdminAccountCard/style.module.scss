@@ -1,0 +1,63 @@
+@use 'src/utility/style/mixin.scss' as *;
+
+.parent {
+    background: white;
+    border: 1px solid #e2e8f5;
+    border-radius: 12px;
+    padding: 20px;
+
+    > .card_header {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #1769ed;
+        padding-bottom: 15px;
+    }
+
+    > .profile {
+        @include center-of-row;
+        gap: 15px;
+        margin-bottom: 20px;
+
+        > .avatar {
+            width: 65px;
+            height: 65px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #e8efff;
+            @include center-of-rectangle;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+        > .profile_info {
+            > .name {
+                font-size: 1.1rem;
+                font-weight: 700;
+            }
+
+            > .email {
+                color: #777;
+                margin-top: 5px;
+            }
+        }
+    }
+
+    > .field {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 12px;
+    }
+
+    > .account_id {
+        margin-top: 18px;
+        color: #888;
+        font-size: 0.8rem;
+        overflow-wrap: anywhere;
+    }
+}

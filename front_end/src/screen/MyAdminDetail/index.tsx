@@ -4,6 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import Header from './component/Header';
 import StatusOverview from './component/StatusOverview';
 import AccountInformation from './component/AccountInformation';
+import NewContentHistory from './component/NewContentHistory';
 import RelationshipInformation from './component/RelationshipInformation';
 import StatusActions from './component/StatusActions';
 import StatusHistory from './component/StatusHistory';
@@ -50,13 +51,10 @@ const MyAdminDetail = () => {
 
             <div className={style.main}>
                 <StatusOverview my_admin={my_admin} />
-
                 <StatusActions my_admin={my_admin} />
-
-                {my_admin && <AccountInformation my_admin={my_admin} />}
-
-                <RelationshipInformation data={my_admin} />
-
+                <NewContentHistory my_admin={my_admin} />
+                <AccountInformation my_admin={my_admin} />
+                <RelationshipInformation my_admin={my_admin} />
                 <StatusHistory />
             </div>
         </div>
