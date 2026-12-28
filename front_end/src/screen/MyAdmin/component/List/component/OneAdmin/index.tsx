@@ -1,10 +1,10 @@
 import { FC, memo, useEffect, useState, Ref } from 'react';
 import style from './style.module.scss';
-// import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 // import { useSelector, useDispatch } from 'react-redux';
 // import { RootState, AppDispatch } from '@src/redux';
 // import { global_set__data__toast_message } from '@src/redux/slice/Global';
-// import { route_enum } from '@src/router/type';
+import { route_enum } from '@src/router/type';
 import { Account_Field } from '@src/data_struct/account';
 import { My_Admin_Field } from '@src/data_struct/account';
 import { avatarnull, handleSrcImage, formatDate } from '@src/utility/string';
@@ -12,7 +12,7 @@ import { useLazy_get_Account_With_Id_Query } from '@src/redux/query/account_RTK'
 import { handle_Status_Text, handle_Type_Text, handle_Lock_Text } from '../../../../handle';
 
 const OneAdmin: FC<{ my_admin: My_Admin_Field; ref?: Ref<HTMLDivElement> }> = ({ my_admin, ref }) => {
-    // const navigate = useNavigate();
+    const navigate = useNavigate();
     // const dispatch = useDispatch<AppDispatch>();
 
     const [admin_account, set__admin_account] = useState<Account_Field | null>(null);
@@ -41,12 +41,12 @@ const OneAdmin: FC<{ my_admin: My_Admin_Field; ref?: Ref<HTMLDivElement> }> = ({
         set__lock_text(handle_Lock_Text(my_admin));
     }, [my_admin]);
 
-    // const handle_Go_To_Product_Detail = () => {
-    //     navigate(route_enum.PRODUCT_DETAIL + '/' + `${1}`);
-    // };
+    const handle_Go_To_My_Admin_Detail = () => {
+        navigate(route_enum.ADMIN_DETAIL + '/' + `${my_admin.id}`);
+    };
 
     return (
-        <div className={style.parent} ref={ref}>
+        <div className={style.parent} ref={ref} onClick={handle_Go_To_My_Admin_Detail}>
             {/* <div className={style.empty_img}>Chưa có hình ảnh</div> */}
             <img src={admin_account?.avatar ? handleSrcImage(admin_account?.avatar) : avatarnull} alt="" />
             <div className={style.name}>

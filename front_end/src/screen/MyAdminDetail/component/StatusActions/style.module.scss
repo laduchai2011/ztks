@@ -1,3 +1,5 @@
+@use 'src/utility/style/mixin.scss' as *;
+
 .parent {
     display: flex;
     justify-content: space-between;

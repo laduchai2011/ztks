@@ -1,33 +1,325 @@
-import { memo, useState } from 'react';
+import { FC, memo, useState } from 'react';
 import style from './style.module.scss';
-import { My_Admin_Status_Type, My_Admin_Status_Enum } from '@src/data_struct/account';
+import { useSelector } from 'react-redux';
+import { RootState } from '@src/redux';
+import {
+    Account_Field,
+    My_Admin_Field,
+    My_Admin_Status_Type,
+    My_Admin_Status_Enum,
+    // My_Admin_Type_Enum,
+} from '@src/data_struct/account';
+import {
+    use_admin_Create_Invitaion_Mutation,
+    use_admin_Cancel_Invitaion_Mutation,
+    use_member_Join_Mutation,
+    use_member_Refuse_Mutation,
+    use_member_Require_Resignation_Mutation,
+    use_member_Cancel_Require_Resignation_Mutation,
+    use_member_Agree_Require_Leave_Mutation,
+    use_admin_Require_Leave_Mutation,
+    use_admin_Cancel_Require_Leave_Mutation,
+    use_admin_Agree_Require_Resignation_Mutation,
+} from '@src/redux/query/account_RTK';
 
-interface Props {
-    status: My_Admin_Status_Type;
-    onChange: (status: My_Admin_Status_Type) => void;
-}
+// const statusOptions: { value: My_Admin_Status_Type; label: string }[] = [
+//     { value: My_Admin_Status_Enum.INVITED, label: 'Đã mời' },
+//     { value: My_Admin_Status_Enum.CANCEL_INVITED, label: 'Hủy lời mời' },
+//     { value: My_Admin_Status_Enum.JOINED, label: 'Đã tham gia' },
+//     { value: My_Admin_Status_Enum.REFUSED, label: 'Đã từ chối' },
+//     { value: My_Admin_Status_Enum.REQUIRED_LEAVE, label: 'Yêu cầu rời đi' },
+//     { value: My_Admin_Status_Enum.REQUIRED_RESIGNATION, label: 'Xin nghỉ việc' },
+//     { value: My_Admin_Status_Enum.LEAVED, label: 'Đã rời đi' },
+// ];
 
-const statusOptions: { value: My_Admin_Status_Type; label: string }[] = [
-    { value: My_Admin_Status_Enum.INVITED, label: 'Đã mời' },
-    { value: My_Admin_Status_Enum.CANCEL_INVITED, label: 'Hủy lời mời' },
-    { value: My_Admin_Status_Enum.JOINED, label: 'Đã tham gia' },
-    { value: My_Admin_Status_Enum.REFUSED, label: 'Đã từ chối' },
-    { value: My_Admin_Status_Enum.REQUIRED_LEAVE, label: 'Yêu cầu rời đi' },
-    { value: My_Admin_Status_Enum.REQUIRED_RESIGNATION, label: 'Yêu cầu nghỉ việc' },
-    { value: My_Admin_Status_Enum.LEAVED, label: 'Đã rời đi' },
-];
+const StatusActions: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
+    const account: Account_Field | undefined = useSelector((state: RootState) => state.App_Slice.account);
+    const is_admin: boolean = useSelector((state: RootState) => state.Global_Slice.is_admin);
 
-const StatusActions = ({ status, onChange }: Props) => {
-    const [selected, set__selected] = useState<My_Admin_Status_Type>(status);
-    const [is_open, set__is_open] = useState(false);
+    const [selected, set__selected] = useState<My_Admin_Status_Type>(my_admin.status);
+    const [is_submitting, set__is_submitting] = useState(false);
 
-    const handle_Submit = () => {
-        if (selected === status) return;
+    const [admin_Create_Invitaion] = use_admin_Create_Invitaion_Mutation();
+    const [admin_Cancel_Invitaion] = use_admin_Cancel_Invitaion_Mutation();
+    const [member_Join] = use_member_Join_Mutation();
+    const [member_Refuse] = use_member_Refuse_Mutation();
+    const [member_Require_Resignation] = use_member_Require_Resignation_Mutation();
+    const [member_Cancel_Require_Resignation] = use_member_Cancel_Require_Resignation_Mutation();
+    const [member_Agree_Require_Leave] = use_member_Agree_Require_Leave_Mutation();
+    const [admin_Require_Leave] = use_admin_Require_Leave_Mutation();
+    const [admin_Cancel_Require_Leave] = use_admin_Cancel_Require_Leave_Mutation();
+    const [admin_Agree_Require_Resignation] = use_admin_Agree_Require_Resignation_Mutation();
+
+    const status = my_admin.status;
+
+    const handle_Submit = async () => {
+        if (!account) return;
+
+        if (selected === status || is_submitting) return;
 
         const confirmed = window.confirm('Bạn có chắc chắn muốn thay đổi trạng thái quan hệ?');
 
-        if (confirmed) {
-            onChange(selected);
+        if (!confirmed) return;
+
+        set__is_submitting(true);
+
+        try {
+            const common = {
+                my_admin_id: my_admin.id,
+                title: '',
+                content: '',
+            };
+
+            if (is_admin) {
+                switch (status) {
+                    case My_Admin_Status_Enum.INVITED: {
+                        if (selected === My_Admin_Status_Enum.CANCEL_INVITED) {
+                            await admin_Cancel_Invitaion({
+                                ...common,
+                                admin_account_id: account.id,
+                            }).unwrap();
+                        }
+                        break;
+                    }
+
+                    case My_Admin_Status_Enum.CANCEL_INVITED:
+                    case My_Admin_Status_Enum.REFUSED:
+                    case My_Admin_Status_Enum.LEAVED: {
+                        if (selected === My_Admin_Status_Enum.INVITED) {
+                            await admin_Create_Invitaion({
+                                title: my_admin.title,
+                                content: my_admin.content,
+                                office: my_admin.office,
+                                type: my_admin.type,
+                                admin_account_id: my_admin.admin_account_id,
+                                member_account_id: my_admin.member_account_id,
+                            }).unwrap();
+                        }
+                        break;
+                    }
+
+                    case My_Admin_Status_Enum.JOINED: {
+                        if (selected === My_Admin_Status_Enum.REQUIRED_LEAVE) {
+                            await admin_Require_Leave({
+                                ...common,
+                                admin_account_id: account.id,
+                            }).unwrap();
+                        }
+                        break;
+                    }
+
+                    case My_Admin_Status_Enum.REQUIRED_LEAVE: {
+                        if (selected === My_Admin_Status_Enum.JOINED) {
+                            await admin_Cancel_Require_Leave({
+                                ...common,
+                                admin_account_id: account.id,
+                            }).unwrap();
+                        }
+                        break;
+                    }
+
+                    case My_Admin_Status_Enum.REQUIRED_RESIGNATION: {
+                        if (selected === My_Admin_Status_Enum.LEAVED) {
+                            await admin_Agree_Require_Resignation({
+                                ...common,
+                                admin_account_id: account.id,
+                            }).unwrap();
+                        }
+                        break;
+                    }
+                }
+            } else {
+                switch (status) {
+                    case My_Admin_Status_Enum.INVITED: {
+                        if (selected === My_Admin_Status_Enum.JOINED) {
+                            await member_Join({
+                                ...common,
+                                member_account_id: account.id,
+                            }).unwrap();
+                        } else if (selected === My_Admin_Status_Enum.REFUSED) {
+                            await member_Refuse({
+                                ...common,
+                                member_account_id: account.id,
+                            }).unwrap();
+                        }
+                        break;
+                    }
+
+                    case My_Admin_Status_Enum.JOINED: {
+                        if (selected === My_Admin_Status_Enum.REQUIRED_RESIGNATION) {
+                            await member_Require_Resignation({
+                                ...common,
+                                member_account_id: account.id,
+                            }).unwrap();
+                        }
+                        break;
+                    }
+
+                    case My_Admin_Status_Enum.REQUIRED_LEAVE: {
+                        if (selected === My_Admin_Status_Enum.LEAVED) {
+                            await member_Agree_Require_Leave({
+                                ...common,
+                                member_account_id: account.id,
+                            }).unwrap();
+                        }
+                        break;
+                    }
+
+                    case My_Admin_Status_Enum.REQUIRED_RESIGNATION: {
+                        if (selected === My_Admin_Status_Enum.JOINED) {
+                            await member_Cancel_Require_Resignation({
+                                ...common,
+                                member_account_id: account.id,
+                            }).unwrap();
+                        }
+                        break;
+                    }
+                }
+            }
+
+            // Chờ dữ liệu mới từ API cập nhật lại trạng thái.
+            set__selected(status);
+        } catch (error) {
+            console.error('Update My Admin Status Error:', error);
+            window.alert('Không thể cập nhật trạng thái. Vui lòng thử lại!');
+        } finally {
+            set__is_submitting(false);
+        }
+    };
+
+    const handle_Status = () => {
+        switch (status) {
+            case My_Admin_Status_Enum.INVITED: {
+                if (is_admin) {
+                    const status_options: { value: My_Admin_Status_Type; label: string }[] = [
+                        { value: My_Admin_Status_Enum.INVITED, label: 'Đã mời' },
+                        { value: My_Admin_Status_Enum.CANCEL_INVITED, label: 'Hủy lời mời' },
+                    ];
+
+                    return status_options;
+                } else {
+                    const status_options: { value: My_Admin_Status_Type; label: string }[] = [
+                        { value: My_Admin_Status_Enum.INVITED, label: 'Đã mời' },
+                        { value: My_Admin_Status_Enum.JOINED, label: 'Tham gia' },
+                        { value: My_Admin_Status_Enum.REFUSED, label: 'Từ chối' },
+                    ];
+
+                    return status_options;
+                }
+            }
+            case My_Admin_Status_Enum.CANCEL_INVITED: {
+                if (is_admin) {
+                    const status_options: { value: My_Admin_Status_Type; label: string }[] = [
+                        { value: My_Admin_Status_Enum.CANCEL_INVITED, label: 'Đã hủy lời mời' },
+                        { value: My_Admin_Status_Enum.INVITED, label: 'Mời lại' },
+                    ];
+
+                    return status_options;
+                } else {
+                    const status_options: { value: My_Admin_Status_Type; label: string }[] = [
+                        { value: My_Admin_Status_Enum.CANCEL_INVITED, label: 'Đã hủy lời mời' },
+                    ];
+
+                    return status_options;
+                }
+            }
+            case My_Admin_Status_Enum.JOINED: {
+                if (is_admin) {
+                    const status_options: { value: My_Admin_Status_Type; label: string }[] = [
+                        { value: My_Admin_Status_Enum.JOINED, label: 'Đã tham gia' },
+                        { value: My_Admin_Status_Enum.REQUIRED_LEAVE, label: 'Yêu cầu rời đi' },
+                    ];
+
+                    return status_options;
+                } else {
+                    const status_options: { value: My_Admin_Status_Type; label: string }[] = [
+                        { value: My_Admin_Status_Enum.JOINED, label: 'Đã tham gia' },
+                        { value: My_Admin_Status_Enum.REQUIRED_RESIGNATION, label: 'Xin nghỉ việc' },
+                    ];
+
+                    return status_options;
+                }
+            }
+            case My_Admin_Status_Enum.REFUSED: {
+                if (is_admin) {
+                    const status_options: { value: My_Admin_Status_Type; label: string }[] = [
+                        { value: My_Admin_Status_Enum.REFUSED, label: 'Đã từ chối' },
+                        { value: My_Admin_Status_Enum.INVITED, label: 'Mời lại' },
+                    ];
+
+                    return status_options;
+                } else {
+                    const status_options: { value: My_Admin_Status_Type; label: string }[] = [
+                        { value: My_Admin_Status_Enum.REFUSED, label: 'Đã từ chối' },
+                    ];
+
+                    return status_options;
+                }
+            }
+            case My_Admin_Status_Enum.REQUIRED_LEAVE: {
+                if (is_admin) {
+                    const status_options: { value: My_Admin_Status_Type; label: string }[] = [
+                        { value: My_Admin_Status_Enum.REQUIRED_LEAVE, label: 'Admin yêu cầu rời đi' },
+                        { value: My_Admin_Status_Enum.JOINED, label: 'Hủy yêu cầu rời đi' },
+                    ];
+
+                    return status_options;
+                } else {
+                    const status_options: { value: My_Admin_Status_Type; label: string }[] = [
+                        { value: My_Admin_Status_Enum.REQUIRED_LEAVE, label: 'Admin yêu cầu rời đi' },
+                        { value: My_Admin_Status_Enum.LEAVED, label: 'Đồng ý rời đi' },
+                    ];
+
+                    return status_options;
+                }
+            }
+            case My_Admin_Status_Enum.REQUIRED_RESIGNATION: {
+                if (is_admin) {
+                    const status_options: { value: My_Admin_Status_Type; label: string }[] = [
+                        { value: My_Admin_Status_Enum.REQUIRED_RESIGNATION, label: 'Thành viên xin nghỉ' },
+
+                        { value: My_Admin_Status_Enum.LEAVED, label: 'Đồng ý' },
+                    ];
+
+                    return status_options;
+                } else {
+                    const status_options: { value: My_Admin_Status_Type; label: string }[] = [
+                        { value: My_Admin_Status_Enum.REQUIRED_RESIGNATION, label: 'Thành viên xin nghỉ' },
+                        { value: My_Admin_Status_Enum.JOINED, label: 'Hủy yêu cầu xin nghỉ' },
+                    ];
+
+                    return status_options;
+                }
+            }
+            case My_Admin_Status_Enum.LEAVED: {
+                if (is_admin) {
+                    const status_options: { value: My_Admin_Status_Type; label: string }[] = [
+                        { value: My_Admin_Status_Enum.LEAVED, label: 'Đã rời đi' },
+                        { value: My_Admin_Status_Enum.INVITED, label: 'Mời lại' },
+                    ];
+
+                    return status_options;
+                } else {
+                    const status_options: { value: My_Admin_Status_Type; label: string }[] = [
+                        { value: My_Admin_Status_Enum.LEAVED, label: 'Đã rời đi' },
+                    ];
+
+                    return status_options;
+                }
+            }
+            default: {
+                const status_options: { value: My_Admin_Status_Type; label: string }[] = [
+                    { value: My_Admin_Status_Enum.INVITED, label: 'Đã mời' },
+                    { value: My_Admin_Status_Enum.CANCEL_INVITED, label: 'Hủy lời mời' },
+                    { value: My_Admin_Status_Enum.JOINED, label: 'Đã tham gia' },
+                    { value: My_Admin_Status_Enum.REFUSED, label: 'Đã từ chối' },
+                    { value: My_Admin_Status_Enum.REQUIRED_LEAVE, label: 'Yêu cầu rời đi' },
+                    { value: My_Admin_Status_Enum.REQUIRED_RESIGNATION, label: 'Xin nghỉ việc' },
+                    { value: My_Admin_Status_Enum.LEAVED, label: 'Đã rời đi' },
+                ];
+
+                return status_options;
+            }
         }
     };
 
@@ -39,10 +331,10 @@ const StatusActions = ({ status, onChange }: Props) => {
                 <select
                     value={selected}
                     onChange={(e) => set__selected(e.target.value as My_Admin_Status_Type)}
-                    onFocus={() => set__is_open(true)}
-                    onBlur={() => set__is_open(false)}
+                    // onFocus={() => set__is_open(true)}
+                    // onBlur={() => set__is_open(false)}
                 >
-                    {statusOptions.map((item) => (
+                    {handle_Status().map((item) => (
                         <option key={item.value} value={item.value}>
                             {item.label}
                         </option>

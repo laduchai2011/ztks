@@ -7,8 +7,7 @@ import AccountInformation from './component/AccountInformation';
 import RelationshipInformation from './component/RelationshipInformation';
 import StatusActions from './component/StatusActions';
 import StatusHistory from './component/StatusHistory';
-import { Account_Field } from '@src/data_struct/account';
-import { My_Admin_Field, My_Admin_Status_Type } from '@src/data_struct/account';
+import { My_Admin_Field } from '@src/data_struct/account';
 import { useLazy_get_My_Admin_By_Id_Query } from '@src/redux/query/account_RTK';
 
 const MyAdminDetail = () => {
@@ -16,9 +15,6 @@ const MyAdminDetail = () => {
     const { id } = useParams<{ id: string }>();
 
     const [my_admin, set__my_admin] = useState<My_Admin_Field | null>(null);
-
-    const [admin_account, set__admin_account] = useState<Account_Field | undefined>(undefined);
-    const [member_account, set__member_account] = useState<Account_Field | undefined>(undefined);
 
     const [get_My_Admin_By_Id] = useLazy_get_My_Admin_By_Id_Query();
 
@@ -40,13 +36,6 @@ const MyAdminDetail = () => {
         fetchData();
     }, [id, get_My_Admin_By_Id]);
 
-    const handleChangeStatus = async (status: My_Admin_Status_Type) => {
-        if (!my_admin) return;
-
-        // TODO: Gọi API cập nhật trạng thái.
-        // Chỉ cập nhật UI sau khi API thành công.
-    };
-
     // if (loading) {
     //     return <div className={style.loading}>Đang tải dữ liệu...</div>;
     // }
@@ -57,16 +46,14 @@ const MyAdminDetail = () => {
 
     return (
         <div className={style.parent}>
-            <Header title="Chi tiết quan hệ My Admin" onBack={() => navigate(-1)} />
+            <Header title="Chi tiết quan hệ Admin" onBack={() => navigate(-1)} />
 
             <div className={style.main}>
-                <StatusOverview data={my_admin} />
+                <StatusOverview my_admin={my_admin} />
 
-                <StatusActions status={my_admin.status} onChange={handleChangeStatus} />
+                <StatusActions my_admin={my_admin} />
 
-                {admin_account && member_account && (
-                    <AccountInformation admin={admin_account} member={member_account} />
-                )}
+                {my_admin && <AccountInformation my_admin={my_admin} />}
 
                 <RelationshipInformation data={my_admin} />
 

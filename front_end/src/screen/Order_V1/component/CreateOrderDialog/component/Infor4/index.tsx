@@ -133,45 +133,7 @@ const Infor4 = () => {
     };
 
     const list_selected_product = inventory_reservations.map((item, index) => {
-        return (
-            // <div key={index}>
-            //     <div>
-            //         <div>{index}</div>
-            //         <IoCloseOutline size={20} />
-            //     </div>
-            //     <div>
-            //         <div>Tên</div>
-            //         <div>Tên</div>
-            //     </div>
-            //     <div>
-            //         <div>Số lượng</div>
-            //         <div>100</div>
-            //     </div>
-            //     <div>
-            //         <div>
-            //             Giá <span>(Đề xuất)</span>
-            //         </div>
-            //         <div>1.000.000</div>
-            //     </div>
-            //     <div>
-            //         <div>Sản phẩm</div>
-            //         <div onClick={() => handle_Go_To_Product_Detail()}>Xem</div>
-            //     </div>
-            //     <div>
-            //         <div>Gian hàng</div>
-            //         <div>Gian VN</div>
-            //     </div>
-            //     <div>
-            //         <div>Kho hàng</div>
-            //         <div>kho VN</div>
-            //     </div>
-            //     <div>
-            //         <div>Cửa hàng</div>
-            //         <div>Cửa VN</div>
-            //     </div>
-            // </div>
-            <OneSelectedProduct key={index} inventory_reservation={item} index={index} />
-        );
+        return <OneSelectedProduct key={index} inventory_reservation={item} index={index} />;
     });
 
     // Danh sách sản phẩm ngẫu nhiên

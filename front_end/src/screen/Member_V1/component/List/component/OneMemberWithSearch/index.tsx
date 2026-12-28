@@ -1,7 +1,9 @@
 import { FC, memo, useState, useEffect } from 'react';
 import style from './style.module.scss';
+import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { RootState } from '@src/redux';
+import { route_enum } from '@src/router/type';
 import { Account_Field } from '@src/data_struct/account';
 import { My_Admin_Field } from '@src/data_struct/account';
 import {
@@ -12,7 +14,7 @@ import { avatarnull, handleSrcImage, formatDate } from '@src/utility/string';
 import { handle_Status_Text, handle_Type_Text, handle_Lock_Text } from '../../../../handle';
 
 const OneMemberWithSearch: FC<{ member_account_id: string }> = ({ member_account_id }) => {
-    // const navigate = useNavigate();
+    const navigate = useNavigate();
     // const dispatch = useDispatch<AppDispatch>();
 
     useEffect(() => {
@@ -43,7 +45,7 @@ const OneMemberWithSearch: FC<{ member_account_id: string }> = ({ member_account
             })
                 .then((res) => {
                     const res_data = res.data;
-                    console.log('get_My_Member_V1_By_Member_Account_Id', res_data);
+
                     if (res_data?.is_success && res_data.data) {
                         set__my_admin(res_data.data);
                     }
@@ -77,10 +79,15 @@ const OneMemberWithSearch: FC<{ member_account_id: string }> = ({ member_account
         set__lock_text(handle_Lock_Text(my_admin));
     }, [my_admin]);
 
+    const handle_Go_To_My_Admin_Detail = () => {
+        if (!my_admin) return;
+        navigate(route_enum.ADMIN_DETAIL + '/' + `${my_admin.id}`);
+    };
+
     if (!my_admin) return;
 
     return (
-        <div className={style.parent}>
+        <div className={style.parent} onClick={handle_Go_To_My_Admin_Detail}>
             {/* <div className={style.empty_img}>Chưa có hình ảnh</div> */}
             <img src={member_account?.avatar ? handleSrcImage(member_account?.avatar) : avatarnull} alt="" />
             <div className={style.name}>

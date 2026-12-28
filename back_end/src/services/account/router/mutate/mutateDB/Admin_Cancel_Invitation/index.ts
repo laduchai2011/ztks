@@ -16,6 +16,8 @@ class MutateDB_Admin_Cancel_Invitation {
             try {
                 await client.query('BEGIN');
 
+                console.log(1111111, this._admin_cancel_invitation_body);
+
                 const result = await client.query<My_Admin_Field>(
                     'SELECT * FROM admin_cancel_invitation($1::UUID, $2::UUID, $3, $4)',
                     [

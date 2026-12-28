@@ -1,16 +1,18 @@
 import { FC, memo, useState, useEffect } from 'react';
 import style from './style.module.scss';
-import { useSelector, useDispatch } from 'react-redux';
-import { RootState, AppDispatch } from '@src/redux';
+import { useNavigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import { RootState } from '@src/redux';
 // import { global_set__data__toast_message } from '@src/redux/slice/Global';
+import { route_enum } from '@src/router/type';
 import { Account_Field } from '@src/data_struct/account';
-import { My_Admin_Field, My_Admin_Type_Enum, My_Admin_Status_Enum } from '@src/data_struct/account';
+import { My_Admin_Field } from '@src/data_struct/account';
 import { useLazy_get_Account_With_Id_Query, useLazy_get_My_Admin_By_Fk_Query } from '@src/redux/query/account_RTK';
 import { avatarnull, handleSrcImage, formatDate } from '@src/utility/string';
 import { handle_Status_Text, handle_Type_Text, handle_Lock_Text } from '../../../../handle';
 
 const OneAdminWithSearch: FC<{ admin_account_id: string }> = ({ admin_account_id }) => {
-    // const navigate = useNavigate();
+    const navigate = useNavigate();
     // const dispatch = useDispatch<AppDispatch>();
 
     const account: Account_Field | undefined = useSelector((state: RootState) => state.App_Slice.account);
@@ -70,10 +72,15 @@ const OneAdminWithSearch: FC<{ admin_account_id: string }> = ({ admin_account_id
         set__lock_text(handle_Lock_Text(my_admin));
     }, [my_admin]);
 
+    const handle_Go_To_My_Admin_Detail = () => {
+        if (!my_admin) return;
+        navigate(route_enum.ADMIN_DETAIL + '/' + `${my_admin.id}`);
+    };
+
     if (!my_admin) return;
 
     return (
-        <div className={style.parent}>
+        <div className={style.parent} onClick={handle_Go_To_My_Admin_Detail}>
             {/* <div className={style.empty_img}>Chưa có hình ảnh</div> */}
             <img src={admin_account?.avatar ? handleSrcImage(admin_account?.avatar) : avatarnull} alt="" />
             <div className={style.name}>

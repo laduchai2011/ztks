@@ -1,3 +1,5 @@
+@use 'src/utility/style/mixin.scss' as *;
+
 .parent {
     padding: 20px;
     background: white;
@@ -41,6 +43,31 @@
                 > span {
                     font-size: 0.85rem;
                     color: #777;
+                }
+            }
+        }
+    }
+
+    > .seeMore {
+        @include center-of-row;
+        justify-content: flex-end;
+
+        > div {
+            @include center-of-row;
+            justify-content: flex-end;
+
+            > div {
+                background-color: rgb(216, 255, 255);
+                user-select: none;
+                cursor: default;
+                color: aqua;
+
+                &:hover {
+                    background-color: rgb(186, 255, 255);
+                }
+
+                &:active {
+                    background-color: rgb(216, 255, 255);
                 }
             }
         }

@@ -9,6 +9,9 @@ const StatusHistory = () => {
     const { id } = useParams<{ id: string }>();
 
     const [my_admin_changes, set__my_admin_changes] = useState<My_Admin_Change_Field[]>([]);
+    const [cursor, set__cursor] = useState<string | null>(null);
+    const [next_cursor, set__next_cursor] = useState<string | null>(null);
+    const [has_more, set__has_more] = useState<boolean>(true);
 
     const [get_My_Admin_Changes_By_Fk] = useLazy_get_My_Admin_Changes_By_FK_Query();
 
@@ -19,9 +22,20 @@ const StatusHistory = () => {
             try {
                 const res = await get_My_Admin_Changes_By_Fk({ my_admin_id: id });
                 const res_data = res.data;
-                console.log('get_My_Admin_Changes_By_Fk', res_data);
+
                 if (res_data?.is_success && res_data.data) {
-                    set__my_admin_changes(res_data.data.items);
+                    const my_admin_changes_ = res_data.data;
+                    if (cursor === null) {
+                        set__my_admin_changes(my_admin_changes_.items);
+                    } else {
+                        set__my_admin_changes((prev) => [...prev, ...(my_admin_changes_.items || [])]);
+                    }
+                    if (res_data.data.next_cursor) {
+                        set__next_cursor(res_data.data.next_cursor);
+                        set__has_more(true);
+                    } else {
+                        set__has_more(true);
+                    }
                 }
             } catch (error) {
                 console.error(error);
@@ -29,7 +43,11 @@ const StatusHistory = () => {
         };
 
         fetchData();
-    }, [id, get_My_Admin_Changes_By_Fk]);
+    }, [id, get_My_Admin_Changes_By_Fk, cursor]);
+
+    const handle_See_More = () => {
+        set__cursor(next_cursor);
+    };
 
     return (
         <div className={style.parent}>
@@ -54,8 +72,8 @@ const StatusHistory = () => {
                     ))}
                 </div>
             )}
-            <div>
-                <div>{SEE_MORE}</div>
+            <div className={style.seeMore}>
+                <div>{has_more && <div onClick={handle_See_More}>{SEE_MORE}</div>}</div>
             </div>
         </div>
     );
