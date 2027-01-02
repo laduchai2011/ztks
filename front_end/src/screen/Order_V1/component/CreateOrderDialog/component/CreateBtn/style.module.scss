@@ -1,0 +1,30 @@
+@use 'src/utility/style/mixin.scss' as *;
+
+.parent {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    @include center-of-rectangle;
+
+    > .btn {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        @include center-of-rectangle;
+        background-color: rgb(21, 255, 0);
+        color: white;
+        border: 1px solid rgb(21, 255, 0);
+        user-select: none;
+        cursor: pointer;
+
+        &:hover {
+            background-color: white;
+            color: rgb(21, 255, 0);
+        }
+
+        &:active {
+            background-color: rgb(21, 255, 0);
+            color: white;
+        }
+    }
+}

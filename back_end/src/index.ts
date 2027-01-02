@@ -137,6 +137,11 @@ app.use(`${apiString}/hello`, (req, res) => {
         app.use(`${prefix}/service__customer`, service_customer);
     }
 
+    if (services.includes('customer_v1')) {
+        const service_customer_v1 = (await import('@src/services/customer_v1')).default;
+        app.use(`${prefix}/service__customer_v1`, service_customer_v1);
+    }
+
     if (services.includes('bank')) {
         const service_bank = (await import('@src/services/bank')).default;
         app.use(`${prefix}/service__bank`, service_bank);

@@ -8,7 +8,7 @@ import { Team_Member_Field, Team_Field } from '@src/data_struct/team';
 import { useLazy_get_Team_By_Id_Query, useLazy_get_Team_Leader_Query } from '@src/redux/query/team_RTK';
 import { useLazy_get_Account_With_Id_Query } from '@src/redux/query/account_RTK';
 import { handleSrcImage } from '@src/utility/string';
-import { set__selected_team } from '@src/redux/slice/Order_V1';
+import { set__idempotency_key, set__selected_team } from '@src/redux/slice/Order_V1';
 
 const OneTeam: FC<{ team_member: Team_Member_Field }> = ({ team_member }) => {
     const dispatch = useDispatch<AppDispatch>();
@@ -54,6 +54,13 @@ const OneTeam: FC<{ team_member: Team_Member_Field }> = ({ team_member }) => {
         get_Infor();
     }, [team, get_Team_Leader, get_Account_With_Id]);
 
+    const handle_Selected_Team = () => {
+        if (!team) return;
+        dispatch(set__selected_team(team));
+        const idempotency_key = crypto.randomUUID();
+        dispatch(set__idempotency_key(idempotency_key));
+    };
+
     if (!team) return;
 
     return (
@@ -66,7 +73,7 @@ const OneTeam: FC<{ team_member: Team_Member_Field }> = ({ team_member }) => {
                 <div>{team.name}</div>
             </div>
             <div>
-                <div onClick={() => dispatch(set__selected_team(team))}>Chọn</div>
+                <div onClick={() => handle_Selected_Team()}>Chọn</div>
             </div>
         </div>
     );

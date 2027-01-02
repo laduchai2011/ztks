@@ -8,7 +8,7 @@ import { messageType_enum } from '@src/component/ToastMessage/type';
 import TextEditor from '@src/component/TextEditor';
 import { Order_V1_Type_Enum, Order_V1_Type_Type } from '@src/data_struct/order_v1';
 import { isPositiveInteger } from '@src/utility/string';
-import { set__basic_infor, set__is_basic_infor } from '@src/redux/slice/Order_V1';
+import { set__idempotency_key, set__basic_infor, set__is_basic_infor } from '@src/redux/slice/Order_V1';
 
 const Infor1 = () => {
     const dispatch = useDispatch<AppDispatch>();
@@ -39,14 +39,20 @@ const Infor1 = () => {
     const handle_Title = (e: React.ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value;
         set__title(value);
+        const idempotency_key = crypto.randomUUID();
+        dispatch(set__idempotency_key(idempotency_key));
     };
 
     const handle_Content = (value: string) => {
         set__content(value);
+        const idempotency_key = crypto.randomUUID();
+        dispatch(set__idempotency_key(idempotency_key));
     };
 
     const handle_Selected_Order_Type = (event: React.ChangeEvent<HTMLSelectElement>) => {
         set__type(event.target.value as Order_V1_Type_Type);
+        const idempotency_key = crypto.randomUUID();
+        dispatch(set__idempotency_key(idempotency_key));
     };
 
     const handle_Money = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -61,6 +67,8 @@ const Infor1 = () => {
             return;
         }
         set__money(value);
+        const idempotency_key = crypto.randomUUID();
+        dispatch(set__idempotency_key(idempotency_key));
     };
 
     return (

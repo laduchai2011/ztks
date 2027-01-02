@@ -5,6 +5,7 @@ import { AppDispatch, RootState } from '@src/redux';
 import { FaFolder } from 'react-icons/fa';
 import { IoMdCloseCircle, IoMdAdd } from 'react-icons/io';
 import {
+    set__idempotency_key,
     set__upload_images,
     set__is_upload_images,
     set__upload_videos,
@@ -74,14 +75,18 @@ const Infor2 = () => {
         }
         set__image_previews((prev) => [...prev, ...previews]);
         set__images((prev) => [...prev, ...new_images]);
-    }, [new_images]);
+        const idempotency_key = crypto.randomUUID();
+        dispatch(set__idempotency_key(idempotency_key));
+    }, [dispatch, new_images]);
     useEffect(() => {
         if (!deleted_image) return;
         const deleted_index = images.indexOf(deleted_image);
         set__images((prev) => prev.filter((_, i) => i !== deleted_index));
         set__image_previews((prev) => prev.filter((_, i) => i !== deleted_index));
         set__deleted_image(undefined);
-    }, [deleted_image, images]);
+        const idempotency_key = crypto.randomUUID();
+        dispatch(set__idempotency_key(idempotency_key));
+    }, [dispatch, deleted_image, images]);
     // useEffect(() => {
     //     return () => {
     //         for (let i: number = 0; i < image_previews.length; i++) {
@@ -122,14 +127,18 @@ const Infor2 = () => {
         }
         set__video_previews((prev) => [...prev, ...previews]);
         set__videos((prev) => [...prev, ...new_videos]);
-    }, [new_videos]);
+        const idempotency_key = crypto.randomUUID();
+        dispatch(set__idempotency_key(idempotency_key));
+    }, [dispatch, new_videos]);
     useEffect(() => {
         if (!deleted_video) return;
         const deleted_index = videos.indexOf(deleted_video);
         set__videos((prev) => prev.filter((_, i) => i !== deleted_index));
         set__video_previews((prev) => prev.filter((_, i) => i !== deleted_index));
         set__deleted_video(undefined);
-    }, [deleted_video, videos]);
+        const idempotency_key = crypto.randomUUID();
+        dispatch(set__idempotency_key(idempotency_key));
+    }, [dispatch, deleted_video, videos]);
     // useEffect(() => {
     //     return () => {
     //         for (let i: number = 0; i < video_previews.length; i++) {

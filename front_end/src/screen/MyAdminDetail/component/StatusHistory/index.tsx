@@ -21,7 +21,7 @@ const StatusHistory = () => {
     const [my_admin_changes, set__my_admin_changes] = useState<My_Admin_Change_Field[]>([]);
     const [cursor, set__cursor] = useState<string | null>(null);
     const [next_cursor, set__next_cursor] = useState<string | null>(null);
-    const [has_more, set__has_more] = useState<boolean>(true);
+    const [has_more, set__has_more] = useState<boolean>(false);
 
     const [get_My_Admin_Changes_By_Fk] = useLazy_get_My_Admin_Changes_By_FK_Query();
 
@@ -44,7 +44,7 @@ const StatusHistory = () => {
                         set__next_cursor(res_data.data.next_cursor);
                         set__has_more(true);
                     } else {
-                        set__has_more(true);
+                        set__has_more(false);
                     }
                 }
             } catch (error) {

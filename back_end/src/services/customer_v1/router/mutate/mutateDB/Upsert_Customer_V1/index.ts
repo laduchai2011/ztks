@@ -17,7 +17,7 @@ class MutateDB_Upsert_Customer_V1 {
                 await client.query('BEGIN');
 
                 const result = await client.query<Customer_V1_Field>(
-                    'SELECT * FROM create_customer_v1($1, $2, $3, $4::UUID, $5::UUID)',
+                    'SELECT * FROM upsert_customer_v1($1, $2, $3, $4::UUID, $5::UUID)',
                     [
                         this._create_customer_v1_body.name,
                         this._create_customer_v1_body.phone,
@@ -29,7 +29,7 @@ class MutateDB_Upsert_Customer_V1 {
 
                 if (result.rows.length === 0) {
                     await client.query('ROLLBACK');
-                    throw new Error('CREATE_CUSTOMER_V1_FAILED');
+                    throw new Error('UPSERT_CUSTOMER_V1_FAILED');
                 } else {
                     const customer_v1 = result.rows[0];
 
@@ -43,7 +43,7 @@ class MutateDB_Upsert_Customer_V1 {
                     console.error('Rollback error:', rollbackError);
                 }
 
-                console.error('Create_Customer_V1 error:', error);
+                console.error('Upsert_Customer_V1 error:', error);
                 throw error;
             } finally {
                 client.release();

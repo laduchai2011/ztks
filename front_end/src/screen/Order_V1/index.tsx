@@ -10,6 +10,7 @@ import ToolBar from '@src/screen/ToolBar';
 import { select_enum } from '@src/router/type';
 import GlobalLoading from '@src/Global/GlobalLoading';
 import GlobalToastMessage from '@src/Global/GlobalToastMessage';
+import Header from './component/Header';
 import Overview from './component/Overview';
 import Filter from './component/Filter';
 import List from './component/List';
@@ -61,7 +62,8 @@ const Order_V1 = () => {
                 </div>
                 <div className={`${style.main1} ${hand_Is_Show()} ${hand_Is_Max_Show()}`}>
                     <div>
-                        <div className={style.header}>{ORDER}</div>
+                        {/* <div className={style.header}>{ORDER}</div> */}
+                        <Header />
                         <Overview />
                         <Filter />
                         <List />

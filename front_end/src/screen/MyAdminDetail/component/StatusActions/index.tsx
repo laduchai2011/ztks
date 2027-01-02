@@ -1,7 +1,7 @@
 import { FC, memo, useEffect, useState } from 'react';
 import style from './style.module.scss';
-import { useSelector } from 'react-redux';
-import { RootState } from '@src/redux';
+import { useSelector, useDispatch } from 'react-redux';
+import { RootState, AppDispatch } from '@src/redux';
 import {
     Account_Field,
     My_Admin_Field,
@@ -21,6 +21,7 @@ import {
     use_admin_Cancel_Require_Leave_Mutation,
     use_admin_Agree_Require_Resignation_Mutation,
 } from '@src/redux/query/account_RTK';
+import { set__next_status } from '@src/redux/slice/My_Admin_Detail';
 
 // const statusOptions: { value: My_Admin_Status_Type; label: string }[] = [
 //     { value: My_Admin_Status_Enum.INVITED, label: 'Đã mời' },
@@ -33,6 +34,8 @@ import {
 // ];
 
 const StatusActions: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
+    const dispatch = useDispatch<AppDispatch>();
+
     const account: Account_Field | undefined = useSelector((state: RootState) => state.App_Slice.account);
     const is_admin: boolean = useSelector((state: RootState) => state.Global_Slice.is_admin);
 
@@ -61,8 +64,12 @@ const StatusActions: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
     const status = my_admin.status;
 
     useEffect(() => {
-        console.log(new_content);
-    }, [new_content]);
+        if (selected === status) {
+            dispatch(set__next_status(null));
+        } else {
+            dispatch(set__next_status(selected));
+        }
+    }, [dispatch, selected, status]);
 
     const handle_Submit = async () => {
         if (!account) return;

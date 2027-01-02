@@ -5,7 +5,7 @@ import { Image_Field } from '@src/data_struct/image';
 import { Video_Field } from '@src/data_struct/video';
 import { Customer_V1_Field } from '@src/data_struct/customer';
 import { Team_Field } from '@src/data_struct/team';
-import { Product_Field } from '@src/data_struct/product';
+// import { Product_Field } from '@src/data_struct/product';
 import { Create_Order_V1_Inventory_Reservation_Body_Field } from '@src/data_struct/order_v1/body';
 
 const initialState: state_props = {
@@ -15,13 +15,14 @@ const initialState: state_props = {
     is_show_create_order_v1: false,
 
     create_status: 'end',
+    idempotency_key: '',
 
     is_basic_infor: false,
     is_upload_images: false,
     is_upload_videos: false,
     is_team_infor: false,
     is_customer_infor: false,
-    is_product_infor: false,
+    // is_product_infor: false,
 
     basic_infor: {
         title: '',
@@ -36,14 +37,14 @@ const initialState: state_props = {
         urls: [],
     },
     customer_infor: {
-        customer: undefined,
+        customer: null,
     },
     team_infor: {
         team: undefined,
     },
-    product_infor: {
-        products: [],
-    },
+    // product_infor: {
+    //     products: [],
+    // },
 
     selected_team: undefined,
     store_ids: [],
@@ -62,6 +63,14 @@ const Order_V1_Slice = createSlice({
         },
         set__order_v1_detail: (state, action: PayloadAction<Order_V1_Field>) => {
             state.order_v1_detail = action.payload;
+        },
+
+        // status
+        set__create_status: (state, action: PayloadAction<'begin' | 'end'>) => {
+            state.create_status = action.payload;
+        },
+        set__idempotency_key: (state, action: PayloadAction<string>) => {
+            state.idempotency_key = action.payload;
         },
 
         // create_order_v1
@@ -100,7 +109,7 @@ const Order_V1_Slice = createSlice({
         set__is_customer_infor: (state, action: PayloadAction<boolean>) => {
             state.is_customer_infor = action.payload;
         },
-        set__customer_infor: (state, action: PayloadAction<{ customer: Customer_V1_Field | undefined }>) => {
+        set__customer_infor: (state, action: PayloadAction<{ customer: Customer_V1_Field | null }>) => {
             state.customer_infor = action.payload;
         },
 
@@ -112,13 +121,13 @@ const Order_V1_Slice = createSlice({
             state.team_infor = action.payload;
         },
 
-        // product
-        set__is_product_infor: (state, action: PayloadAction<boolean>) => {
-            state.is_customer_infor = action.payload;
-        },
-        set__product_infor: (state, action: PayloadAction<{ products: Product_Field[] }>) => {
-            state.product_infor = action.payload;
-        },
+        // // product
+        // set__is_product_infor: (state, action: PayloadAction<boolean>) => {
+        //     state.is_customer_infor = action.payload;
+        // },
+        // set__product_infor: (state, action: PayloadAction<{ products: Product_Field[] }>) => {
+        //     state.product_infor = action.payload;
+        // },
 
         // selected_team
         set__selected_team: (state, action: PayloadAction<Team_Field | undefined>) => {
@@ -156,6 +165,10 @@ export const {
     // create_order_v1
     set__is_show_create_order_v1,
 
+    // status
+    set__create_status,
+    set__idempotency_key,
+
     // basic_info
     set__is_basic_infor,
     set__basic_infor,
@@ -176,9 +189,9 @@ export const {
     set__is_team_infor,
     set__team_infor,
 
-    // product_info
-    set__is_product_infor,
-    set__product_infor,
+    // // product_info
+    // set__is_product_infor,
+    // set__product_infor,
 
     // selected_team
     set__selected_team,

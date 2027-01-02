@@ -9,6 +9,7 @@ import Infor1 from './component/Infor1';
 import Infor2 from './component/Infor2';
 import Infor3 from './component/Infor3';
 import Infor4 from './component/Infor4';
+import CreateBtn from './component/CreateBtn';
 
 const CreateOrderDialog = () => {
     const dispatch = useDispatch<AppDispatch>();
@@ -51,6 +52,7 @@ const CreateOrderDialog = () => {
                     <Infor2 />
                     <Infor3 />
                     <Infor4 />
+                    <CreateBtn />
                 </div>
             </div>
         </div>

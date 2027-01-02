@@ -115,7 +115,7 @@ const Header = () => {
             if (!product_code) {
                 dispatch(
                     global_set__data__toast_message({
-                        message: 'Vui lòng chọn ma sản phẩm',
+                        message: 'Vui lòng chọn mã sản phẩm',
                         type: messageType_enum.WARN,
                     })
                 );

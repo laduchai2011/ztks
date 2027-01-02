@@ -14,7 +14,7 @@ import {
     useLazy_get_Depot_By_Id_Query,
     useLazy_get_Store_By_Id_Query,
 } from '@src/redux/query/shop_RTK';
-import { sub__inventory_reservation } from '@src/redux/slice/Order_V1';
+import { set__idempotency_key, sub__inventory_reservation } from '@src/redux/slice/Order_V1';
 
 const OneSelectedProduct: FC<{
     inventory_reservation: Create_Order_V1_Inventory_Reservation_Body_Field;
@@ -90,6 +90,8 @@ const OneSelectedProduct: FC<{
 
     const handle_Delete_Inventory_Reservation = () => {
         dispatch(sub__inventory_reservation({ index: index }));
+        const idempotency_key = crypto.randomUUID();
+        dispatch(set__idempotency_key(idempotency_key));
     };
 
     const handle_Go_To_Product_Detail = () => {

@@ -996,6 +996,7 @@ $$;
 
 
 
+
 CREATE OR REPLACE FUNCTION admin_create_invitation (
     p_title VARCHAR(255),
     p_content TEXT,
@@ -1033,7 +1034,7 @@ BEGIN
     END IF;
 
     -- 3. Kiểm tra type
-    IF p_type IS NULL OR p_type NOT IN ('worker', 'freelance') THEN
+    IF p_type IS NULL OR p_type NOT IN ('worker', 'freelancer') THEN
         RAISE EXCEPTION 'Invalid my_admin type';
     END IF;
 
@@ -1047,7 +1048,6 @@ BEGIN
 
     IF FOUND THEN
 
-        -- Lưu trạng thái cũ
         v_old_status := v_my_admin.status;
 
         -- 5. Kiểm tra trạng thái được phép mời lại
@@ -1128,12 +1128,37 @@ BEGIN
         )
         RETURNING * INTO v_my_admin;
 
-        -- Bản ghi mới: old_status = ''
         v_old_status := '';
+
+        -- 9. Lưu lịch sử tạo mới
+        INSERT INTO my_admin_change (
+            title,
+            content,
+            is_lock,
+            is_delete,
+            office,
+            type,
+            status,
+            admin_account_id,
+            member_account_id,
+            my_admin_id
+        )
+        VALUES (
+            v_my_admin.title,
+            v_my_admin.content,
+            v_my_admin.is_lock,
+            v_my_admin.is_delete,
+            v_my_admin.office,
+            v_my_admin.type,
+            v_my_admin.status,
+            v_my_admin.admin_account_id,
+            v_my_admin.member_account_id,
+            v_my_admin.id
+        );
 
     END IF;
 
-    -- 9. Ghi nhận sự thay đổi trạng thái
+    -- 10. Ghi nhận thay đổi trạng thái
     INSERT INTO my_admin_processed_statistics (
         my_admin_id,
         old_status,
@@ -1147,12 +1172,13 @@ BEGIN
         FALSE
     );
 
-    -- 10. Trả về bản ghi
+    -- 11. Trả về bản ghi
     RETURN NEXT v_my_admin;
     RETURN;
 
 END;
 $$;
+
 
 
 
@@ -1275,7 +1301,7 @@ BEGIN
     END IF;
 
 	-- Ghi nhận sự thay đổi status để xử lý thống kê nền
-	IF v_old_status <> v_my_admin.status THEN
+	IF v_old_status IS DISTINCT FROM p_new_status THEN
 	    INSERT INTO my_admin_processed_statistics (
 	        my_admin_id,
 	        old_status,
@@ -1285,7 +1311,7 @@ BEGIN
 	    VALUES (
 	        v_my_admin.id,
 	        v_old_status,
-	        v_my_admin.status,
+	        p_new_status,
 	        FALSE
 	    );
 	END IF;

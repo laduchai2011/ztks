@@ -1,4 +1,4 @@
-﻿CREATE OR REPLACE FUNCTION create_order_v1 (
+CREATE OR REPLACE FUNCTION create_order_v1 (
     p_title VARCHAR(255),
     p_content TEXT,
     p_idempotency_key VARCHAR(255),
@@ -9,14 +9,14 @@
     p_money DECIMAL(20,2) DEFAULT 0.00,
     p_images JSONB DEFAULT '[]'::JSONB,
     p_videos JSONB DEFAULT '[]'::JSONB,
-    p_customer_v1_id UUID DEFAULT NULL,
-    p_received_account_id UUID DEFAULT NULL
+    p_customer_v1_id UUID DEFAULT NULL
 )
 RETURNS SETOF order_v1
 LANGUAGE plpgsql
 AS $$
 BEGIN
-	IF NOT EXISTS (
+    -- Kiểm tra người tạo đơn thuộc team sales hợp lệ
+    IF NOT EXISTS (
         SELECT 1
         FROM team t
         INNER JOIN team_member tm
@@ -31,7 +31,22 @@ BEGIN
         RAISE EXCEPTION
             'Người tạo đơn không thuộc team sales hợp lệ của admin';
     END IF;
-	
+
+    -- Chỉ kiểm tra khách hàng khi p_customer_v1_id khác NULL
+    IF p_customer_v1_id IS NOT NULL
+       AND NOT EXISTS (
+            SELECT 1
+            FROM customer_v1 c
+            WHERE c.id = p_customer_v1_id
+              AND c.member_account_id = p_created_account_id
+              AND c.admin_account_id = p_admin_account_id
+       )
+    THEN
+        RAISE EXCEPTION
+            'Khách hàng không thuộc người tạo đơn hoặc admin này';
+    END IF;
+
+    -- Tạo đơn hàng
     RETURN QUERY
     INSERT INTO order_v1 (
         title,
@@ -44,7 +59,6 @@ BEGIN
         sales_team_id,
         customer_v1_id,
         created_account_id,
-        received_account_id,
         admin_account_id
     )
     VALUES (
@@ -58,12 +72,12 @@ BEGIN
         p_sales_team_id,
         p_customer_v1_id,
         p_created_account_id,
-        p_received_account_id,
         p_admin_account_id
     )
     RETURNING *;
 END;
 $$;
+
 
 CREATE OR REPLACE FUNCTION create_re_order_v1(
     p_root_order_v1 UUID,

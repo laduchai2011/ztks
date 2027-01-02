@@ -1,0 +1,27 @@
+@use 'src/utility/style/mixin.scss' as *;
+
+.parent {
+    @include center-of-row;
+    justify-content: space-between;
+
+    > .header {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+
+    > .options {
+        box-sizing: border-box;
+        padding: 5px 10px;
+
+        > select {
+            border: 1px solid rgb(219, 219, 219);
+            outline: none;
+            box-sizing: border-box;
+            padding: 3px;
+            border-radius: 10px;
+        }
+    }
+}

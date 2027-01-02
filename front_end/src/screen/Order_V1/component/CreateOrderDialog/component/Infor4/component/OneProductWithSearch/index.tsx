@@ -16,7 +16,7 @@ import {
     useLazy_get_Store_By_Id_Query,
 } from '@src/redux/query/shop_RTK';
 import { useLazy_get_Product_By_Id_Query } from '@src/redux/query/product_RTK';
-import { add__inventory_reservation } from '@src/redux/slice/Order_V1';
+import { set__idempotency_key, add__inventory_reservation } from '@src/redux/slice/Order_V1';
 import { isPositiveInteger } from '@src/utility/string';
 import { Create_Order_V1_Inventory_Reservation_Body_Field } from '@src/data_struct/order_v1/body';
 
@@ -144,6 +144,8 @@ const OneProductWithSearch: FC<{ id: string; index: number }> = ({ id, index }) 
             order_v1_id: '',
         };
         dispatch(add__inventory_reservation(inventory_reservations));
+        const idempotency_key = crypto.randomUUID();
+        dispatch(set__idempotency_key(idempotency_key));
     };
 
     useEffect(() => {

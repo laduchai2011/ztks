@@ -13,8 +13,7 @@ export interface Create_Order_V1_Body_Field {
     money: number;
     images: Image_Field[];
     videos: Video_Field[];
-    customer_v1_id: string;
-    received_account_id: string;
+    customer_v1_id: string | null;
 }
 
 export interface Create_Order_V1_Inventory_Reservation_Body_Field {

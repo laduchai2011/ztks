@@ -1,17 +1,13 @@
 import express, { Router } from 'express';
 import dotenv from 'dotenv';
-import Handle_Create_Customer from './handle/Upsert_Customer_V1';
+import Handle_Upsert_Customer_V1 from './handle/Upsert_Customer_V1';
 
 dotenv.config();
 
 const router_mutate_customer: Router = express.Router();
 
-const handle_create_customer = new Handle_Create_Customer();
+const handle_upsert_customer_v1 = new Handle_Upsert_Customer_V1();
 
-router_mutate_customer.post(
-    '/create_customer',
-
-    handle_create_customer.main
-);
+router_mutate_customer.post('/upsert_customer_v1', handle_upsert_customer_v1.setup, handle_upsert_customer_v1.main);
 
 export default router_mutate_customer;

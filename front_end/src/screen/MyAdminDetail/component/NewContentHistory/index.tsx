@@ -24,6 +24,9 @@ const NewContentHistory: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
     const dispatch = useDispatch<AppDispatch>();
 
     const new_content: string = useSelector((state: RootState) => state.My_Admin_Detail_Slice.new_content);
+    const next_status: My_Admin_Status_Type | null = useSelector(
+        (state: RootState) => state.My_Admin_Detail_Slice.next_status
+    );
 
     const [has_content, set__has_content] = useState(false);
     const [, set__revision] = useState(0);
@@ -103,6 +106,8 @@ const NewContentHistory: FC<{ my_admin: My_Admin_Field }> = ({ my_admin }) => {
     };
 
     if (!editor) return null;
+
+    if (!next_status) return null;
 
     return (
         <section className={style.parent}>

@@ -57,6 +57,7 @@ import { check_in_out_RTK } from './query/check_in_out_RTK';
 import { shop_RTK } from './query/shop_RTK';
 import { team_RTK } from './query/team_RTK';
 import { product_RTK } from './query/product_RTK';
+import { customer_v1_RTK } from './query/customer_v1_RTK';
 
 export const store = configureStore({
     reducer: {
@@ -119,6 +120,7 @@ export const store = configureStore({
         [shop_RTK.reducerPath]: shop_RTK.reducer,
         [team_RTK.reducerPath]: team_RTK.reducer,
         [product_RTK.reducerPath]: product_RTK.reducer,
+        [customer_v1_RTK.reducerPath]: customer_v1_RTK.reducer,
     },
     middleware: (getDefaultMiddleware) =>
         getDefaultMiddleware().concat(
@@ -141,7 +143,8 @@ export const store = configureStore({
             check_in_out_RTK.middleware,
             shop_RTK.middleware,
             team_RTK.middleware,
-            product_RTK.middleware
+            product_RTK.middleware,
+            customer_v1_RTK.middleware
         ),
 });
 

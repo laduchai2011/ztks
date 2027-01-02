@@ -1,4 +1,3 @@
-import ServiceRedis from '@src/cache/cacheRedis';
 import { Request, Response, NextFunction } from 'express';
 import { My_Response_Field } from '@src/data_struct/response';
 import { Order_V1_Field } from '@src/data_struct/order_v1';
@@ -6,7 +5,6 @@ import { Create_Order_V1_Body_Field } from '@src/data_struct/order_v1/body';
 // import { Create_Kafka_Event_Body_Field } from '@src/data_struct/kafka/body';
 import { verify_Refresh_Token } from '@src/token';
 import MutateDB_Create_Order_V1 from '../../mutateDB/Create_Order_V1';
-import { Cache_Get_Chat_Room_With_Id } from '@src/const/redisKey/chat_room';
 import { getRefreshToken } from '@src/device/getDevice';
 import {
     Create_Order_V1_Inventory_Reservation_Body_Field,
@@ -14,24 +12,13 @@ import {
 } from '@src/data_struct/order_v1/body';
 
 class Handle_Create_Order_V1 {
-    private _serviceRedis = ServiceRedis.getInstance();
-    private _cacheGetChatRoomWithId = new Cache_Get_Chat_Room_With_Id({ log_prameter: 'Handle_Create_Order' });
-
-    constructor() {
-        this._serviceRedis.init();
-        this._cacheGetChatRoomWithId.init();
-    }
-
     setup = async (
         req: Request<
             any,
             any,
             {
                 create_order_v1_body: Create_Order_V1_Body_Field;
-                payload: {
-                    order: Create_Order_V1_Service_Body_Field;
-                    inventory_reservation: Create_Order_V1_Inventory_Reservation_Body_Field[];
-                };
+                payload: Create_Order_V1_Service_Body_Field[] | Create_Order_V1_Inventory_Reservation_Body_Field[];
             }
         >,
         res: Response,
@@ -78,10 +65,7 @@ class Handle_Create_Order_V1 {
             any,
             {
                 create_order_v1_body: Create_Order_V1_Body_Field;
-                payload: {
-                    order: Create_Order_V1_Service_Body_Field;
-                    inventory_reservation: Create_Order_V1_Inventory_Reservation_Body_Field[];
-                };
+                payload: Create_Order_V1_Service_Body_Field[] | Create_Order_V1_Inventory_Reservation_Body_Field[];
             }
         >,
         res: Response

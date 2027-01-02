@@ -186,7 +186,7 @@ const AddMemberV1 = () => {
 
         dispatch(global_set__is_loading(true));
         admin_Create_Invitaion({
-            title: `Admin ${account.first_name} ${account.last_name} mời bạn ${member_account.first_name} ${member_account.last_name} vào công ty`,
+            title: `${account.first_name} ${account.last_name} mời bạn ${member_account.first_name} ${member_account.last_name} vào công ty`,
             content: content,
             office: 'Nhân viên',
             type: My_Admin_Type_Enum.WORKER,
